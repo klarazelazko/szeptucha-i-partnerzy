@@ -1,0 +1,73 @@
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Nagłówek w 3 kolumnach: pusta | tytuł na środku | strzałki po prawej */
+.head {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 1rem;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.counter {
+  margin-right: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-bone-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* „Okno” karuzeli ucina strony poza widokiem */
+.viewport {
+  overflow: hidden;
+  padding-bottom: 0.5rem;
+}
+
+.track {
+  display: flex;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Każda strona ma 100% szerokości okna i się nie kurczy */
+.page {
+  width: 100%;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .head {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .title {
+    grid-column-start: 2;
+  }
+
+  .controls {
+    justify-content: flex-end;
+  }
+
+  .page {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    transition: none;
+  }
+}

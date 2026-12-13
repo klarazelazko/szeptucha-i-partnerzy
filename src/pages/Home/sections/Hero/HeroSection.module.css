@@ -1,0 +1,117 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+/* Zdjęcie rozciągnięte na całą sekcję, przycięte jak background-size: cover */
+.background {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.6;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Gradient od góry do dołu: zdjęcie płynnie przechodzi w czarne tło strony */
+.shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 21, 19, 0.75),
+    rgba(20, 21, 19, 0.5),
+    var(--color-obsidian)
+  );
+  pointer-events: none;
+}
+
+/* position: relative + z-index – treść leży NAD zdjęciem i gradientem */
+.content {
+  position: relative;
+  z-index: 10;
+  padding-top: 4rem;
+  padding-bottom: 3rem;
+}
+
+.intro {
+  max-width: 56rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 600;
+  color: var(--color-bone);
+  text-wrap: balance; /* równomiernie dzieli nagłówek na linie */
+}
+
+.lead {
+  max-width: 36rem;
+  margin: 0 auto;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+  color: var(--color-bone-muted);
+  text-wrap: pretty;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+/* ===== Pojemnik na liczniki (same liczniki: HeroStats) ===== */
+.statsWrap {
+  position: relative;
+  z-index: 10;
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+/* Delikatne „wjechanie” treści od dołu przy wejściu na stronę */
+.animate {
+  animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0.92; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 1024px) {
+  .content {
+    padding-top: 6rem;
+  }
+
+  .title {
+    font-size: 4.5rem;
+  }
+
+  .statsWrap {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate {
+    animation: none;
+  }
+}

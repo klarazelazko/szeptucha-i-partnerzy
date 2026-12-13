@@ -1,0 +1,53 @@
+.accordion {
+  width: 100%;
+  background: var(--color-slate-panel);
+  border: 1px solid var(--color-hairline);
+}
+
+.item {
+  padding: 1.25rem;
+}
+
+.item + .item {
+  border-top: 1px solid var(--color-hairline);
+}
+
+.heading {
+  margin: 0;
+}
+
+/* Przycisk na całą szerokość, wygląda jak zwykły tekst */
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  color: var(--color-bone);
+  text-align: left;
+  cursor: pointer;
+}
+
+.icon {
+  font-size: 1.5rem;
+  color: var(--color-bone-muted);
+  transition: transform 0.15s;
+}
+
+.iconOpen {
+  transform: rotate(180deg);
+}
+
+.panel {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-bone-muted);
+}

@@ -1,0 +1,23 @@
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.wroga {
+  background: #f6dcd9;
+  color: var(--color-thread-dark);
+}
+
+.neutralna {
+  background: #f3e7c7;
+  color: #6f5417;
+}
+
+.przyjazna {
+  background: #dbe9df;
+  color: var(--color-forest);
+}

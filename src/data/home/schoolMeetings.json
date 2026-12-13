@@ -1,0 +1,34 @@
+[
+  {
+    "period": "GRUDZIEŃ 2026",
+    "label": "ZJAZD I",
+    "day": "21",
+    "month": "GRU",
+    "title": "Szczodre Gody",
+    "text": "Warsztat: odnawianie wianków progowych i opieka nad domowikami."
+  },
+  {
+    "period": "LUTY 2027",
+    "label": "ZJAZD II",
+    "day": "02",
+    "month": "LUT",
+    "title": "Gromnica",
+    "text": "Warsztat: święcenie świec z wosku pszczelego chroniących przed wichurą."
+  },
+  {
+    "period": "MARZEC 2027",
+    "label": "ZJAZD III",
+    "day": "20",
+    "month": "MAR",
+    "title": "Jare Gody",
+    "text": "Warsztat: wiosenne oczyszczanie zagród i przegląd umów granicznych."
+  },
+  {
+    "period": "CZERWIEC 2027",
+    "label": "ZJAZD IV",
+    "day": "21",
+    "month": "CZE",
+    "title": "Noc Kupały",
+    "text": "Zjazd główny: nocne zajęcia Szkoły Szeptania i zbiór ziół o najwyższej mocy."
+  }
+]

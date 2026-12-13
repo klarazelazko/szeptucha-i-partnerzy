@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Babka Hela",
+    "role": "Senior Szeptucha",
+    "meta": "53 LATA · PODLASIE",
+    "text": "Zmory, uroki i klątwy rodzinne."
+  },
+  {
+    "name": "Zosia",
+    "role": "Operations Manager",
+    "meta": "3 LATA · KRAKÓW",
+    "text": "Dokumentacja, wyceny i rezerwacje."
+  },
+  {
+    "name": "Mikołaj",
+    "role": "Field Specialist",
+    "meta": "12 LAT · TEREN",
+    "text": "Interwencje nocne, byty leśne i wodne."
+  }
+]

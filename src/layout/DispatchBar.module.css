@@ -1,0 +1,78 @@
+.bar {
+  background: var(--color-vermilion);
+  color: var(--color-bone);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.phone,
+.phone:hover {
+  color: var(--color-bone);
+  text-decoration: none;
+}
+
+/* Kontener kropki 10×10 px */
+.pulse {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 0.625rem;
+  height: 0.625rem;
+  flex-shrink: 0;
+}
+
+/* Rozchodzący się krąg (jak sygnał radiowy) */
+.ping {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--color-bone);
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Kropka, która co sekundę gaśnie i zapala się */
+.dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-bone);
+  animation: blink 1s linear infinite;
+}
+
+@keyframes ping {
+  0% { opacity: 0.85; transform: scale(1); }
+  75%, 100% { opacity: 0; transform: scale(2.6); }
+}
+
+@keyframes blink {
+  0%, 45%, 100% { opacity: 1; transform: scale(1); }
+  50%, 95% { opacity: 0.05; transform: scale(0.75); }
+}
+
+/* Użytkownik prosi system o mniej ruchu → wyłączamy animacje */
+@media (prefers-reduced-motion: reduce) {
+  .ping,
+  .dot {
+    animation: none;
+  }
+}

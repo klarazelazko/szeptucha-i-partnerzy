@@ -1,0 +1,18 @@
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
+.line {
+  flex: 1;
+  height: 0;
+  border-top: 2px dotted var(--color-border);
+}
+
+.svg {
+  width: 120px;
+  height: 32px;
+  flex-shrink: 0;
+}

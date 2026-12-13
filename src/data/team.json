@@ -1,0 +1,7 @@
+[
+  { "slug": "babka-hela", "imie": "Babka Hela", "rola": "Założycielka, szeptucha główna", "specjalizacja": ["zmory", "strzygi", "szeptanie"], "staz": 50, "region": "Podlasie", "dostepnosc": "po zmierzchu, pon–sob", "cytat": "Ja tam faktur nie rozumiem, ale zmorę wyczuję przez telefon." },
+  { "slug": "zosia", "imie": "Zosia", "rola": "Wnuczka, prezeska, obsługa klienta", "specjalizacja": ["wyceny", "domowiki", "abonamenty"], "staz": 4, "region": "Kraków", "dostepnosc": "pon–pt, 9:00–17:00", "cytat": "Babcia szepcze, ja wystawiam fakturę. Tak działa nowoczesna tradycja." },
+  { "slug": "wujek-tadeusz", "imie": "Wujek Tadeusz", "rola": "Specjalista ds. wód", "specjalizacja": ["utopce", "rusałki", "mamuny"], "staz": 22, "region": "Małopolska, okolice Wisły", "dostepnosc": "o zmierzchu, codziennie", "cytat": "Z utopcem trzeba jak z sąsiadem: krótko i na piśmie." },
+  { "slug": "pani-marianna", "imie": "Pani Marianna", "rola": "Zielarka, prowadząca Szkołę Szeptania", "specjalizacja": ["zioła", "wianki", "kursy"], "staz": 31, "region": "Podlasie i Kraków", "dostepnosc": "wt–czw", "cytat": "Bylica rośnie wszędzie. Tylko trzeba wiedzieć, kiedy ją zerwać." },
+  { "slug": "kuba", "imie": "Kuba", "rola": "Leśnik, negocjator", "specjalizacja": ["borowy", "południce"], "staz": 7, "region": "Puszcza Niepołomicka", "dostepnosc": "w dzień, weekendy", "cytat": "Borowy nie jest zły. Po prostu nie lubi, jak ktoś zostawia puszki." }
+]

@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "C:/Users/krakow/Documents/GitHub/szeptucha-i-partnerzy",
+  "configFile": null,
+  "mode": "development",
+  "pid": 18088,
+  "startTime": "win32:639327051193853203",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}

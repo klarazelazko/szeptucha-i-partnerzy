@@ -1,0 +1,73 @@
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: var(--color-obsidian);
+  border-bottom: 1px solid var(--color-hairline);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1rem;
+  color: var(--color-bone-muted);
+}
+
+.label {
+  color: var(--color-brass);
+}
+
+.body {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.date {
+  width: 3.5rem;
+  flex-shrink: 0;
+  padding: 0.5rem 0;
+  background: var(--color-obsidian);
+  border: 1px solid rgba(158, 133, 91, 0.6);
+  text-align: center;
+}
+
+.day {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--color-bone);
+  font-variant-numeric: tabular-nums;
+}
+
+.month {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1rem;
+  color: var(--color-brass);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 500;
+  color: var(--color-bone);
+}
+
+.text {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-bone-muted);
+  text-wrap: pretty;
+}

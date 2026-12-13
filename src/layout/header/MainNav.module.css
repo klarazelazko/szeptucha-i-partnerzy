@@ -1,0 +1,28 @@
+.nav {
+  display: none;
+  align-items: center;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .nav {
+    display: flex;
+  }
+}
+
+.link {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid transparent;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-bone-muted);
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+/* Najechanie i aktywna strona: jasny tekst i mosiężne podkreślenie */
+.link:hover,
+.active {
+  color: var(--color-bone);
+  border-bottom-color: var(--color-brass);
+}

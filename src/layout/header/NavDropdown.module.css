@@ -1,0 +1,56 @@
+.dropdown {
+  position: relative;
+}
+
+/* zerujemy wygląd <button>, resztę daje klasa .link z MainNav */
+.trigger {
+  background: none;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* padding-top tworzy „mostek” – kursor nie opuszcza menu w drodze do listy */
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 14rem;
+  padding-top: 1.25rem;
+}
+
+.list {
+  margin: 0;
+  padding: 0.5rem 0;
+  list-style: none;
+  background: var(--color-slate-panel);
+  border: 1px solid var(--color-hairline);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.item,
+.item:hover {
+  display: block;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  text-decoration: none;
+}
+
+.item {
+  color: var(--color-bone-muted);
+}
+
+.item:hover {
+  background: var(--color-obsidian);
+  color: var(--color-bone);
+}
+
+/* NavLink nadaje globalną klasę "active" (spoza modułu), stąd :global */
+.item:global(.active) {
+  color: var(--color-bone);
+  box-shadow: inset 2px 0 0 var(--color-brass);
+}

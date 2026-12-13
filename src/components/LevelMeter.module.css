@@ -1,0 +1,17 @@
+.meter {
+  display: inline-flex;
+  gap: 4px;
+  vertical-align: middle;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg); /* romb zamiast kółka – motyw ludowy */
+  border: 1.5px solid var(--color-thread);
+  background: transparent;
+}
+
+.filled {
+  background: var(--color-thread);
+}

@@ -1,0 +1,43 @@
+/* sticky + top: 0 → nagłówek zostaje u góry ekranu podczas przewijania */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(20, 21, 19, 0.95);
+  backdrop-filter: blur(4px);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Hamburger tylko poniżej 1024 px; jasna ikona na przezroczystym tle */
+.burger {
+  background: none;
+  color: var(--color-bone);
+}
+
+@media (min-width: 1024px) {
+  .burger {
+    display: none;
+  }
+}
+
+/* Na bardzo wąskich ekranach CTA jest tylko w menu mobilnym */
+@media (max-width: 420px) {
+  .cta {
+    display: none;
+  }
+}

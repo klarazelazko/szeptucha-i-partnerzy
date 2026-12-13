@@ -1,0 +1,92 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1.4rem 1.2rem;
+  background: var(--color-ivory);
+  border: 1px solid var(--color-border);
+  border-top: 5px solid var(--accent, var(--color-forest));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover,
+.card:focus-within {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Każda kategoria ma swój kolor akcentu */
+.card[data-category='przeganianie'] { --accent: var(--color-thread); }
+.card[data-category='negocjacje'] { --accent: var(--color-forest-light); }
+.card[data-category='opieka'] { --accent: var(--color-wax-dark); }
+.card[data-category='ochrona'] { --accent: var(--color-forest); }
+
+.category {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-size: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.link {
+  color: var(--color-forest);
+  text-decoration: none;
+}
+
+/* Rozciągnięcie obszaru kliknięcia linku na całą kartę */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.description {
+  color: var(--color-muted);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.meta {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0 0 0.8rem;
+  font-size: 0.85rem;
+}
+
+.meta dt {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.meta dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.price {
+  margin: 0;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--color-border);
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-thread);
+}
+
+.price span {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--color-muted);
+}

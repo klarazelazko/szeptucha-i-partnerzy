@@ -1,0 +1,7 @@
+.alert {
+  padding: 1rem 1.2rem;
+  border: 2px solid var(--color-thread);
+  border-radius: var(--radius);
+  background: #fbeceb;
+  color: var(--color-thread-dark);
+}

@@ -1,0 +1,29 @@
+.section {
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+/* Tła */
+.dark {
+  background: var(--color-obsidian);
+}
+
+/* Panel ma jaśniejsze tło i mosiężną (półprzezroczystą) linię na dole */
+.panel {
+  position: relative;
+  background: var(--color-slate-panel);
+  border-bottom-color: rgba(158, 133, 91, 0.4);
+}
+
+/* Wąska kolumna – wygodna do czytania (np. FAQ) */
+.narrow {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .md { padding: 5rem 0; }
+  .lg { padding: 6rem 0; }
+}
