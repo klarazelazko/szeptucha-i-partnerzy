@@ -1,5 +1,5 @@
 /**
- * Wspólna „rama” sekcji strony: odstępy góra/dół, tło, dolna linia i kontener.
+ * Wspólna „rama” sekcji strony: odstępy góra/dół, tło i kontener.
  * Dzięki temu każda sekcja strony głównej nie powtarza tych samych styli.
  *
  * @param {'default'|'dark'|'panel'} tone  tło: przezroczyste / czarne / panelowe
