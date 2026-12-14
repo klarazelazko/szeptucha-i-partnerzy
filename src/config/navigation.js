@@ -9,7 +9,7 @@ export const MAIN_NAV = [
   { to: '/oferta', label: 'Oferta' },
   { to: '/bestiariusz', label: 'Bestiariusz' },
   { to: '/zespol', label: 'Zespół' },
-  { to: '/szkola/zapis', label: 'Szkoła Szeptania' },
+  { to: '/szkola', label: 'Szkoła Szeptania' },
 ];
 
 // Podmenu „Dla klienta” – formularze i konto
@@ -36,7 +36,7 @@ export const FOOTER_NAV = [
       { to: '/oferta', label: 'Oferta usług' },
       { to: '/bestiariusz', label: 'Bestiariusz' },
       { to: '/zespol', label: 'Zespół' },
-      { to: '/szkola/zapis', label: 'Szkoła Szeptania' },
+      { to: '/szkola', label: 'Szkoła Szeptania' },
     ],
   },
   {

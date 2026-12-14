@@ -1,0 +1,42 @@
+[
+  {
+    "id": "szczodre-gody",
+    "numer": "I",
+    "nazwa": "Szczodre Gody",
+    "data": "2026-12-21",
+    "miejsce": "Supraśl",
+    "cena": 420,
+    "wolneMiejsca": 4,
+    "opis": "Odnawianie wianków progowych, przygotowanie domostwa do długich nocy oraz zasady opieki nad domowikami w okresie zimowym."
+  },
+  {
+    "id": "gromnica",
+    "numer": "II",
+    "nazwa": "Gromnica",
+    "data": "2027-02-02",
+    "miejsce": "Kraków",
+    "cena": 420,
+    "wolneMiejsca": 7,
+    "opis": "Święcenie świec z czystego wosku pszczelego, okadzanie framug oraz postępowanie przy nagłych zakłóceniach w czasie wichur."
+  },
+  {
+    "id": "jare-gody",
+    "numer": "III",
+    "nazwa": "Jare Gody",
+    "data": "2027-03-20",
+    "miejsce": "Supraśl",
+    "cena": 480,
+    "wolneMiejsca": 9,
+    "opis": "Wiosenne oczyszczanie zagród po zimie, przegląd umów granicznych z borowymi oraz pierwsze wyjście w teren nad rzekę."
+  },
+  {
+    "id": "noc-kupaly",
+    "numer": "IV",
+    "nazwa": "Noc Kupały",
+    "data": "2027-06-21",
+    "miejsce": "Supraśl",
+    "cena": 590,
+    "wolneMiejsca": 6,
+    "opis": "Zjazd główny z nocnymi zajęciami terenowymi, zbiorem ziół o najwyższej mocy oraz egzaminem czeladniczym przed Babką Helą."
+  }
+]

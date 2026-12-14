@@ -15,7 +15,7 @@ export default function SchoolSection() {
           lead="Praktyczne warsztaty rozpoznawania bytów, warzenia ziół i zabezpieczania domostw prowadzone przez Babkę Helę przed najważniejszymi świętami w roku."
         />
         <div className={styles.signup}>
-          <ButtonLink to="/szkola/zapis" size="md" arrow>
+          <ButtonLink to="/szkola" size="md" arrow>
             Zapisz się do Szkoły Szeptania
           </ButtonLink>
           <span className={styles.note}>NABÓR ZIMOWY OTWARTY!</span>

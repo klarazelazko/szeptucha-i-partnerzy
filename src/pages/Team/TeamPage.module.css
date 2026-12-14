@@ -1,0 +1,104 @@
+/* Linia pod nagłówkiem strony i trochę więcej miejsca niż w Ofercie */
+.pageHeader {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+/* ---------- Zdjęcie + opis ---------- */
+
+/* Telefon: jedna kolumna. Komputer: dwie równe kolumny */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.figure {
+  margin: 0;
+  padding: 0.5rem;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-slate-panel);
+}
+
+/* aspect-ratio trzyma kadr 3:2, object-fit: cover przycina zdjęcie zamiast je rozciągać */
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.caption {
+  padding: 0.75rem 0.25rem 0.125rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase; /* w JSON-ie zwykły tekst, wielkie litery robi CSS */
+  color: var(--color-brass);
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Opis pod tytułem: trochę większy i z większą interlinią niż domyślny */
+.heading p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.members {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Oddziały ---------- */
+
+.offices {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.officeGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Przycisk wyrównany do prawej */
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .officeGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .pageHeader {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+
+  .intro {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .heading p {
+    font-size: 1rem;
+  }
+}

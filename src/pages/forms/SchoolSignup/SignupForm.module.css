@@ -1,0 +1,127 @@
+/* Panel formularza (wąska kolumna, wyśrodkowana przez stronę) */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-slate-panel);
+}
+
+.title {
+  margin: 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-hairline);
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  font-weight: 600;
+  color: var(--color-bone);
+  text-align: center;
+}
+
+/* Pola: 1 kolumna na telefonie, 2 od 640 px */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+/* Pole na całą szerokość siatki (lista zjazdów) */
+.wide {
+  grid-column: 1 / -1;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-hairline);
+  text-align: center;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--color-brass);
+  background: var(--color-vermilion);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.submit:hover {
+  background: var(--color-vermilion-hover);
+}
+
+.submitArrow {
+  font-size: 1rem;
+  transition: transform 0.15s;
+}
+
+.submit:hover .submitArrow {
+  transform: translateX(0.25rem);
+}
+
+.note {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-bone-muted);
+}
+
+/* Ramka potwierdzenia po wysłaniu */
+.confirmation {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-brass);
+  background: var(--color-obsidian);
+}
+
+.confirmationIcon {
+  font-size: 1.5rem;
+  color: var(--color-brass);
+}
+
+.confirmationText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.confirmationLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+
+.confirmationMessage {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-bone);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .form {
+    padding: 2rem;
+  }
+}

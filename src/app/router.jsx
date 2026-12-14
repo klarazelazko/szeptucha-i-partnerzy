@@ -72,7 +72,8 @@ const router = createBrowserRouter([
       { path: 'wycena', element: <QuotePage />, handle: { crumb: 'Wycena' } },
       { path: 'wizyta', element: <BookingPage />, handle: { crumb: 'Rezerwacja wizyty' } },
       { path: 'zgoda', element: <ConsentPage />, handle: { crumb: 'Zgoda i wywiad' } },
-      { path: 'szkola/zapis', element: <SchoolSignupPage />, handle: { crumb: 'Zapis do Szkoły Szeptania' } },
+      // Szkoła Szeptania: opis, kalendarz zjazdów i formularz zapisu na jednej stronie
+      { path: 'szkola', element: <SchoolSignupPage />, handle: { crumb: 'Szkoła Szeptania' } },
       { path: 'reklamacja', element: <ComplaintPage />, handle: { crumb: 'Reklamacja' } },
 
       { path: 'konto', element: <AccountPage />, handle: { crumb: 'Moje zgłoszenia' } },

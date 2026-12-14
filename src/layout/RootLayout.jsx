@@ -9,7 +9,7 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import styles from './RootLayout.module.css';
 
-const DARK_PAGES = ['/', '/oferta', '/bestiariusz', '/zgloszenie', '/zgloszenie/potwierdzenie'];
+const DARK_PAGES = ['/', '/oferta', '/bestiariusz', '/zgloszenie', '/zgloszenie/potwierdzenie', '/szkola', '/zespol'];
 
 const DARK_PREFIXES = ['/bestiariusz/'];
 
