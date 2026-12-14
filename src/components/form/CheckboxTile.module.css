@@ -1,0 +1,22 @@
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-obsidian);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-bone-muted);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.tile:hover,
+.checked {
+  border-color: var(--color-brass);
+}
+
+.checked {
+  color: var(--color-bone);
+}

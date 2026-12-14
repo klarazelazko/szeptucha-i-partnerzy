@@ -1,0 +1,19 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--color-bone);
+}
+
+.error {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #e07a6c; /* jaśniejsza czerwień – vermilion byłby nieczytelny na ciemnym tle */
+}
