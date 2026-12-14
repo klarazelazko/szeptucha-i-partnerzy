@@ -1,7 +1,6 @@
 .hero {
   position: relative;
   overflow: hidden;
-  border-bottom: 1px solid var(--color-hairline);
 }
 
 /* Zdjęcie rozciągnięte na całą sekcję, przycięte jak background-size: cover */

@@ -1,6 +1,6 @@
 .section {
   padding: 4rem 0;
-  border-bottom: 1px solid var(--color-hairline);
+  /* Bez linii między sekcjami – oddziela je tylko odstęp i kolor tła */
 }
 
 /* Tła */
@@ -8,11 +8,10 @@
   background: var(--color-obsidian);
 }
 
-/* Panel ma jaśniejsze tło i mosiężną (półprzezroczystą) linię na dole */
+/* Panel ma jaśniejsze tło, które odróżnia go od sąsiednich sekcji */
 .panel {
   position: relative;
   background: var(--color-slate-panel);
-  border-bottom-color: rgba(158, 133, 91, 0.4);
 }
 
 /* Wąska kolumna – wygodna do czytania (np. FAQ) */
