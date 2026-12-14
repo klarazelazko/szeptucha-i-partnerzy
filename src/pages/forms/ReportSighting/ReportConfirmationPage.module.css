@@ -1,0 +1,264 @@
+/* Strona wyśrodkowana w pionie – karta potwierdzenia jak okienko na środku */
+.page {
+  display: flex;
+  align-items: center;
+  min-height: 100%;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+/* Wąska kolumna: 42 rem (672 px), z marginesami bocznymi na telefonie */
+.inner {
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 2rem;
+  border: 1px solid var(--color-brass);
+  background: var(--color-slate-panel);
+}
+
+/* ---------- Pasek protokołu ---------- */
+.protocol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.caseInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.caseIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--color-brass);
+  background: var(--color-obsidian);
+  font-size: 1.25rem;
+  color: var(--color-brass);
+}
+
+.caseNumber,
+.caseCaption {
+  margin: 0;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.caseNumber {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  letter-spacing: 0.05em;
+  color: var(--color-brass);
+}
+
+.caseCaption {
+  font-size: 0.6875rem;
+  line-height: 1rem;
+  color: var(--color-bone-muted);
+}
+
+.badge {
+  padding: 0.25rem 0.625rem;
+  background: var(--color-vermilion);
+  color: var(--color-bone);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* ---------- Tytuł i opis ---------- */
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  line-height: 1.2;
+  font-weight: 600;
+  color: var(--color-bone);
+}
+
+.lead {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--color-bone-muted);
+  text-wrap: pretty;
+}
+
+.lead strong {
+  font-weight: 500;
+  color: var(--color-bone);
+}
+
+/* ---------- Podsumowanie zgłoszenia ---------- */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-obsidian);
+}
+
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.summaryItem dt {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  color: var(--color-bone-muted);
+}
+
+.summaryItem dd {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-bone);
+}
+
+.summaryItem .price {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--color-brass);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Kolejne kroki ---------- */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.stepsTitle {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+
+.stepsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none; /* numery „01.” rysujemy sami */
+  font-size: 0.75rem;
+  line-height: 1.1rem;
+  color: var(--color-bone-muted);
+}
+
+.stepsList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.stepNumber {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  color: var(--color-brass);
+}
+
+/* ---------- Przyciski ---------- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.actions > a {
+  justify-content: center;
+}
+
+/* ---------- Notka pod kartą ---------- */
+.emergency {
+  margin: 1.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-bone-muted);
+}
+
+/* :hover jawnie – globalne a:hover zmieniłoby kolor na czerwony */
+.emergencyPhone,
+.emergencyPhone:hover {
+  color: var(--color-bone);
+}
+
+.emergencyPhone {
+  text-decoration: none;
+}
+
+.emergencyPhone:hover {
+  text-decoration: underline;
+}
+
+@media (min-width: 640px) {
+  .summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
+  .card {
+    padding: 2.5rem;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .lead {
+    font-size: 1rem;
+  }
+}

@@ -25,17 +25,18 @@ export const SYMPTOM_OPTIONS = [
   { value: 'chlod', label: 'Nienaturalny chłód w jednym pokoju' },
 ];
 
-// Tryb wyjazdu – dopłata dodawana do kosztorysu
+// Tryb wyjazdu – dopłata dodawana do kosztorysu.
+// shortLabel = krótsza nazwa do podsumowania na ekranie potwierdzenia
 export const URGENCY_OPTIONS = [
-  { value: 'standard', label: 'Tryb standardowy (48–72 godz.)', description: 'Planowa wizyta w godzinach aktywności bytu', price: 0 },
-  { value: 'pilny', label: 'Pilny dyżur nocny 24/7', description: 'Wyjazd tej samej nocy (+350 zł)', price: 350 },
+  { value: 'standard', label: 'Tryb standardowy (48–72 godz.)', shortLabel: 'Standardowy (48–72 godz.)', description: 'Planowa wizyta w godzinach aktywności bytu', price: 0 },
+  { value: 'pilny', label: 'Pilny dyżur nocny 24/7', shortLabel: 'Pilny dyżur nocny 24/7', description: 'Wyjazd tej samej nocy (+350 zł)', price: 350 },
 ];
 
-// Region – dopłata za dojazd
+// Region – dopłata za dojazd (shortLabel jak wyżej)
 export const REGION_OPTIONS = [
-  { value: 'krakow', label: 'Kraków i okolice do 45 km (0 zł)', price: 0 },
-  { value: 'podlasie', label: 'Podlasie / Supraśl do 45 km (0 zł)', price: 0 },
-  { value: 'inny', label: 'Inny region Polski (+180 zł ryczałt)', price: 180 },
+  { value: 'krakow', label: 'Kraków i okolice do 45 km (0 zł)', shortLabel: 'Kraków / Małopolska', price: 0 },
+  { value: 'podlasie', label: 'Podlasie / Supraśl do 45 km (0 zł)', shortLabel: 'Podlasie / Supraśl', price: 0 },
+  { value: 'inny', label: 'Inny region Polski (+180 zł ryczałt)', shortLabel: 'Inny region Polski', price: 180 },
 ];
 
 /** Szuka opcji po wartości, np. findOption(REGION_OPTIONS, 'inny') → { …, price: 180 } */
