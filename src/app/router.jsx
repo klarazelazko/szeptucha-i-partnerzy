@@ -18,6 +18,7 @@ import BestiaryPage from '../pages/Bestiary/BestiaryPage.jsx';
 import CreatureDetailsPage from '../pages/Bestiary/CreatureDetailsPage.jsx';
 import TeamPage from '../pages/Team/TeamPage.jsx';
 import ReportSightingPage from '../pages/forms/ReportSighting/ReportSightingPage.jsx';
+import ReportConfirmationPage from '../pages/forms/ReportSighting/ReportConfirmationPage.jsx';
 import QuotePage from '../pages/forms/Quote/QuotePage.jsx';
 import BookingPage from '../pages/forms/Booking/BookingPage.jsx';
 import ConsentPage from '../pages/forms/Consent/ConsentPage.jsx';
@@ -59,7 +60,15 @@ const router = createBrowserRouter([
       { path: 'zespol', element: <TeamPage />, handle: { crumb: 'Zespół' } },
 
       // Sześć formularzy (pełne wersje w Lab III–IV)
-      { path: 'zgloszenie', element: <ReportSightingPage />, handle: { crumb: 'Zgłoszenie zjawiska' } },
+      {
+        path: 'zgloszenie',
+        handle: { crumb: 'Zgłoszenie zjawiska' },
+        children: [
+          { index: true, element: <ReportSightingPage /> },
+          // ekran „Zgłoszenie zostało przyjęte” – tu przenosi formularz po wysłaniu
+          { path: 'potwierdzenie', element: <ReportConfirmationPage />, handle: { crumb: 'Potwierdzenie' } },
+        ],
+      },
       { path: 'wycena', element: <QuotePage />, handle: { crumb: 'Wycena' } },
       { path: 'wizyta', element: <BookingPage />, handle: { crumb: 'Rezerwacja wizyty' } },
       { path: 'zgoda', element: <ConsentPage />, handle: { crumb: 'Zgoda i wywiad' } },

@@ -11,9 +11,11 @@
  *    Zmiana usługi → nowy stan → React renderuje stronę → kosztorys ma nowe kwoty.
  * 3. Parametr ?istota=slug (z przycisku „To chyba u mnie” w bestiariuszu)
  *    wypełnia na starcie pole „Podejrzewany byt” i zaznacza pasującą usługę.
+ * 4. Po poprawnym wysłaniu przechodzimy na osobną stronę /zgloszenie/potwierdzenie
+ *    (navigate) i przekazujemy jej podsumowanie zgłoszenia w `state`.
  */
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import PageHeader from '../../../components/PageHeader.jsx';
 import Icon from '../../../components/ui/Icon.jsx';
@@ -83,8 +85,8 @@ export default function ReportSightingPage() {
   // Funkcja w useState wykona się tylko przy pierwszym renderze (tzw. lazy initial state)
   const [form, setForm] = useState(() => getInitialForm(searchParams.get('istota')));
   const [errors, setErrors] = useState({});
-  // Sygnatura przyjętego zgłoszenia – dopóki jest null, nie pokazujemy potwierdzenia
-  const [caseNumber, setCaseNumber] = useState(null);
+  // navigate('/adres') = przejście na inną stronę z kodu (np. po wysłaniu formularza)
+  const navigate = useNavigate();
 
   /**
    * Zmiana jednego pola. Kopiujemy stary obiekt (...form) i podmieniamy jedno pole –
@@ -102,23 +104,6 @@ export default function ReportSightingPage() {
     updateField('symptoms', next);
   }
 
-  function handleSubmit(event) {
-    event.preventDefault(); // bez tego przeglądarka przeładowałaby stronę
-
-    const newErrors = validate(form);
-    setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) {
-      setCaseNumber(null);
-      return;
-    }
-
-    // Tu w prawdziwej aplikacji wysłalibyśmy dane na serwer (np. fetch POST).
-    // Na potrzeby projektu tylko „nadajemy sygnaturę” i pokazujemy potwierdzenie.
-    const year = new Date().getFullYear();
-    const number = Math.floor(100 + Math.random() * 900); // losowa liczba 100–999
-    setCaseNumber(`SP-${year}/${number}`);
-  }
-
   // ---------- Kosztorys: liczony na bieżąco z aktualnego stanu ----------
   const selectedService = findOption(SERVICE_OPTIONS, form.service);
   const estimate = {
@@ -128,6 +113,31 @@ export default function ReportSightingPage() {
     travel: findOption(REGION_OPTIONS, form.region).price,
   };
   estimate.total = estimate.base + estimate.urgency + estimate.travel;
+
+  function handleSubmit(event) {
+    event.preventDefault(); // bez tego przeglądarka przeładowałaby stronę
+
+    const newErrors = validate(form);
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return; // są błędy – zostajemy na formularzu
+
+    // Tu w prawdziwej aplikacji wysłalibyśmy dane na serwer (np. fetch POST)
+    // i dostali od niego numer sprawy. Na potrzeby projektu losujemy go sami.
+    const year = new Date().getFullYear();
+    const number = Math.floor(100 + Math.random() * 900); // losowa liczba 100–999
+
+    // Przejście na stronę potwierdzenia. `state` to dane „doczepione” do przejścia –
+    // nie widać ich w adresie, strona potwierdzenia odczyta je przez useLocation().
+    navigate('/zgloszenie/potwierdzenie', {
+      state: {
+        caseNumber: `SP-${year}/${number}`,
+        serviceName: estimate.serviceName,
+        urgencyLabel: findOption(URGENCY_OPTIONS, form.urgency).shortLabel,
+        regionLabel: findOption(REGION_OPTIONS, form.region).shortLabel,
+        total: estimate.total,
+      },
+    });
+  }
 
   /**
    * Wspólne atrybuty pól tekstowych z walidacją – żeby nie powtarzać ich 3 razy.
@@ -280,19 +290,6 @@ export default function ReportSightingPage() {
               </button>
             </div>
 
-            {/* Potwierdzenie pojawia się dopiero po poprawnym wysłaniu (caseNumber !== null) */}
-            {caseNumber && (
-              <div className={styles.confirm} role="status">
-                <Icon name="check" className={styles.confirmIcon} />
-                <div>
-                  <p className={styles.confirmLabel}>Zgłoszenie przyjęte · Sygn. {caseNumber}</p>
-                  <p className={styles.confirmText}>
-                    Dziękujemy. Zosia przekazała akta do zespołu dyżurnego — oddzwonimy w ciągu 15 minut w celu
-                    potwierdzenia terminu wizji lokalnej.
-                  </p>
-                </div>
-              </div>
-            )}
           </form>
 
           {/* ---------- Prawa kolumna: kosztorys i linia pilna (przyklejone przy przewijaniu) ---------- */}

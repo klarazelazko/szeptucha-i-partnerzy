@@ -14,7 +14,7 @@ import styles from './RootLayout.module.css';
  * Pozostałe (szczegóły, formularze…) są jeszcze w jasnej szacie z Lab I
  * – po ich przestylowaniu wystarczy dopisać tu ich adres.
  */
-const DARK_PAGES = ['/', '/oferta', '/bestiariusz', '/zgloszenie'];
+const DARK_PAGES = ['/', '/oferta', '/bestiariusz', '/zgloszenie', '/zgloszenie/potwierdzenie'];
 
 /**
  * Początki adresów, pod którymi WSZYSTKIE podstrony są ciemne,
