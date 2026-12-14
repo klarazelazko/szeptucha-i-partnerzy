@@ -1,23 +1,37 @@
+/* Mała prostokątna plakietka: przyciemnione tło, kolorowa ramka i jasny tekst */
 .badge {
   display: inline-block;
-  padding: 0.15rem 0.65rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1rem;
   white-space: nowrap;
 }
 
 .wroga {
-  background: #f6dcd9;
-  color: var(--color-thread-dark);
+  background: rgba(69, 10, 10, 0.7);
+  border-color: rgba(185, 28, 28, 0.7);
+  color: #fecaca;
 }
 
 .neutralna {
-  background: #f3e7c7;
-  color: #6f5417;
+  background: rgba(69, 26, 3, 0.6);
+  border-color: rgba(180, 83, 9, 0.6);
+  color: #fde68a;
 }
 
 .przyjazna {
-  background: #dbe9df;
-  color: var(--color-forest);
+  background: rgba(2, 44, 34, 0.6);
+  border-color: rgba(4, 120, 87, 0.6);
+  color: #a7f3d0;
+  font-size: 0.625rem; /* dłuższy tekst („…jeśli nakarmiony”) – odrobinę mniejszy */
+}
+
+/* „bardzo wroga”: pełna czerwień, pogrubienie */
+.extreme {
+  background: var(--color-vermilion);
+  border-color: rgba(248, 113, 113, 0.5);
+  color: var(--color-bone);
+  font-weight: 600;
 }

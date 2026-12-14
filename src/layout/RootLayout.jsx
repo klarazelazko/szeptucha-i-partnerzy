@@ -9,16 +9,23 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import styles from './RootLayout.module.css';
 
+/**
+ * Widoki przestylowane już na ciemny motyw.
+ * Pozostałe (szczegóły, formularze…) są jeszcze w jasnej szacie z Lab I
+ * – po ich przestylowaniu wystarczy dopisać tu ich adres.
+ */
+const DARK_PAGES = ['/', '/oferta', '/bestiariusz'];
+
 export default function RootLayout() {
-  // Strona główna ma sekcje „od krawędzi do krawędzi”, więc nie dostaje odstępów wokół treści
+  // Ciemne widoki mają tło „od krawędzi do krawędzi” i same ustalają swoje odstępy
   const { pathname } = useLocation();
-  const isHome = pathname === '/';
+  const isDark = DARK_PAGES.includes(pathname);
 
   return (
     <div className={styles.shell}>
       <DispatchBar />
       <Header />
-      <main className={isHome ? styles.mainFull : styles.main} id="tresc">
+      <main className={isDark ? styles.mainDark : styles.main} id="tresc">
         <Outlet />
       </main>
       <Footer />

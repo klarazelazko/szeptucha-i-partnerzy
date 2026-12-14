@@ -12,8 +12,8 @@ import { useSearchParams } from 'react-router-dom';
 
 import PageHeader from '../../components/PageHeader.jsx';
 import FilterChips from '../../components/FilterChips.jsx';
+import SortSelect from '../../components/SortSelect.jsx';
 import EmptyState from '../../components/EmptyState.jsx';
-import Button from '../../components/Button.jsx';
 import ServiceCard from './ServiceCard.jsx';
 import services from '../../data/services.json';
 import { SERVICE_CATEGORIES } from '../../data/dictionaries.js';
@@ -26,10 +26,10 @@ const MIN_PRICE = Math.min(...PRICES);
 const MAX_PRICE = Math.max(...PRICES);
 
 const SORT_OPTIONS = {
-  domyslnie: { label: 'Polecane', compare: () => 0 },
-  'cena-rosnaco': { label: 'Cena: od najniższej', compare: (a, b) => a.cenaBazowa - b.cenaBazowa },
-  'cena-malejaco': { label: 'Cena: od najwyższej', compare: (a, b) => b.cenaBazowa - a.cenaBazowa },
-  trudnosc: { label: 'Trudność', compare: (a, b) => a.trudnosc - b.trudnosc },
+  domyslnie: { label: 'Polecane', compare: () => 0 }, // 0 = zostaw kolejność z pliku JSON
+  'cena-rosnaco': { label: 'Cena: rosnąco', compare: (a, b) => a.cenaBazowa - b.cenaBazowa },
+  'cena-malejaco': { label: 'Cena: malejąco', compare: (a, b) => b.cenaBazowa - a.cenaBazowa },
+  trudnosc: { label: 'Trudność: malejąco', compare: (a, b) => b.trudnosc - a.trudnosc },
 };
 
 export default function ServicesPage() {
@@ -78,100 +78,96 @@ export default function ServicesPage() {
     count: services.filter((s) => s.kategoria === value && s.cenaBazowa <= maxPrice).length,
   }));
 
-  const hasActiveFilters = category !== '' || maxPrice !== MAX_PRICE;
-
   return (
-    <div className="container">
-      <PageHeader kicker="Cennik i usługi" title="Oferta">
+    <>
+      <PageHeader title="Oferta">
         Nie tylko wypędzamy. Negocjujemy, opiekujemy się dobrymi duchami i chronimy.
         Ceny bazowe – dokładną wycenę przygotuje kalkulator.
       </PageHeader>
 
-      <div className={styles.layout}>
-        {/* ---------- Panel filtrów ---------- */}
-        <aside className={styles.filters} aria-label="Filtry oferty">
-          <h2 className={styles.filtersTitle}>Filtry</h2>
-
-          <FilterChips
-            label="Kategoria"
-            options={categoryOptions}
-            value={category}
-            onChange={(value) => updateParam('kategoria', value)}
-          />
-
-          <div className={styles.field}>
-            <label htmlFor="maxCena" className={styles.fieldLabel}>
-              Cena bazowa do
-            </label>
-            <span className={styles.rangeValue}>{formatPrice(maxPrice)}</span>
-            <input
-              id="maxCena"
-              type="range"
-              className={styles.range}
-              min={MIN_PRICE}
-              max={MAX_PRICE}
-              step={10}
-              value={maxPrice}
-              onChange={(e) => {
-                const value = Number(e.target.value);
-                // Maksimum = brak filtra, więc usuwamy parametr z URL
-                updateParam('maxCena', value === MAX_PRICE ? '' : value);
-              }}
-            />
-            <div className={styles.rangeScale} aria-hidden="true">
-              <span>{formatPrice(MIN_PRICE)}</span>
-              <span>{formatPrice(MAX_PRICE)}</span>
+      <section className={styles.workspace}>
+        <div className={`container-wide ${styles.layout}`}>
+          {/* ---------- Panel filtrów ---------- */}
+          <aside className={styles.filters} aria-label="Filtry oferty">
+            <div className={styles.filtersHeader}>
+              <h2 className={styles.filtersTitle}>Filtry</h2>
+              <button type="button" className={styles.resetButton} onClick={resetFilters}>
+                Resetuj
+              </button>
             </div>
-          </div>
 
-          {hasActiveFilters && (
-            <Button variant="secondary" onClick={resetFilters}>
-              Wyczyść filtry
-            </Button>
-          )}
-        </aside>
+            <div className={styles.filterGroup}>
+              <FilterChips
+                label="Kategoria"
+                options={categoryOptions}
+                value={category}
+                onChange={(value) => updateParam('kategoria', value)}
+              />
+            </div>
 
-        {/* ---------- Wyniki ---------- */}
-        <section aria-label="Lista usług">
-          <div className={styles.toolbar}>
-            {/* aria-live: czytnik ekranu ogłosi zmianę liczby wyników */}
-            <p className={styles.resultCount} aria-live="polite">
-              Znaleziono <strong>{visibleServices.length}</strong> z {services.length} usług
-            </p>
-            <label className={styles.sort}>
-              Sortuj:
-              <select
-                className={styles.select}
+            <div className={`${styles.field} ${styles.filterGroup}`}>
+              <div className={styles.rangeHeader}>
+                <label htmlFor="maxCena" className={styles.fieldLabel}>
+                  Cena bazowa do
+                </label>
+                <span className={styles.rangeValue}>{formatPrice(maxPrice)}</span>
+              </div>
+              <input
+                id="maxCena"
+                type="range"
+                className={styles.range}
+                min={MIN_PRICE}
+                max={MAX_PRICE}
+                step={10}
+                value={maxPrice}
+                onChange={(e) => {
+                  const value = Number(e.target.value);
+                  // Maksimum = brak filtra, więc usuwamy parametr z URL
+                  updateParam('maxCena', value === MAX_PRICE ? '' : value);
+                }}
+              />
+              <div className={styles.rangeScale} aria-hidden="true">
+                <span>{formatPrice(MIN_PRICE)}</span>
+                <span>{formatPrice(MAX_PRICE)}</span>
+              </div>
+            </div>
+          </aside>
+
+          {/* ---------- Wyniki ---------- */}
+          <div className={styles.results}>
+            <div className={styles.toolbar}>
+              {/* aria-live: czytnik ekranu ogłosi zmianę liczby wyników */}
+              <p className={styles.resultCount} aria-live="polite">
+                Znaleziono <strong>{visibleServices.length}</strong> z {services.length} usług
+              </p>
+              <SortSelect
+                id="sort"
+                options={SORT_OPTIONS}
                 value={sort}
-                onChange={(e) => updateParam('sort', e.target.value === 'domyslnie' ? '' : e.target.value)}
-              >
-                {Object.entries(SORT_OPTIONS).map(([value, option]) => (
-                  <option key={value} value={value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
+                // Domyślne sortowanie = brak parametru w URL
+                onChange={(value) => updateParam('sort', value === 'domyslnie' ? '' : value)}
+              />
+            </div>
 
-          {visibleServices.length > 0 ? (
-            <ul className={styles.grid}>
-              {visibleServices.map((service) => (
-                <li key={service.slug}>
-                  <ServiceCard service={service} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <EmptyState title="Nic tu nie straszy">
-              <p>Żadna usługa nie pasuje do filtrów. Spróbuj podnieść limit ceny.</p>
-              <Button variant="secondary" onClick={resetFilters}>
-                Pokaż całą ofertę
-              </Button>
-            </EmptyState>
-          )}
-        </section>
-      </div>
-    </div>
+            {visibleServices.length > 0 ? (
+              <ul className={styles.grid} aria-label="Lista usług">
+                {visibleServices.map((service) => (
+                  <li key={service.slug}>
+                    <ServiceCard service={service} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <EmptyState tone="dark" title="Nic tu nie straszy">
+                <p>Żadna usługa nie pasuje do filtrów. Spróbuj podnieść limit ceny.</p>
+                <button type="button" className={styles.outlineButton} onClick={resetFilters}>
+                  Pokaż całą ofertę
+                </button>
+              </EmptyState>
+            )}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

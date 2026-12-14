@@ -1,82 +1,165 @@
 /*
- * Wspólny układ widoków-katalogów (Oferta, Bestiariusz):
- * panel filtrów po lewej, siatka kart po prawej.
- * Na wąskich ekranach panel ląduje nad siatką.
+ * Wspólny układ widoków-katalogów (Oferta, Bestiariusz) w ciemnym motywie:
+ * panel filtrów po lewej (3 z 12 kolumn), wyniki po prawej (9 z 12).
+ * Na wąskich ekranach panel ląduje nad wynikami.
  */
+.workspace {
+  padding-top: 1rem;
+  padding-bottom: 5rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
 .layout {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
   align-items: start;
 }
 
+/* ---------- Panel filtrów ---------- */
 .filters {
-  position: sticky;
-  top: 1rem;
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
-  padding: 1.4rem;
-  background: var(--color-ivory);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--color-slate-panel);
+  border: 1px solid var(--color-hairline);
+}
+
+.filtersHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-hairline);
 }
 
 .filtersTitle {
-  font-size: 1.35rem;
   margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  line-height: 2rem;
+  font-weight: 600;
+  color: var(--color-bone);
+}
+
+.resetButton {
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-bone-muted);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.resetButton:hover {
+  color: var(--color-brass);
+}
+
+/* Każda kolejna grupa filtrów jest oddzielona cienką linią od poprzedniej.
+   Linię rysujemy na <div> wokół grupy, a nie na <fieldset> – ramka fieldsetu przecinałaby się z <legend>. */
+.filterGroup + .filterGroup {
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-hairline);
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.5rem;
 }
 
 .fieldLabel {
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--color-muted);
+  color: var(--color-bone-muted);
 }
 
-.input,
-.select {
+.input {
   width: 100%;
-  padding: 0.6rem 0.8rem;
-  border: 1.5px solid var(--color-border);
-  border-radius: 8px;
-  background: #fff;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: 0;
+  background: var(--color-obsidian);
+  color: var(--color-bone);
   font-family: var(--font-sans);
-  font-size: 0.95rem;
-  color: var(--color-text);
+  font-size: 0.75rem;
+  line-height: 1rem;
 }
 
-.input:focus,
-.select:focus {
+.input::placeholder {
+  color: rgba(181, 175, 164, 0.6); /* --color-bone-muted z przezroczystością */
+}
+
+.input:focus {
   outline: none;
-  border-color: var(--color-forest-light);
-  box-shadow: 0 0 0 3px rgba(47, 90, 68, 0.15);
+  border-color: var(--color-brass);
 }
 
-.range {
-  width: 100%;
-  accent-color: var(--color-thread);
+/* Wiersz „CENA BAZOWA DO …… 1500 zł” */
+.rangeHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .rangeValue {
   font-family: var(--font-serif);
-  font-size: 1.3rem;
-  font-weight: 700;
-  color: var(--color-thread);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-brass);
+}
+
+/*
+ * Własny wygląd suwaka: cienki pasek i kwadratowy mosiężny uchwyt.
+ * Uchwyt trzeba opisać osobno dla Chrome/Safari (-webkit-) i Firefoksa (-moz-).
+ */
+.range {
+  width: 100%;
+  height: 4px;
+  margin: 0.5rem 0;
+  appearance: none;
+  background: var(--color-hairline);
+  cursor: pointer;
+}
+
+.range::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  appearance: none;
+  background: var(--color-brass);
+  border: 1px solid var(--color-bone);
+}
+
+.range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--color-brass);
+  border: 1px solid var(--color-bone);
+  border-radius: 0;
 }
 
 .rangeScale {
   display: flex;
   justify-content: space-between;
-  font-size: 0.75rem;
-  color: var(--color-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-bone-muted);
+}
+
+/* ---------- Wyniki ---------- */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
 }
 
 .toolbar {
@@ -85,38 +168,33 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-bottom: 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--color-hairline);
 }
 
 .resultCount {
   margin: 0;
-  color: var(--color-muted);
+  font-size: 0.875rem;
+  color: var(--color-bone-muted);
 }
 
 .resultCount strong {
-  color: var(--color-forest);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-bone);
 }
 
-.sort {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.9rem;
-}
-
-.sort .select {
-  width: auto;
-}
-
+/* Siatka kart: 1 kolumna na telefonie, 2 na tablecie, 3 na dużym ekranie */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: 1fr;
   gap: 1.25rem;
-  list-style: none;
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
+/* Karty w jednym rzędzie mają równą wysokość */
 .grid > li {
   display: flex;
 }
@@ -125,12 +203,48 @@
   flex: 1;
 }
 
-@media (max-width: 860px) {
+/* Przycisk w pustym stanie: ciemny z mosiężną ramką */
+.outlineButton {
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--color-brass);
+  background: transparent;
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.outlineButton:hover {
+  background: var(--color-obsidian);
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
   .filters {
-    position: static;
+    grid-column: span 3;
+    /* panel „przykleja się” pod nagłówkiem podczas przewijania długiej listy */
+    position: sticky;
+    top: 6rem;
+  }
+
+  .results {
+    grid-column: span 9;
+  }
+}
+
+@media (min-width: 1280px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

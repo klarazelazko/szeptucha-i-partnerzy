@@ -13,6 +13,7 @@ export default function FilterChips({ label, options, value, onChange, allLabel 
   const allOptions = [{ value: '', label: allLabel }, ...options];
 
   return (
+    // <fieldset> + <legend> grupują przyciski pod wspólnym podpisem (czytnik ekranu go odczyta)
     <fieldset className={styles.group}>
       <legend className={styles.legend}>{label}</legend>
       <div className={styles.chips}>
@@ -28,6 +29,7 @@ export default function FilterChips({ label, options, value, onChange, allLabel 
               onClick={() => onChange(option.value)}
             >
               {option.label}
+              {/* Licznik nie jest potrzebny przy „Wszystkie” (count = undefined) */}
               {option.count !== undefined && <span className={styles.count}>{option.count}</span>}
             </button>
           );
