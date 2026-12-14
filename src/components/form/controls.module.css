@@ -1,0 +1,63 @@
+/*
+ * Wygląd kontrolek ciemnych formularzy: <input>, <textarea>, <select>.
+ * Importujemy ten plik w formularzu i nadajemy klasę: className={controls.input}.
+ */
+.input,
+.textarea,
+.select {
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-hairline);
+  border-radius: 0;
+  background: var(--color-obsidian);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  transition: border-color 0.15s;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: rgba(181, 175, 164, 0.6); /* bone-muted z przezroczystością */
+}
+
+/* Fokus: mosiężna ramka zamiast domyślnej obwódki przeglądarki */
+.input:focus,
+.textarea:focus,
+.select:focus {
+  outline: none;
+  border-color: var(--color-brass);
+}
+
+/* Pole z błędem (aria-invalid ustawiamy w JSX) */
+.input[aria-invalid='true'],
+.textarea[aria-invalid='true'] {
+  border-color: #e07a6c;
+}
+
+.textarea {
+  min-height: 4.5rem;
+  resize: vertical; /* tylko w pionie – w poziomie rozjechałby układ */
+}
+
+/* <select> ze strzałką: systemową chowamy, własną (ikona) kładziemy na prawej krawędzi */
+.selectWrapper {
+  position: relative;
+}
+
+.select {
+  padding-right: 2.25rem;
+  appearance: none;
+  cursor: pointer;
+}
+
+.selectArrow {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  font-size: 1.1rem;
+  color: var(--color-bone-muted);
+  transform: translateY(-50%);
+  pointer-events: none; /* kliknięcie w strzałkę ma trafić w <select> pod nią */
+}

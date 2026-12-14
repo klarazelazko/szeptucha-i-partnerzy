@@ -1,0 +1,61 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-obsidian);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.card:hover,
+.checked {
+  border-color: var(--color-brass);
+}
+
+/* Nazwa po lewej, kółko radia po prawej */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.title {
+  color: var(--color-bone);
+}
+
+.description {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-bone-muted);
+}
+
+.meta {
+  padding-top: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-brass);
+  font-variant-numeric: tabular-nums; /* cyfry o równej szerokości */
+}
+
+/* Wariant „large”: duża szeryfowa nazwa (rodzaj usługi) */
+.large .title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+}
+
+/* Wariant „compact”: mniejsza nazwa bezszeryfowa (tryb wyjazdu) */
+.compact .title {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+.compact .description {
+  margin-top: -0.25rem;
+}

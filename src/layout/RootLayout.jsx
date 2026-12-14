@@ -14,7 +14,7 @@ import styles from './RootLayout.module.css';
  * Pozostałe (szczegóły, formularze…) są jeszcze w jasnej szacie z Lab I
  * – po ich przestylowaniu wystarczy dopisać tu ich adres.
  */
-const DARK_PAGES = ['/', '/oferta', '/bestiariusz'];
+const DARK_PAGES = ['/', '/oferta', '/bestiariusz', '/zgloszenie'];
 
 export default function RootLayout() {
   // Ciemne widoki mają tło „od krawędzi do krawędzi” i same ustalają swoje odstępy

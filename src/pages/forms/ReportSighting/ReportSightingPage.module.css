@@ -1,0 +1,218 @@
+/*
+ * Układ: formularz 8 z 12 kolumn, kosztorys 4 z 12 (od 1024 px).
+ * Na węższych ekranach kosztorys ląduje pod formularzem.
+ */
+.workspace {
+  padding-top: 1rem;
+  padding-bottom: 5rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start; /* bez tego kolumny rozciągnęłyby się do równej wysokości i sticky by nie działał */
+}
+
+/* ---------- Formularz ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-slate-panel);
+}
+
+/* Siatka 2 kolumn dla kart i pól (na telefonie 1 kolumna) */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.groupLabel {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 500;
+  color: var(--color-bone);
+}
+
+.symptoms {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.625rem;
+}
+
+/* Stopka formularza: notka po lewej, przycisk po prawej */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.footerNote {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-bone-muted);
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.75rem;
+  border: 1px solid var(--color-vermilion);
+  background: var(--color-vermilion);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.submit:hover {
+  background: var(--color-vermilion-hover);
+  border-color: var(--color-brass);
+}
+
+.submitArrow {
+  font-size: 1rem;
+  transition: transform 0.15s;
+}
+
+.submit:hover .submitArrow {
+  transform: translateX(0.25rem);
+}
+
+/* Potwierdzenie po wysłaniu */
+.confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-brass);
+  background: var(--color-obsidian);
+}
+
+.confirmIcon {
+  font-size: 1.5rem;
+  color: var(--color-brass);
+}
+
+.confirmLabel {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  text-transform: uppercase;
+  color: var(--color-brass);
+}
+
+.confirmText {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: var(--color-bone);
+}
+
+/* ---------- Prawa kolumna ---------- */
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.urgent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(140, 45, 35, 0.7); /* vermilion z przezroczystością */
+  background: var(--color-obsidian);
+}
+
+.urgentBadge {
+  align-self: flex-start; /* plakietka szeroka na tekst, nie na całą kartę */
+  padding: 0.125rem 0.5rem;
+  background: var(--color-vermilion);
+  color: var(--color-bone);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Numer jest linkiem tel: – na telefonie od razu dzwoni.
+   :hover podajemy jawnie, bo globalne a:hover zmieniłoby kolor na czerwony */
+.urgentPhone,
+.urgentPhone:hover {
+  color: var(--color-bone);
+}
+
+.urgentPhone {
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.urgentPhone:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-brass);
+}
+
+.urgentText {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: var(--color-bone-muted);
+  text-wrap: pretty;
+}
+
+/* ---------- Tablet: 2 kolumny w siatkach ---------- */
+@media (min-width: 640px) {
+  .grid,
+  .symptoms {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ---------- Komputer: formularz + kosztorys obok siebie ---------- */
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .form {
+    grid-column: span 8;
+    padding: 2rem;
+  }
+
+  .aside {
+    grid-column: span 4;
+    position: sticky; /* kosztorys „jedzie” razem z przewijaniem */
+    top: 6rem; /* pod przyklejonym nagłówkiem */
+  }
+}

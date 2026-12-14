@@ -1,0 +1,55 @@
+/*
+ * Własny wygląd kółka radia i kwadratu checkboxa w ciemnym motywie.
+ * appearance: none chowa systemowy wygląd – zostaje pusty element, który rysujemy sami.
+ * Pole nadal jest prawdziwym <input>, więc działa klawiatura i czytnik ekranu.
+ */
+.radio,
+.checkbox {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+  appearance: none;
+  border: 1px solid var(--color-hairline);
+  background: var(--color-slate-panel);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.radio {
+  border-radius: 50%;
+}
+
+/* Zaznaczone radio: czerwone kółko z jasną kropką (gradient od środka) */
+.radio:checked {
+  border-color: var(--color-vermilion);
+  background: radial-gradient(circle, var(--color-bone) 0 28%, var(--color-vermilion) 32%);
+}
+
+/* Zaznaczony checkbox: czerwony kwadrat z „ptaszkiem” narysowanym obramowaniem ::after */
+.checkbox {
+  position: relative;
+}
+
+.checkbox:checked {
+  border-color: var(--color-vermilion);
+  background: var(--color-vermilion);
+}
+
+.checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border: solid var(--color-bone);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.radio:focus-visible,
+.checkbox:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
