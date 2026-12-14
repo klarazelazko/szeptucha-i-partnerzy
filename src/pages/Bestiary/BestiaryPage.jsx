@@ -9,8 +9,9 @@ import { useSearchParams } from 'react-router-dom';
 
 import PageHeader from '../../components/PageHeader.jsx';
 import FilterChips from '../../components/FilterChips.jsx';
+import SortSelect from '../../components/SortSelect.jsx';
 import EmptyState from '../../components/EmptyState.jsx';
-import Button from '../../components/Button.jsx';
+import ButtonLink from '../../components/ui/ButtonLink.jsx';
 import CreatureCard from './CreatureCard.jsx';
 import creatures from '../../data/creatures.json';
 import { CREATURE_TYPES, CREATURE_CHARACTERS } from '../../data/dictionaries.js';
@@ -19,8 +20,8 @@ import styles from '../../styles/catalog.module.css';
 
 const SORT_OPTIONS = {
   nazwa: { label: 'Alfabetycznie', compare: (a, b) => a.nazwa.localeCompare(b.nazwa, 'pl') },
-  'zagrozenie-malejaco': { label: 'Najgroźniejsze', compare: (a, b) => b.poziomZagrozenia - a.poziomZagrozenia },
-  'zagrozenie-rosnaco': { label: 'Najłagodniejsze', compare: (a, b) => a.poziomZagrozenia - b.poziomZagrozenia },
+  'zagrozenie-malejaco': { label: 'Zagrożenie: malejąco', compare: (a, b) => b.poziomZagrozenia - a.poziomZagrozenia },
+  'zagrozenie-rosnaco': { label: 'Zagrożenie: rosnąco', compare: (a, b) => a.poziomZagrozenia - b.poziomZagrozenia },
 };
 
 /** Czy istota pasuje do wpisanej frazy? Szukamy w nazwie, objawach i opisie. */
@@ -80,94 +81,86 @@ export default function BestiaryPage() {
     ).length,
   }));
 
-  const hasActiveFilters = query || type || character;
-
   return (
-    <div className="container">
-      <PageHeader kicker="Baza wiedzy" title="Bestiariusz słowiański">
-        Coś stuka po nocy, mleko kwaśnieje, a skarpetki znikają? Wpisz objaw
-        i sprawdź, kto mógł się u Ciebie zadomowić.
-      </PageHeader>
+    <>
+      <PageHeader title="Bestiariusz słowiański" kicker="Baza wiedzy" />
 
-      <div className={styles.layout}>
-        <aside className={styles.filters} aria-label="Wyszukiwarka i filtry bestiariusza">
-          <h2 className={styles.filtersTitle}>Szukaj istoty</h2>
+      <section className={styles.workspace}>
+        <div className={`container-wide ${styles.layout}`}>
+          <aside className={styles.filters} aria-label="Wyszukiwarka i filtry bestiariusza">
+            <div className={styles.filtersHeader}>
+              <h2 className={styles.filtersTitle}>Szukaj istoty</h2>
+              <button type="button" className={styles.resetButton} onClick={resetFilters}>
+                Resetuj
+              </button>
+            </div>
 
-          <div className={styles.field}>
-            <label htmlFor="q" className={styles.fieldLabel}>
-              Nazwa lub objaw
-            </label>
-            {/* type="search" daje w przeglądarce przycisk „×” do czyszczenia pola */}
-            <input
-              id="q"
-              type="search"
-              className={styles.input}
-              placeholder="np. mokre ślady, pech…"
-              value={query}
-              onChange={(e) => updateParam('q', e.target.value)}
-            />
-          </div>
+            <div className={`${styles.field} ${styles.filterGroup}`}>
+              <label htmlFor="q" className={styles.fieldLabel}>
+                Nazwa lub objaw
+              </label>
+              {/* type="search" daje w przeglądarce przycisk „×” do czyszczenia pola */}
+              <input
+                id="q"
+                type="search"
+                className={styles.input}
+                placeholder="np. mokre ślady, pech…"
+                value={query}
+                onChange={(e) => updateParam('q', e.target.value)}
+              />
+            </div>
 
-          <FilterChips
-            label="Typ"
-            options={typeOptions}
-            value={type}
-            onChange={(value) => updateParam('typ', value)}
-          />
+            <div className={styles.filterGroup}>
+              <FilterChips
+                label="Typ"
+                options={typeOptions}
+                value={type}
+                onChange={(value) => updateParam('typ', value)}
+              />
+            </div>
 
-          <FilterChips
-            label="Charakter"
-            options={characterOptions}
-            value={character}
-            onChange={(value) => updateParam('charakter', value)}
-          />
+            <div className={styles.filterGroup}>
+              <FilterChips
+                label="Charakter"
+                options={characterOptions}
+                value={character}
+                onChange={(value) => updateParam('charakter', value)}
+              />
+            </div>
+          </aside>
 
-          {hasActiveFilters && (
-            <Button variant="secondary" onClick={resetFilters}>
-              Wyczyść filtry
-            </Button>
-          )}
-        </aside>
-
-        <section aria-label="Lista istot">
-          <div className={styles.toolbar}>
-            <p className={styles.resultCount} aria-live="polite">
-              Znaleziono <strong>{visibleCreatures.length}</strong> z {creatures.length} istot
-            </p>
-            <label className={styles.sort}>
-              Sortuj:
-              <select
-                className={styles.select}
-                value={sort}
-                onChange={(e) => updateParam('sort', e.target.value === 'nazwa' ? '' : e.target.value)}
-              >
-                {Object.entries(SORT_OPTIONS).map(([value, option]) => (
-                  <option key={value} value={value}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
-
-          {visibleCreatures.length > 0 ? (
-            <ul className={styles.grid}>
-              {visibleCreatures.map((creature) => (
-                <li key={creature.slug}>
-                  <CreatureCard creature={creature} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <EmptyState title="Nie znamy takiej istoty">
-              <p>
-                Może to coś nowego? Opisz objawy w zgłoszeniu, a Babka Hela sprawdzi to osobiście.
+          <div className={styles.results}>
+            <div className={styles.toolbar}>
+              <p className={styles.resultCount} aria-live="polite">
+                Znaleziono <strong>{visibleCreatures.length}</strong> z {creatures.length} istot
               </p>
-              <Button to="/zgloszenie">Zgłoś zjawisko</Button>
-            </EmptyState>
-          )}
-        </section>
-      </div>
-    </div>
+              <SortSelect
+                id="sort"
+                options={SORT_OPTIONS}
+                value={sort}
+                onChange={(value) => updateParam('sort', value === 'nazwa' ? '' : value)}
+              />
+            </div>
+
+            {visibleCreatures.length > 0 ? (
+              <ul className={styles.grid} aria-label="Lista istot">
+                {visibleCreatures.map((creature) => (
+                  <li key={creature.slug}>
+                    <CreatureCard creature={creature} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <EmptyState tone="dark" title="Nie znamy takiej istoty">
+                <p>
+                  Może to coś nowego? Opisz objawy w zgłoszeniu, a Babka Hela sprawdzi to osobiście.
+                </p>
+                <ButtonLink to="/zgloszenie">Zgłoś zjawisko</ButtonLink>
+              </EmptyState>
+            )}
+          </div>
+        </div>
+      </section>
+    </>
   );
 }

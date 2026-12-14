@@ -14,8 +14,8 @@
   background: var(--color-linen);
 }
 
-/* Strona główna: bez odstępów, ciemne tło aż do stopki */
-.mainFull {
+/* Ciemne widoki (strona główna, Oferta, Bestiariusz): bez odstępów, ciemne tło aż do stopki */
+.mainDark {
   flex: 1;
   background: var(--color-obsidian);
 }

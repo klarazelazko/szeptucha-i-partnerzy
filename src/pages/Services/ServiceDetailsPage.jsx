@@ -9,6 +9,7 @@ import Button from '../../components/Button.jsx';
 import Ornament from '../../components/Ornament.jsx';
 import LevelMeter from '../../components/LevelMeter.jsx';
 import EmptyState from '../../components/EmptyState.jsx';
+import Icon from '../../components/ui/Icon.jsx';
 import ServiceCard from './ServiceCard.jsx';
 import services from '../../data/services.json';
 import creatures from '../../data/creatures.json';
@@ -52,7 +53,7 @@ export default function ServiceDetailsPage() {
         <article>
           {/* Link do oferty od razu przefiltrowanej po tej kategorii */}
           <Link to={`/oferta?kategoria=${service.kategoria}`} className={styles.kicker}>
-            {category.icon} {category.label}
+            <Icon name={category.icon} /> {category.label}
           </Link>
           <h1>{service.nazwa}</h1>
           <p className={styles.lead}>{service.krotkiOpis}</p>
