@@ -16,10 +16,17 @@ import styles from './RootLayout.module.css';
  */
 const DARK_PAGES = ['/', '/oferta', '/bestiariusz', '/zgloszenie'];
 
+/**
+ * Początki adresów, pod którymi WSZYSTKIE podstrony są ciemne,
+ * np. /bestiariusz/zmora, /bestiariusz/utopiec (karta istoty dla każdego sluga).
+ */
+const DARK_PREFIXES = ['/bestiariusz/'];
+
 export default function RootLayout() {
   // Ciemne widoki mają tło „od krawędzi do krawędzi” i same ustalają swoje odstępy
   const { pathname } = useLocation();
-  const isDark = DARK_PAGES.includes(pathname);
+  const isDark =
+    DARK_PAGES.includes(pathname) || DARK_PREFIXES.some((prefix) => pathname.startsWith(prefix));
 
   return (
     <div className={styles.shell}>

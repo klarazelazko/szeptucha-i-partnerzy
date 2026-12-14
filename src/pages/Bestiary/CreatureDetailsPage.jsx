@@ -1,12 +1,17 @@
 /**
  * Karta istoty: /bestiariusz/:slug
- * Objawy, metoda postępowania, poziom zagrożenia oraz przyciski:
- * „To chyba u mnie” (zgłoszenie z wybraną istotą) i link do powiązanej usługi.
+ * Jeden komponent obsługuje wszystkie istoty – slug z adresu wskazuje,
+ * którą istotę wyciągnąć z creatures.json (zamiast 12 osobnych stron).
+ *
+ * Układ (ciemny motyw):
+ *  - po lewej: nazwa, opis, objawy i metoda postępowania,
+ *  - po prawej: „przyklejona” karta charakterystyki z przyciskami
+ *    „To chyba u mnie” (zgłoszenie z wybraną istotą) i linkiem do usługi,
+ *  - pod spodem: inne istoty tego samego typu (te same karty co w bestiariuszu).
  */
 import { Link, useParams } from 'react-router-dom';
 
-import Button from '../../components/Button.jsx';
-import Ornament from '../../components/Ornament.jsx';
+import ButtonLink from '../../components/ui/ButtonLink.jsx';
 import LevelMeter from '../../components/LevelMeter.jsx';
 import EmptyState from '../../components/EmptyState.jsx';
 import CreatureCard from './CreatureCard.jsx';
@@ -15,8 +20,7 @@ import creatures from '../../data/creatures.json';
 import services from '../../data/services.json';
 import { CREATURE_TYPES } from '../../data/dictionaries.js';
 import { capitalize } from '../../utils/format.js';
-import styles from '../../styles/details.module.css';
-import ownStyles from './CreatureDetailsPage.module.css';
+import styles from './CreatureDetailsPage.module.css';
 
 // Od tego poziomu pokazujemy ostrzeżenie o pilnym kontakcie
 const URGENT_LEVEL = 5;
@@ -25,14 +29,15 @@ export default function CreatureDetailsPage() {
   const { slug } = useParams();
   const creature = creatures.find((c) => c.slug === slug);
 
+  // Zły adres, np. /bestiariusz/smok – zamiast pustej strony pokazujemy komunikat
   if (!creature) {
     return (
-      <div className="container">
-        <EmptyState headingLevel={1} title="Tej istoty nie ma w bestiariuszu">
+      <div className={styles.page}>
+        <EmptyState tone="dark" headingLevel={1} title="Tej istoty nie ma w bestiariuszu">
           <p>Albo jeszcze jej nie opisaliśmy, albo bardzo dobrze się ukrywa.</p>
-          <Button to="/bestiariusz" variant="secondary">
+          <ButtonLink to="/bestiariusz" variant="outline">
             Wróć do bestiariusza
-          </Button>
+          </ButtonLink>
         </EmptyState>
       </div>
     );
@@ -41,91 +46,112 @@ export default function CreatureDetailsPage() {
   const service = services.find((s) => s.slug === creature.usluga);
   const sameType = creatures.filter((c) => c.typ === creature.typ && c.slug !== creature.slug);
   const isUrgent = creature.poziomZagrozenia >= URGENT_LEVEL;
+  const typeLabel = CREATURE_TYPES[creature.typ];
 
   return (
-    <div className="container">
+    <div className={styles.page}>
       <Link to="/bestiariusz" className={styles.back}>
-        ← Cały bestiariusz
+        <span aria-hidden="true">←</span> Cały bestiariusz
       </Link>
 
       <div className={styles.layout}>
-        <article>
-          <Link to={`/bestiariusz?typ=${creature.typ}`} className={styles.kicker}>
-            Istota {creature.typ}
-          </Link>
-          <h1>{creature.nazwa}</h1>
-          <p className={styles.lead}>{creature.opis}</p>
+        {/* ===== Lewa kolumna: opis istoty ===== */}
+        <article className={styles.content}>
+          <header className={styles.intro}>
+            <h1 className={styles.title}>{creature.nazwa}</h1>
+            <p className={styles.lead}>{creature.opisSzczegolowy}</p>
+          </header>
 
           {/* role="alert" – czytnik ekranu od razu odczyta ostrzeżenie */}
           {isUrgent && (
-            <p className={ownStyles.alert} role="alert">
+            <p className={styles.alert} role="alert">
               <strong>Najwyższy poziom zagrożenia.</strong> Nie działaj na własną rękę, zgłoś
               zjawisko od razu albo dzwoń na linię alarmową 24/7.
             </p>
           )}
 
-          <section className={styles.section}>
-            <h2>Objawy</h2>
-            <ul className={styles.list}>
-              {creature.objawy.map((symptom) => (
-                <li key={symptom}>{capitalize(symptom)}</li>
+          {/* aria-labelledby łączy sekcję z jej nagłówkiem (dostępność) */}
+          <section className={styles.section} aria-labelledby="objawy">
+            <h2 id="objawy" className={styles.heading}>
+              Objawy
+            </h2>
+            <ul className={styles.symptoms}>
+              {creature.objawySzczegolowe.map((symptom) => (
+                <li key={symptom}>{symptom}</li>
               ))}
             </ul>
           </section>
 
-          <section className={`${styles.section} ${styles.callout}`}>
-            <h2>Metoda postępowania</h2>
+          <section className={styles.method} aria-labelledby="metoda">
+            <h2 id="metoda" className={styles.heading}>
+              Metoda postępowania
+            </h2>
             <p>{creature.metoda}</p>
           </section>
         </article>
 
-        <aside className={styles.aside} aria-label="Najważniejsze informacje">
+        {/* ===== Prawa kolumna: karta charakterystyki ===== */}
+        <aside className={styles.spec} aria-label="Karta charakterystyki istoty">
+          {/* <dl> = lista „nazwa → wartość”, idealna na dane techniczne */}
           <dl className={styles.facts}>
-            <div>
+            <div className={styles.fact}>
               <dt>Typ</dt>
-              <dd>{CREATURE_TYPES[creature.typ]}</dd>
+              <dd className={styles.factValue}>{typeLabel}</dd>
             </div>
-            <div>
+            <div className={styles.fact}>
               <dt>Charakter</dt>
               <dd>
                 <CharacterBadge creature={creature} />
               </dd>
             </div>
-            <div>
+            <div className={styles.fact}>
               <dt>Zagrożenie</dt>
               <dd>
                 <LevelMeter value={creature.poziomZagrozenia} label="Poziom zagrożenia" />
               </dd>
             </div>
-            <div>
+            <div className={styles.fact}>
               <dt>Pora aktywności</dt>
-              <dd>{capitalize(creature.poraAktywnosci)}</dd>
+              <dd className={styles.factValue}>{capitalize(creature.poraAktywnosci)}</dd>
             </div>
           </dl>
+
           <div className={styles.actions}>
-            {/* Kluczowe przejście: bestiariusz → formularz z już wybraną istotą */}
-            <Button to={`/zgloszenie?istota=${creature.slug}`}>To chyba u mnie</Button>
+            {/* Kluczowe przejście: istota → formularz zgłoszenia z już wybraną istotą */}
+            <ButtonLink to={`/zgloszenie?istota=${creature.slug}`} className={styles.reportButton}>
+              To chyba u mnie
+            </ButtonLink>
+            {/* Usługa może nie istnieć (literówka w JSON) – wtedy po prostu jej nie pokazujemy */}
             {service && (
-              <Button to={`/oferta/${service.slug}`} variant="secondary">
+              <Link to={`/oferta/${service.slug}`} className={styles.serviceLink}>
                 Usługa: {service.nazwa}
-              </Button>
+              </Link>
             )}
           </div>
         </aside>
       </div>
 
+      {/* ===== Inne istoty tego samego typu ===== */}
       {sameType.length > 0 && (
-        <section className={styles.section}>
-          <Ornament />
-          <h2>Inne istoty typu „{CREATURE_TYPES[creature.typ].toLowerCase()}”</h2>
-          <ul className={styles.related}>
-            {sameType.map((c) => (
-              <li key={c.slug}>
-                <CreatureCard creature={c} />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <>
+          {/* Ozdobny separator: przerywane linie i mosiężny romb pośrodku */}
+          <div className={styles.divider} aria-hidden="true">
+            <span />
+          </div>
+
+          <section className={styles.related} aria-labelledby="inne-istoty">
+            <h2 id="inne-istoty" className={styles.relatedTitle}>
+              Inne istoty typu „{typeLabel.toLowerCase()}”
+            </h2>
+            <ul className={styles.grid}>
+              {sameType.map((c) => (
+                <li key={c.slug}>
+                  <CreatureCard creature={c} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
       )}
     </div>
   );

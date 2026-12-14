@@ -8,9 +8,15 @@
     "poziomZagrozenia": 3,
     "objawy": ["duszenie we śnie", "ciężar na piersi", "splątane włosy"],
     "poraAktywnosci": "noc",
-    "metoda": "Zatkać dziurkę od klucza, okadzić sypialnię, zawołać ją po imieniu na rano. W razie powtórek: amulet nad łóżkiem.",
+    "metoda": "Zatkać dziurkę od klucza woskiem pszczelim, położyć pod poduszkę gałązkę ciernia lub zamówić przeganianie z zabezpieczeniem progu sypialni.",
     "opis": "Dusza, która w nocy opuszcza ciało i siada śpiącym na piersi. Po angielsku „nightmare”, stąd słowo.",
-    "usluga": "przegnanie-zmory"
+    "usluga": "przegnanie-zmory",
+    "opisSzczegolowy": "Nocna zjawa siadająca na piersi śpiącego. Często okazuje się sąsiadką, która wcale nie wie, że w nocy opuszcza ciało.",
+    "objawySzczegolowe": [
+      "Duszenie we śnie i nagłe wybudzanie z krzykiem",
+      "Wyraźny ciężar na piersi mimo braku problemów krążeniowych",
+      "Splątane włosy i zgnieciona poduszka o świcie"
+    ]
   },
   {
     "slug": "domowik",
@@ -21,9 +27,15 @@
     "poziomZagrozenia": 1,
     "objawy": ["stukanie", "znikające drobiazgi", "zła passa po kłótni"],
     "poraAktywnosci": "noc",
-    "metoda": "Nie przeganiać! Zostawiać mleko i okruszki za piecem, nie kłócić się przy nim. Przy przeprowadzce zaprosić go do nowego domu.",
+    "metoda": "Zostawić na noc miseczkę ciepłego mleka z miodem oraz okruch chleba. Przy powtarzających się konfliktach zamówić mediację pojednawczą.",
     "opis": "Opiekuńczy duch domu. Dba o domowników, dopóki ci dbają o niego.",
-    "usluga": "abonament-zadowolony-domowik"
+    "usluga": "abonament-zadowolony-domowik",
+    "opisSzczegolowy": "Opiekuńczy duch domostwa zamieszkujący okolice pieca lub kotłowni. Pilnuje dobytku, dopóki domownicy zachowują spokój i szacunek.",
+    "objawySzczegolowe": [
+      "Ciche stukanie za listwami lub w pobliżu pieca po północy",
+      "Znikające klucze i drobiazgi odnajdywane po tygodniu na widoku",
+      "Nagła zła passa i drobne awarie bezpośrednio po domowej kłótni"
+    ]
   },
   {
     "slug": "utopiec",
@@ -34,9 +46,15 @@
     "poziomZagrozenia": 4,
     "objawy": ["mokre ślady", "zapach mułu", "wołanie znad rzeki"],
     "poraAktywnosci": "zmierzch",
-    "metoda": "Nie odpowiadać na wołanie. Nie kąpać się po zmroku. Najlepiej zawrzeć ugodę z pomocą specjalisty.",
+    "metoda": "Nie odpowiadać na wołanie po zmroku. Wyznaczyć granicę brzegową gałęzią olchy i zawrzeć ugodę wodną z pomocą szeptuchy.",
     "opis": "Duch topielca mieszkający w rzekach i stawach. Wciąga do wody, ale da się z nim negocjować.",
-    "usluga": "ugoda-z-utopcem"
+    "usluga": "ugoda-z-utopcem",
+    "opisSzczegolowy": "Strażnik rzek, stawów i podtopionych piwnic. Szczególnie aktywny po zmierzchu w pobliżu ujęć wody i starych studni.",
+    "objawySzczegolowe": [
+      "Mokre ślady bosej stopy prowadzące od rzeki lub łazienki",
+      "Gęsty zapach mułu i tataraku mimo suchej pogody",
+      "Nocne wołanie po imieniu dochodzące znad brzegu"
+    ]
   },
   {
     "slug": "poludnica",
@@ -47,9 +65,15 @@
     "poziomZagrozenia": 3,
     "objawy": ["omdlenia w upale", "postać w bieli na polu"],
     "poraAktywnosci": "południe",
-    "metoda": "Nie pracować w polu w samo południe. Jeśli zada zagadkę, odpowiadać spokojnie i do skutku.",
+    "metoda": "Między dwunastą a czternastą zejść z pola w cień. Jeśli zada zagadkę, odpowiadać spokojnie i do skutku, a przy powtarzających się spotkaniach zamówić mediację.",
     "opis": "Kobieta w bieli, która pojawia się w upalne południe w zbożu i zadaje zagadki.",
-    "usluga": "mediacja-z-poludnica"
+    "usluga": "mediacja-z-poludnica",
+    "opisSzczegolowy": "Wysoka postać w bieli, która w upalne południe przechadza się po łanach zboża. Zadaje pracującym zagadki i karze tych, którzy nie szanują pory odpoczynku.",
+    "objawySzczegolowe": [
+      "Nagłe omdlenia i zawroty głowy podczas pracy w polu",
+      "Biała sylwetka widziana kątem oka między kłosami",
+      "Szelest zboża przy zupełnie bezwietrznej pogodzie"
+    ]
   },
   {
     "slug": "strzyga",
@@ -60,9 +84,15 @@
     "poziomZagrozenia": 5,
     "objawy": ["wyssana energia", "zniknięte zwierzęta"],
     "poraAktywnosci": "noc",
-    "metoda": "Nie działać samodzielnie. Natychmiast zgłosić. Zamknąć zwierzęta w oborze, nie wychodzić po zmroku.",
+    "metoda": "Nie działać na własną rękę. Natychmiast zgłosić zjawisko, zamknąć zwierzęta w oborze i nie wychodzić po zmroku do przyjazdu specjalisty terenowego.",
     "opis": "Istota z dwiema duszami. Najgroźniejsza pozycja w bestiariuszu.",
-    "usluga": "ochrona-przed-strzyga"
+    "usluga": "ochrona-przed-strzyga",
+    "opisSzczegolowy": "Istota urodzona z dwiema duszami, z których jedna po śmierci nie chce odejść. Najgroźniejsza pozycja w naszym bestiariuszu, wymaga interwencji zespołu terenowego.",
+    "objawySzczegolowe": [
+      "Nagłe, wielodniowe osłabienie domowników bez uchwytnej przyczyny",
+      "Znikające kury, kozy i koty z zamkniętych pomieszczeń",
+      "Skrobanie w okiennice i ślady pazurów na framugach"
+    ]
   },
   {
     "slug": "bies",
@@ -73,9 +103,15 @@
     "poziomZagrozenia": 4,
     "objawy": ["kłótnie", "pech", "psujące się sprzęty"],
     "poraAktywnosci": "noc",
-    "metoda": "Przestać się kłócić (trudne). Okadzić dom, posypać próg solą, zamówić wypędzenie.",
+    "metoda": "Przez trzy dni nie podnosić głosu (trudne). Okadzić dom ziołami, posypać próg solą i zamówić wypędzenie, zanim bies się zadomowi.",
     "opis": "Złośliwy duch, który żywi się kłótniami. Na stronie opinii zostawił nam jedną gwiazdkę.",
-    "usluga": "wypedzenie-biesa"
+    "usluga": "wypedzenie-biesa",
+    "opisSzczegolowy": "Złośliwy duch, który żywi się domowymi kłótniami i rośnie w siłę z każdym podniesionym głosem. Na stronie opinii zostawił nam jedną gwiazdkę.",
+    "objawySzczegolowe": [
+      "Kłótnie wybuchające o drobiazgi, zwykle wieczorem",
+      "Seria pecha: rozlane mleko, zgubione dokumenty, spóźnione autobusy",
+      "Psujące się sprzęty, które w serwisie działają bez zarzutu"
+    ]
   },
   {
     "slug": "licho",
@@ -86,9 +122,15 @@
     "poziomZagrozenia": 2,
     "objawy": ["ciągły drobny pech", "„licho nie śpi”"],
     "poraAktywnosci": "cała doba",
-    "metoda": "Nie wywoływać licha (dosłownie). Wymieść kąty, zamówić przepędzenie.",
+    "metoda": "Nie wywoływać licha (dosłownie, nawet w żartach). Wymieść wszystkie kąty, wynieść stare graty z piwnicy i zamówić przepędzenie.",
     "opis": "Chude, jednookie, wiecznie czuwające. Przynosi pech, którego nie da się wytłumaczyć.",
-    "usluga": "przepedzenie-licha"
+    "usluga": "przepedzenie-licha",
+    "opisSzczegolowy": "Chude, jednookie i wiecznie czuwające. Przynosi drobny, uparty pech, którego nie da się wytłumaczyć ani przeczekać.",
+    "objawySzczegolowe": [
+      "Ciągły drobny pech, który nie mija od tygodni",
+      "Przedmioty spadające z półek bez żadnego powodu",
+      "Uczucie bycia obserwowanym z ciemnego kąta"
+    ]
   },
   {
     "slug": "mamuna",
@@ -99,9 +141,15 @@
     "poziomZagrozenia": 5,
     "objawy": ["zagrożenie dla niemowląt (podmienianie)"],
     "poraAktywnosci": "noc",
-    "metoda": "Czerwona wstążka na łóżeczku, nie zostawiać niemowlęcia samego przed chrztem. Pilne zgłoszenie!",
+    "metoda": "Zawiązać czerwoną wstążkę na łóżeczku i nie zostawiać niemowlęcia samego przed chrztem. To pilne zgłoszenie, dzwoń od razu.",
     "opis": "Wodna istota, która podmienia niemowlęta na swoje dzieci.",
-    "usluga": "czerwona-wstazka"
+    "usluga": "czerwona-wstazka",
+    "opisSzczegolowy": "Wodna istota czająca się przy strumieniach i młynach. Podmienia nieochrzczone niemowlęta na własne, kapryśne dzieci.",
+    "objawySzczegolowe": [
+      "Niemowlę nagle płaczliwe, jakby „nie swoje”",
+      "Mokre ślady przy łóżeczku i zapach rzecznej wody",
+      "Kołysanie nucone za oknem, gdy nikogo nie ma"
+    ]
   },
   {
     "slug": "borowy",
@@ -112,9 +160,15 @@
     "poziomZagrozenia": 2,
     "objawy": ["błądzenie w lesie", "śmiech między drzewami"],
     "poraAktywnosci": "dzień",
-    "metoda": "Przeprosić las, zostawić podarek na pniu, przełożyć ubranie na lewą stronę, żeby znaleźć drogę.",
+    "metoda": "Przeprosić las na głos i zostawić podarek na pniu. Aby znaleźć drogę, przełożyć ubranie na lewą stronę, a przy dłuższym sporze zamówić porozumienie.",
     "opis": "Gospodarz lasu. Nie jest zły, ale nie lubi, gdy ktoś hałasuje albo śmieci.",
-    "usluga": "porozumienie-z-borowym"
+    "usluga": "porozumienie-z-borowym",
+    "opisSzczegolowy": "Gospodarz lasu i opiekun zwierzyny. Nie jest zły, ale nie znosi hałasu, śmieci i grzybiarzy, którzy depczą mu podszyt.",
+    "objawySzczegolowe": [
+      "Błądzenie po dobrze znanym lesie i powrót w to samo miejsce",
+      "Śmiech i pohukiwanie między drzewami",
+      "Ścieżka, która nagle znika w zaroślach"
+    ]
   },
   {
     "slug": "rusalka",
@@ -125,9 +179,15 @@
     "poziomZagrozenia": 3,
     "objawy": ["śpiew nad wodą", "mokre wianki"],
     "poraAktywnosci": "noc",
-    "metoda": "Nie podchodzić do wody, gdy słychać śpiew. W Zielone Świątki zostawić na brzegu wstążkę lub wianek.",
+    "metoda": "Nie podchodzić do wody, gdy słychać śpiew. W Zielone Świątki zostawić na brzegu wstążkę lub wianek, a przy natarczywych wizytach zawrzeć ugodę.",
     "opis": "Duch wodny, który tańczy nad brzegiem i śpiewa. Bywa kapryśna, ale z szacunkiem da się ją ugłaskać.",
-    "usluga": "ugoda-z-utopcem"
+    "usluga": "ugoda-z-utopcem",
+    "opisSzczegolowy": "Duch wodny, który w księżycowe noce tańczy nad brzegiem i śpiewa. Bywa kapryśna, ale z szacunkiem i podarkiem da się ją ugłaskać.",
+    "objawySzczegolowe": [
+      "Śpiew nad wodą słyszany tylko przez jedną osobę",
+      "Mokre wianki zostawiane na progu lub płocie",
+      "Ślady tańca, czyli wydeptane kręgi w nadbrzeżnej trawie"
+    ]
   },
   {
     "slug": "bannik",
@@ -138,9 +198,15 @@
     "poziomZagrozenia": 2,
     "objawy": ["sprawy z łazienką", "dziwne odgłosy w łaźni"],
     "poraAktywnosci": "wieczór",
-    "metoda": "Zostawić mu ostatnią kąpiel (po trzeciej zmianie łaźnia należy do bannika) i kawałek mydła.",
+    "metoda": "Zostawić mu ostatnią kąpiel (po trzeciej zmianie łaźnia należy do bannika) i kawałek mydła. Nie kąpać się po północy.",
     "opis": "Duch łaźni. Dziś mieszka głównie w łazienkach i saunach.",
-    "usluga": "dobre-stosunki-z-bannikiem"
+    "usluga": "dobre-stosunki-z-bannikiem",
+    "opisSzczegolowy": "Duch łaźni, który dawniej pilnował bani, a dziś mieszka głównie w łazienkach i saunach. Nie lubi, gdy ktoś kąpie się o niewłaściwej porze.",
+    "objawySzczegolowe": [
+      "Kranu nie da się dokręcić, a woda raz parzy, raz mrozi",
+      "Dziwne odgłosy i stukanie w rury po zmroku",
+      "Zaparowane lustro z odciśniętą małą dłonią"
+    ]
   },
   {
     "slug": "uboze",
@@ -151,8 +217,14 @@
     "poziomZagrozenia": 1,
     "objawy": ["skrzat zależny od dokarmiania", "dobrobyt znika, gdy nie dostaje jedzenia"],
     "poraAktywnosci": "noc",
-    "metoda": "Dokarmiać regularnie. Pierwszą łyżkę każdej potrawy zostawić dla ubożęcia.",
+    "metoda": "Dokarmiać regularnie. Pierwszą łyżkę każdej potrawy zostawić dla ubożęcia, a przed wyjazdem poprosić sąsiadów o opiekę albo wykupić abonament.",
     "opis": "Mały skrzat, który przynosi dobrobyt rodzinie, która o niego dba.",
-    "usluga": "opieka-nad-ubozem"
+    "usluga": "opieka-nad-ubozem",
+    "opisSzczegolowy": "Mały skrzat zamieszkujący za piecem lub pod progiem. Przynosi dobrobyt rodzinie, która o niego dba, i zabiera go, gdy zostanie zapomniany.",
+    "objawySzczegolowe": [
+      "Drobne przychody i szczęśliwe zbiegi okoliczności, gdy jest najedzony",
+      "Dobrobyt znika, gdy przestaje dostawać jedzenie",
+      "Okruszki znikające spod pieca w ciągu jednej nocy"
+    ]
   }
 ]

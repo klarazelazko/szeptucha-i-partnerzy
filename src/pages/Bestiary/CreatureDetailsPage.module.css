@@ -1,7 +1,304 @@
+/*
+ * Karta istoty (ciemny motyw).
+ * Uwaga: global.css ładuje się po modułach, ale selektory klas (.x) i tak
+ * wygrywają z selektorami elementów (h1, p). Wyjątek: globalne a:hover –
+ * dlatego linki mają tu własne :hover z kolorem.
+ */
+
+/* Wąski kontener strony (72rem ≈ 1150 px) z odstępami u góry i u dołu */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 2.5rem 1.5rem 4rem;
+  color: var(--color-bone-muted);
+}
+
+/* ===== Powrót do listy ===== */
+.back,
+.back:hover {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back {
+  color: var(--color-bone-muted);
+}
+
+.back:hover {
+  color: var(--color-brass);
+}
+
+/* ===== Dwie kolumny: treść (8/12) + karta charakterystyki (4/12) ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr; /* na telefonie jedna pod drugą */
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-bone);
+}
+
+.lead {
+  max-width: 65ch; /* wygodna długość wiersza */
+  margin: 0;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* Wspólny styl nagłówków sekcji „Objawy” i „Metoda postępowania” */
+.heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-bone);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Lista objawów z mosiężnym rombem zamiast kropki */
+.symptoms {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.symptoms li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.symptoms li::before {
+  content: '◆';
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--color-brass);
+}
+
+/* Ramka z metodą: panel z mosiężną kreską po lewej */
+.method {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--color-slate-panel);
+  border: 1px solid var(--color-hairline);
+  border-left: 2px solid var(--color-brass);
+}
+
+.method p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+/* Ostrzeżenie dla istot z poziomem 5 (strzyga, mamuna) */
 .alert {
-  padding: 1rem 1.2rem;
-  border: 2px solid var(--color-thread);
-  border-radius: var(--radius);
-  background: #fbeceb;
-  color: var(--color-thread-dark);
+  margin: 0;
+  padding: 1rem 1.25rem;
+  background: rgba(69, 10, 10, 0.7);
+  border: 1px solid rgba(185, 28, 28, 0.7);
+  color: #fecaca;
+  font-size: 0.875rem;
+}
+
+/* ===== Karta charakterystyki ===== */
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--color-slate-panel);
+  border: 1px solid var(--color-hairline);
+  border-top: 2px solid var(--color-vermilion);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+/* Wiersz: etykieta po lewej, wartość po prawej, cienka linia pod spodem */
+.fact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+/* Ostatni wiersz bez linii */
+.fact:last-child {
+  padding-bottom: 0.25rem;
+  border-bottom: 0;
+}
+
+.fact dd {
+  margin: 0;
+}
+
+.factValue {
+  font-weight: 600;
+  color: var(--color-bone);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Główny przycisk na całą szerokość, z mosiężną ramką jak we wzorze */
+.reportButton {
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border-color: var(--color-brass);
+}
+
+/* Drugorzędny link do usługi: ciemne tło, ramka podświetla się po najechaniu */
+.serviceLink,
+.serviceLink:hover {
+  padding: 0.75rem 1rem;
+  background: var(--color-obsidian);
+  color: var(--color-bone);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.serviceLink {
+  border: 1px solid var(--color-hairline);
+}
+
+.serviceLink:hover {
+  border: 1px solid var(--color-brass);
+}
+
+/* ===== Separator: - - - ◆ - - - ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.5rem;
+}
+
+/* ::before i ::after to przerywane linie po obu stronach rombu */
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed var(--color-hairline);
+}
+
+/* Sam romb – kwadracik obrócony o 45° */
+.divider span {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-brass);
+  transform: rotate(45deg);
+}
+
+/* ===== Inne istoty tego typu ===== */
+.related {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.relatedTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 600;
+  color: var(--color-bone);
+}
+
+/* Siatka kart: 1 / 2 / 3 kolumny; karty w rzędzie mają równą wysokość */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  display: flex;
+}
+
+.grid > li > * {
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding: 3.5rem 3rem 4.5rem;
+  }
+
+  .layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .content {
+    grid-column: span 8;
+  }
+
+  /* Karta „przykleja się” pod nagłówkiem podczas przewijania */
+  .spec {
+    grid-column: span 4;
+    position: sticky;
+    top: 6rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
