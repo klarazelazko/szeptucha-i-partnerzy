@@ -1,19 +1,14 @@
-/**
- * Ekran „Zgłoszenie zostało przyjęte” (/zgloszenie/potwierdzenie).
- *
- * Formularz po wysłaniu robi navigate('/zgloszenie/potwierdzenie', { state: {...} }).
- * Tutaj odczytujemy te dane przez useLocation().state i pokazujemy podsumowanie.
- *
- * Gdy ktoś wejdzie tu „z palca” (wpisze adres albo otworzy zakładkę), state jest pusty –
- * nie ma czego potwierdzać, więc <Navigate> od razu przenosi go do formularza.
- */
 import { Navigate, useLocation } from 'react-router-dom';
 
 import ButtonLink from '../../../components/ui/ButtonLink.jsx';
 import { formatPrice } from '../../../utils/format.js';
 import styles from './ReportConfirmationPage.module.css';
 
-// Kolejne kroki po zgłoszeniu – stałe teksty, wyświetlane w pętli jako lista numerowana
+// Potwierdzenie /zgloszenie/potwierdzenie
+// dane przychodzą z navigate(..., { state }) w formularzu, czytamy je przez useLocation().state
+// wejście z palca (brak state) → <Navigate> wraca do formularza
+
+// stałe teksty kroków
 const NEXT_STEPS = [
   'Dyspozytor weryfikuje opisane objawy pod kątem wpisów w Bestiariuszu i przypisuje dyżurną szeptuchę.',
   'Kontaktujemy się telefonicznie, aby potwierdzić dokładny adres oraz zalecenia bezpieczeństwa przed przyjazdem.',
@@ -21,14 +16,14 @@ const NEXT_STEPS = [
 ];
 
 export default function ReportConfirmationPage() {
-  const { state: report } = useLocation();
+  const { state: report } = useLocation(); // state zmienione na nazwę report
 
-  // replace: przekierowanie nie zostaje w historii, więc „wstecz” nie wraca na pusty ekran
+  // replace: „wstecz” nie wraca na pusty ekran
   if (!report) {
     return <Navigate to="/zgloszenie" replace />;
   }
 
-  // Podsumowanie jako tablica – cztery takie same pola rysujemy jednym .map()
+  // tablica → jeden .map() zamiast 4 razy ten sam JSX
   const summary = [
     { label: 'Wybrana usługa', value: report.serviceName },
     { label: 'Tryb wyjazdu', value: report.urgencyLabel },
@@ -40,7 +35,6 @@ export default function ReportConfirmationPage() {
     <div className={styles.page}>
       <div className={styles.inner}>
         <section className={styles.card} aria-labelledby="potwierdzenie-tytul">
-          {/* Plakietka statusu na środku karty, z czerwoną poświatą (box-shadow) */}
           <div className={styles.status}>
             <span className={styles.badge}>Wysłano do dyspozytorni</span>
           </div>
@@ -55,7 +49,7 @@ export default function ReportConfirmationPage() {
             </p>
           </div>
 
-          {/* Dane z formularza – to, co klient wybrał */}
+          {/* co klient wybrał */}
           <dl className={styles.summary}>
             {summary.map((item) => (
               <div key={item.label} className={styles.summaryItem}>
@@ -70,7 +64,7 @@ export default function ReportConfirmationPage() {
             <ol className={styles.stepsList}>
               {NEXT_STEPS.map((step, index) => (
                 <li key={step}>
-                  {/* padStart dopisuje zero z przodu: 1 → „01” */}
+                  {/* padStart: 1 → „01” */}
                   <span className={styles.stepNumber}>{String(index + 1).padStart(2, '0')}.</span>
                   <span>{step}</span>
                 </li>

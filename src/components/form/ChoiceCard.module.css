@@ -14,7 +14,6 @@
   border-color: var(--color-brass);
 }
 
-/* Nazwa po lewej, kółko radia po prawej */
 .header {
   display: flex;
   align-items: center;
@@ -38,10 +37,10 @@
   font-size: 0.75rem;
   line-height: 1rem;
   color: var(--color-brass);
-  font-variant-numeric: tabular-nums; /* cyfry o równej szerokości */
+  font-variant-numeric: tabular-nums; /* cyfry równej szerokości */
 }
 
-/* Wariant „large”: duża szeryfowa nazwa (rodzaj usługi) */
+/* size="large" */
 .large .title {
   font-family: var(--font-serif);
   font-size: 1.25rem;
@@ -49,7 +48,7 @@
   font-weight: 600;
 }
 
-/* Wariant „compact”: mniejsza nazwa bezszeryfowa (tryb wyjazdu) */
+/* size="compact" */
 .compact .title {
   font-size: 0.875rem;
   line-height: 1.25rem;

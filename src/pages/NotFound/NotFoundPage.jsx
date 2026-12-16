@@ -1,19 +1,12 @@
-/**
- * Strona 404 „Ta ścieżka zaprowadziła Cię w gęstwinę” (ciemny motyw).
- *
- * Używana w dwóch miejscach routera:
- * - trasa "*" (nieznany lub jeszcze niegotowy adres) – renderuje się wewnątrz layoutu;
- *   trasa ma handle.dark, więc RootLayout daje jej ciemne tło,
- * - errorElement (błąd w widoku) – wtedy layoutu nie ma, dlatego strona sama
- *   maluje ciemne tło na całą wysokość okna.
- * useRouteError zwraca błąd tylko w drugim przypadku.
- */
 import { useRouteError } from 'react-router-dom';
 
 import ButtonLink from '../../components/ui/ButtonLink.jsx';
 import { CONTACT } from '../../config/navigation.js';
 import styles from './NotFoundPage.module.css';
 
+// Strona 404, dwa użycia w routerze:
+// - trasa "*": w layoucie, ciemne tło przez handle.dark
+// - errorElement: bez layoutu, więc tło maluje sama strona; tylko tu useRouteError zwraca błąd
 export default function NotFoundPage() {
   const error = useRouteError();
 
@@ -21,7 +14,7 @@ export default function NotFoundPage() {
     <div className={styles.page}>
       <div className={styles.inner}>
         <section className={styles.card} aria-labelledby="blad-tytul">
-          {/* Sama liczba jest ozdobą – czytnik ekranu przeczyta nagłówek pod nią */}
+          {/* ozdoba, czytnik czyta nagłówek */}
           <p className={styles.code} aria-hidden="true">
             404
           </p>
@@ -37,7 +30,7 @@ export default function NotFoundPage() {
             </p>
           </div>
 
-          {/* Szczegóły błędu pokazujemy tylko w trybie deweloperskim */}
+          {/* treść błędu tylko w trybie dev (npm run dev) */}
           {error && import.meta.env.DEV && (
             <pre className={styles.error}>{error.statusText || error.message}</pre>
           )}
@@ -47,7 +40,7 @@ export default function NotFoundPage() {
           </ButtonLink>
         </section>
 
-        {/* Numer dyżuru z config/navigation.js – ten sam co w pasku na stronie głównej */}
+        {/* numer z config/navigation.js */}
         <p className={styles.hotline}>
           Pilna sprawa w terenie? Linia dyżurna:{' '}
           <a href={CONTACT.hotlineHref} className={styles.phone}>

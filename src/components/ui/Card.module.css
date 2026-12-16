@@ -1,4 +1,4 @@
-/* margin: 0 – zerujemy domyślne marginesy np. <figure> i <blockquote> */
+/* margin: 0 – <figure> i <blockquote> mają domyślne marginesy */
 .card {
   margin: 0;
   border: 1px solid var(--color-hairline);

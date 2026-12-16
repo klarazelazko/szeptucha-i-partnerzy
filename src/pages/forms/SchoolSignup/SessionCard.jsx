@@ -1,16 +1,8 @@
-/**
- * Karta jednego zjazdu w „Kalendarzu spotkań”.
- * Sama nic nie zapamiętuje – o tym, który zjazd jest wybrany, decyduje strona-rodzic
- * (prop `selected`), a kliknięcie „Wybierz zjazd” tylko ją o tym informuje (onSelect).
- *
- * @param {object}   session   zjazd z schoolSessions.json
- * @param {boolean}  selected  czy to zjazd wybrany w formularzu (czerwony przycisk)
- * @param {function} onSelect  wywoływana z id zjazdu po kliknięciu przycisku
- */
 import { cx } from '../../../utils/classNames.js';
 import { formatPrice, formatSeats, splitDate } from '../../../utils/format.js';
 import styles from './SessionCard.module.css';
 
+// Karta zjazdu; bez stanu – `selected` daje rodzic, onSelect(id) go informuje
 export default function SessionCard({ session, selected, onSelect }) {
   const { day, month } = splitDate(session.data);
   const isFull = session.wolneMiejsca === 0;
@@ -22,7 +14,7 @@ export default function SessionCard({ session, selected, onSelect }) {
       </div>
 
       <div className={styles.body}>
-        {/* <time dateTime> – data czytelna dla maszyn (np. wyszukiwarki), obok skrót dla ludzi */}
+        {/* dateTime: data dla maszyn, w środku skrót dla ludzi */}
         <time className={styles.date} dateTime={session.data}>
           <span className={styles.day}>{day}</span>
           <span className={styles.month}>{month}</span>
@@ -43,7 +35,7 @@ export default function SessionCard({ session, selected, onSelect }) {
           className={cx(styles.pick, selected && styles.pickSelected)}
           onClick={() => onSelect(session.id)}
           disabled={isFull}
-          aria-pressed={selected} // czytnik ekranu powie „wciśnięty” przy wybranym zjeździe
+          aria-pressed={selected} // czytnik powie „wciśnięty”
         >
           {selected ? 'Wybrany zjazd' : 'Wybierz zjazd'}
         </button>

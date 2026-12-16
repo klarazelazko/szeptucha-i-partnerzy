@@ -1,4 +1,3 @@
-/* Cały link: obrazek i tekst w jednym rzędzie */
 .logo,
 .logo:hover {
   display: flex;
@@ -12,7 +11,6 @@
   width: auto;
 }
 
-/* Tekst: nazwa nad regionami, jak było wcześniej */
 .text {
   display: flex;
   flex-direction: column;

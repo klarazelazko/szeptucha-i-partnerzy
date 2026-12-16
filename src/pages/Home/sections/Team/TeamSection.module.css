@@ -1,4 +1,4 @@
-/* Na komputerze dwie równe kolumny: zdjęcie | tekst */
+/* desktop: zdjęcie | tekst */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -13,7 +13,7 @@
   }
 }
 
-/* aspect-ratio trzyma proporcje 4:3 niezależnie od szerokości */
+/* stałe proporcje 4:3 */
 .photo {
   aspect-ratio: 4 / 3;
   overflow: hidden;

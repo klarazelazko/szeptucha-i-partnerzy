@@ -1,19 +1,3 @@
-/**
- * Formularz 1: ZGŁOŚ ZJAWISKO (/zgloszenie)
- *
- * Po lewej formularz w trzech częściach (usługa → objawy → wyjazd i kontakt),
- * po prawej „Wstępny kosztorys”, który przelicza się na żywo, i numer linii pilnej.
- *
- * Jak to działa:
- * 1. Wszystkie odpowiedzi trzymamy w JEDNYM obiekcie stanu `form` (useState).
- *    Każde pole jest „kontrolowane”: pokazuje wartość ze stanu, a onChange ją zmienia.
- * 2. Kosztorys NIE jest osobnym stanem – liczymy go z `form` przy każdym renderze.
- *    Zmiana usługi → nowy stan → React renderuje stronę → kosztorys ma nowe kwoty.
- * 3. Parametr ?istota=slug (z przycisku „To chyba u mnie” w bestiariuszu)
- *    wypełnia na starcie pole „Podejrzewany byt” i zaznacza pasującą usługę.
- * 4. Po poprawnym wysłaniu przechodzimy na osobną stronę /zgloszenie/potwierdzenie
- *    (navigate) i przekazujemy jej podsumowanie zgłoszenia w `state`.
- */
 import { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
@@ -39,12 +23,13 @@ import { formatPrice } from '../../../utils/format.js';
 import controls from '../../../components/form/controls.module.css';
 import styles from './ReportSightingPage.module.css';
 
-/**
- * Stan początkowy formularza.
- * Jeśli w adresie jest znana istota, wpisujemy ją do pola „Podejrzewany byt”,
- * a rodzaj usługi bierzemy z kategorii usługi polecanej dla tej istoty
- * (istota.usluga → usługa w services.json → jej kategoria, np. „przeganianie”).
- */
+// Formularz /zgloszenie: usługa → objawy → wyjazd i kontakt; po prawej kosztorys
+// - cały formularz w jednym obiekcie stanu `form`, pola kontrolowane (value + onChange)
+// - kosztorys to nie stan: liczony z `form` przy każdym renderze
+// - ?istota=slug (z bestiariusza) wypełnia byt i usługę na starcie
+// - po wysłaniu navigate do /zgloszenie/potwierdzenie z danymi w state
+
+// stan startowy; znana istota → jej usługa → kategoria (np. „przeganianie”)
 function getInitialForm(creatureSlug) {
   const creature = creatures.find((c) => c.slug === creatureSlug);
   const service = creature && services.find((s) => s.slug === creature.usluga);
@@ -62,17 +47,13 @@ function getInitialForm(creatureSlug) {
   };
 }
 
-/**
- * Sprawdza pola wymagane. Zwraca obiekt błędów { nazwaPola: 'komunikat' }.
- * Pusty obiekt = formularz poprawny.
- */
+// walidacja: zwraca { pole: 'komunikat' }, pusty obiekt = OK
 function validate(form) {
   const errors = {};
   if (!form.address.trim()) errors.address = 'Podaj miejscowość i ulicę.';
   if (!form.name.trim()) errors.name = 'Podaj imię i nazwisko.';
 
-  // Liczymy same cyfry, więc „+48 600 000 000” i „600000000” są poprawne
-  const digits = form.phone.replace(/\D/g, '');
+  const digits = form.phone.replace(/\D/g, ''); // same cyfry: spacje i + nie przeszkadzają
   if (!digits) errors.phone = 'Podaj telefon – oddzwonimy, żeby potwierdzić termin.';
   else if (digits.length < 9) errors.phone = 'Numer telefonu jest za krótki (min. 9 cyfr).';
 
@@ -82,29 +63,26 @@ function validate(form) {
 export default function ReportSightingPage() {
   const [searchParams] = useSearchParams();
 
-  // Funkcja w useState wykona się tylko przy pierwszym renderze (tzw. lazy initial state)
+  // funkcja w useState: liczy się tylko przy pierwszym renderze
   const [form, setForm] = useState(() => getInitialForm(searchParams.get('istota')));
   const [errors, setErrors] = useState({});
-  // navigate('/adres') = przejście na inną stronę z kodu (np. po wysłaniu formularza)
+  // navigate: przejście na inną stronę z kodu
   const navigate = useNavigate();
 
-  /**
-   * Zmiana jednego pola. Kopiujemy stary obiekt (...form) i podmieniamy jedno pole –
-   * stanu w React nie zmieniamy bezpośrednio, zawsze tworzymy nowy obiekt.
-   * Przy okazji czyścimy błąd tego pola, bo użytkownik właśnie je poprawia.
-   */
+  // nowy obiekt (kopia + jedno pole), bo stanu nie zmienia się bezpośrednio; [name] = pole o tej nazwie
+  // przy okazji czyści błąd tego pola
   function updateField(name, value) {
     setForm((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: undefined }));
   }
 
-  // Objaw zaznaczony → dopisujemy do tablicy, odznaczony → usuwamy z tablicy
+  // zaznaczony → dopisz, odznaczony → usuń z tablicy
   function toggleSymptom(value, isChecked) {
     const next = isChecked ? [...form.symptoms, value] : form.symptoms.filter((s) => s !== value);
     updateField('symptoms', next);
   }
 
-  // ---------- Kosztorys: liczony na bieżąco z aktualnego stanu ----------
+  // kosztorys liczony z bieżącego stanu (nie osobny useState)
   const selectedService = findOption(SERVICE_OPTIONS, form.service);
   const estimate = {
     serviceName: selectedService.label,
@@ -115,16 +93,14 @@ export default function ReportSightingPage() {
   estimate.total = estimate.base + estimate.urgency + estimate.travel;
 
   function handleSubmit(event) {
-    event.preventDefault(); // bez tego przeglądarka przeładowałaby stronę
+    event.preventDefault(); // bez przeładowania strony
 
     const newErrors = validate(form);
     setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return; // są błędy – zostajemy na formularzu
+    if (Object.keys(newErrors).length > 0) return; // są błędy → zostajemy
 
-    // Tu w prawdziwej aplikacji wysłalibyśmy dane na serwer (np. fetch POST).
-
-    // Przejście na stronę potwierdzenia. `state` to dane „doczepione” do przejścia –
-    // nie widać ich w adresie, strona potwierdzenia odczyta je przez useLocation().
+    // brak backendu – tu byłby fetch POST
+    // state: dane doczepione do przejścia, niewidoczne w adresie
     navigate('/zgloszenie/potwierdzenie', {
       state: {
         serviceName: estimate.serviceName,
@@ -135,10 +111,8 @@ export default function ReportSightingPage() {
     });
   }
 
-  /**
-   * Wspólne atrybuty pól tekstowych z walidacją – żeby nie powtarzać ich 3 razy.
-   * aria-invalid i aria-describedby mówią czytnikowi ekranu, że pole ma błąd i gdzie go szukać.
-   */
+  // wspólne propsy pól tekstowych (rozkładane przez {...textFieldProps('x')})
+  // aria-invalid / aria-describedby: czytnik wie, że jest błąd i gdzie
   function textFieldProps(name) {
     return {
       id: `zgloszenie-${name}`,
@@ -156,9 +130,9 @@ export default function ReportSightingPage() {
 
       <section className={styles.workspace}>
         <div className={`container-wide ${styles.layout}`}>
-          {/* noValidate: wyłączamy dymki przeglądarki, błędy pokazujemy sami pod polami */}
+          {/* noValidate: bez dymków przeglądarki, błędy pokazujemy sami */}
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
-            {/* ---------- 1. Rodzaj usługi ---------- */}
+            {/* 1. usługa */}
             <FormSection title="Rodzaj usługi">
               <div className={styles.grid}>
                 {SERVICE_OPTIONS.map((option) => (
@@ -176,7 +150,7 @@ export default function ReportSightingPage() {
               </div>
             </FormSection>
 
-            {/* ---------- 2. Rozpoznanie i objawy ---------- */}
+            {/* 2. objawy */}
             <FormSection title="Rozpoznanie i objawy">
               <Field id="zgloszenie-istota" label="Podejrzewany byt z bestiariusza (opcjonalnie)">
                 <div className={controls.selectWrapper}>
@@ -187,7 +161,7 @@ export default function ReportSightingPage() {
                     onChange={(e) => updateField('creature', e.target.value)}
                   >
                     <option value="">Nie mam pewności — proszę o rozpoznanie na miejscu</option>
-                    {/* Lista istot z bestiariusza; w nawiasie dwa pierwsze objawy jako podpowiedź */}
+                    {/* w nawiasie dwa pierwsze objawy */}
                     {creatures.map((creature) => (
                       <option key={creature.slug} value={creature.slug}>
                         {creature.nazwa} ({creature.objawy.slice(0, 2).join(', ')})
@@ -198,7 +172,7 @@ export default function ReportSightingPage() {
                 </div>
               </Field>
 
-              {/* Grupa checkboxów ma jeden wspólny podpis – stąd role="group" + aria-labelledby */}
+              {/* role="group" + aria-labelledby: wspólny podpis checkboxów */}
               <div className={styles.group} role="group" aria-labelledby="zgloszenie-objawy">
                 <span id="zgloszenie-objawy" className={styles.groupLabel}>
                   Obserwowane objawy
@@ -227,7 +201,7 @@ export default function ReportSightingPage() {
               </Field>
             </FormSection>
 
-            {/* ---------- 3. Tryb wyjazdu i dane kontaktowe ---------- */}
+            {/* 3. wyjazd i kontakt */}
             <FormSection title="Tryb wyjazdu i dane kontaktowe">
               <div className={styles.grid}>
                 {URGENCY_OPTIONS.map((option) => (
@@ -277,7 +251,6 @@ export default function ReportSightingPage() {
               </div>
             </FormSection>
 
-            {/* ---------- Wysyłka ---------- */}
             <div className={styles.footer}>
               <p className={styles.footerNote}>Pełna dyskrecja. Protokół i faktura VAT na życzenie klienta.</p>
               <button type="submit" className={styles.submit}>
@@ -288,7 +261,7 @@ export default function ReportSightingPage() {
 
           </form>
 
-          {/* ---------- Prawa kolumna: kosztorys i linia pilna (przyklejone przy przewijaniu) ---------- */}
+          {/* prawa kolumna (sticky): kosztorys i linia pilna */}
           <aside className={styles.aside} aria-label="Podsumowanie wyceny i linia pilna">
             <EstimateCard estimate={estimate} />
 

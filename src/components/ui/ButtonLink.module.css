@@ -11,12 +11,11 @@
   transition: background-color 0.3s, border-color 0.3s;
 }
 
-/* Rozmiary */
 .sm { padding: 0.625rem 1.25rem; }
 .md { padding: 0.75rem 1.5rem; }
 .lg { padding: 0.875rem 1.75rem; }
 
-/* :hover z kolorem tekstu – inaczej globalne a:hover zmieniłoby go na czerwony */
+/* :hover wprost, bo globalne a:hover zmienia kolor */
 .primary,
 .primary:hover,
 .outline,

@@ -1,4 +1,3 @@
-/* Strona wyśrodkowana w pionie – karta potwierdzenia jak okienko na środku */
 .page {
   display: flex;
   align-items: center;
@@ -8,7 +7,6 @@
   border-bottom: 1px solid var(--color-hairline);
 }
 
-/* Wąska kolumna: 42 rem (672 px), z marginesami bocznymi na telefonie */
 .inner {
   width: 100%;
   max-width: 42rem;
@@ -25,7 +23,7 @@
   background: var(--color-slate-panel);
 }
 
-/* ---------- Plakietka statusu ---------- */
+/* plakietka statusu */
 .status {
   display: flex;
   justify-content: center;
@@ -37,7 +35,7 @@
   padding: 0.625rem 1.25rem;
   border: 1px solid var(--color-brass);
   background: var(--color-vermilion);
-  box-shadow: 0 0 24px rgba(140, 45, 35, 0.45); /* czerwona poświata wokół plakietki */
+  box-shadow: 0 0 24px rgba(140, 45, 35, 0.45); /* poświata */
   color: var(--color-bone);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -46,7 +44,7 @@
   text-transform: uppercase;
 }
 
-/* ---------- Tytuł i opis ---------- */
+/* tytuł i opis */
 .intro {
   display: flex;
   flex-direction: column;
@@ -75,7 +73,7 @@
   color: var(--color-bone);
 }
 
-/* ---------- Podsumowanie zgłoszenia ---------- */
+/* podsumowanie */
 .summary {
   display: grid;
   grid-template-columns: 1fr;
@@ -113,7 +111,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Kolejne kroki ---------- */
+/* kolejne kroki */
 .steps {
   display: flex;
   flex-direction: column;
@@ -137,7 +135,7 @@
   gap: 0.625rem;
   margin: 0;
   padding: 0;
-  list-style: none; /* numery „01.” rysujemy sami */
+  list-style: none; /* numery „01.” są w JSX */
   font-size: 0.75rem;
   line-height: 1.1rem;
   color: var(--color-bone-muted);
@@ -155,7 +153,7 @@
   color: var(--color-brass);
 }
 
-/* ---------- Przyciski ---------- */
+/* przyciski */
 .actions {
   display: flex;
   flex-direction: column;
@@ -168,7 +166,6 @@
   justify-content: center;
 }
 
-/* Drugi przycisk spokojniejszy niż zwykły „outline”: cienka szara ramka, mosiężna dopiero po najechaniu */
 .secondaryButton {
   border-color: var(--color-hairline);
   background: var(--color-obsidian);
@@ -179,7 +176,7 @@
   background: var(--color-obsidian);
 }
 
-/* ---------- Notka pod kartą ---------- */
+/* notka pod kartą */
 .emergency {
   margin: 1.25rem 0 0;
   font-family: var(--font-mono);
@@ -189,7 +186,7 @@
   color: var(--color-bone-muted);
 }
 
-/* :hover jawnie – globalne a:hover zmieniłoby kolor na czerwony */
+/* :hover wprost, bo globalne a:hover zmienia kolor */
 .emergencyPhone,
 .emergencyPhone:hover {
   color: var(--color-bone);

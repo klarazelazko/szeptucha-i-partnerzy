@@ -1,7 +1,6 @@
-/**
- * Funkcje pomocnicze do formatowania tekstów.
- * Intl.NumberFormat formatuje liczby zgodnie z polskimi zasadami (np. "1 500 zł").
- */
+// Funkcje formatujące teksty
+
+// Intl.NumberFormat: cena po polsku, np. „1 500 zł”
 const priceFormatter = new Intl.NumberFormat('pl-PL', {
   style: 'currency',
   currency: 'PLN',
@@ -12,30 +11,22 @@ export function formatPrice(value) {
   return priceFormatter.format(value);
 }
 
-/** Pierwsza litera wielka: "nocna" → "Nocna" */
+// "nocna" → "Nocna"
 export function capitalize(text) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/**
- * Normalizacja tekstu do wyszukiwania: małe litery i bez polskich znaków,
- * żeby „poludnica” znalazło „Południca”.
- * normalize('NFD') rozbija „ą” na „a” + znak diakrytyczny, który potem usuwamy.
- * Litera „ł” się nie rozbija, więc zamieniamy ją osobno.
- */
+// do wyszukiwania: małe litery, bez polskich znaków („poludnica” znajdzie „Południca”)
 export function normalizeText(text) {
   return text
     .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/ł/g, 'l');
+    .normalize('NFD') // „ą” → „a” + ogonek
+    .replace(/[̀-ͯ]/g, '') // usuwa ogonki i kreski
+    .replace(/ł/g, 'l'); // „ł” się nie rozbija, więc osobno
 }
 
-/**
- * Rozbija datę z JSON-a („2026-12-21”) na części do kafelka z datą: 21 / GRU / 2026.
- * Tniemy tekst zamiast używać new Date(), bo Date czyta taki zapis jako czas UTC
- * i w niektórych strefach czasowych dzień mógłby się przesunąć.
- */
+// „2026-12-21” → { day: '21', month: 'GRU', year: '2026' }
+// tniemy tekst, bo new Date() czyta to jako UTC i dzień mógłby się przesunąć
 const MONTHS_SHORT = ['STY', 'LUT', 'MAR', 'KWI', 'MAJ', 'CZE', 'LIP', 'SIE', 'WRZ', 'PAŹ', 'LIS', 'GRU'];
 
 export function splitDate(isoDate) {
@@ -43,11 +34,8 @@ export function splitDate(isoDate) {
   return { day, month: MONTHS_SHORT[Number(month) - 1], year };
 }
 
-/**
- * Liczba wolnych miejsc z poprawną polską odmianą:
- * 1 wolne miejsce, 4 wolne miejsca, 7 wolnych miejsc.
- * Intl.PluralRules zna reguły odmiany i zwraca kategorię: 'one', 'few' albo 'many'.
- */
+// odmiana: 1 wolne miejsce, 4 wolne miejsca, 7 wolnych miejsc
+// Intl.PluralRules zwraca kategorię 'one' / 'few' / 'many'
 const pluralRules = new Intl.PluralRules('pl-PL');
 const SEAT_FORMS = { one: 'wolne miejsce', few: 'wolne miejsca', many: 'wolnych miejsc', other: 'wolnych miejsc' };
 

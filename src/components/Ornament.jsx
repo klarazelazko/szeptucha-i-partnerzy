@@ -1,10 +1,6 @@
-/**
- * Ozdobny separator sekcji inspirowany wycinanką kurpiowską.
- * Rysowany w SVG, więc skaluje się bez utraty jakości i nie wymaga obrazków.
- * aria-hidden – to dekoracja, czytnik ekranu ma ją pominąć.
- */
 import styles from './Ornament.module.css';
 
+// Ozdobny separator w SVG (wycinanka); aria-hidden, bo to dekoracja
 export default function Ornament({ className = '' }) {
   return (
     <div className={`${styles.ornament} ${className}`} aria-hidden="true">

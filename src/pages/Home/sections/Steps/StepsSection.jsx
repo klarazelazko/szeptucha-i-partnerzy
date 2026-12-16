@@ -1,4 +1,3 @@
-/** „Jak działamy?” – nagłówek z przyciskiem i cztery karty kroków (lista numerowana). */
 import Section from '../../../../components/ui/Section.jsx';
 import SectionHeading from '../../../../components/ui/SectionHeading.jsx';
 import ButtonLink from '../../../../components/ui/ButtonLink.jsx';
@@ -6,6 +5,7 @@ import StepCard from './StepCard.jsx';
 import steps from '../../../../data/home/steps.json';
 import styles from './StepsSection.module.css';
 
+// „Jak działamy?”: nagłówek z przyciskiem + karty kroków (<ol>)
 export default function StepsSection() {
   return (
     <Section tone="dark" spacing="md" innerClassName={styles.inner}>

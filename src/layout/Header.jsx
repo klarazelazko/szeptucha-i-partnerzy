@@ -1,9 +1,3 @@
-/**
- * Nagłówek strony – „przyklejony” u góry podczas przewijania.
- * Sam tylko składa mniejsze komponenty z folderu header/:
- * Logo, MainNav (z NavDropdown), LanguageSwitch, przycisk CTA i MobileNav.
- * Trzyma jedynie stan „czy menu mobilne jest otwarte”.
- */
 import { useState } from 'react';
 import Logo from './header/Logo.jsx';
 import MainNav from './header/MainNav.jsx';
@@ -14,6 +8,9 @@ import IconButton from '../components/ui/IconButton.jsx';
 import { PRIMARY_CTA } from '../config/navigation.js';
 import styles from './Header.module.css';
 
+// Nagłówek przyklejony u góry: logo, menu, język, CTA, burger (menu mobilne)
+
+// wspólne id: przycisk wskazuje menu przez aria-controls
 const MOBILE_NAV_ID = 'mobile-nav';
 
 export default function Header() {
@@ -38,12 +35,12 @@ export default function Header() {
             className={styles.burger}
             aria-expanded={isMobileOpen}
             aria-controls={MOBILE_NAV_ID}
-            onClick={() => setIsMobileOpen((open) => !open)}
+            onClick={() => setIsMobileOpen((open) => !open)} // funkcja w setState: bierze aktualną wartość
           />
         </div>
       </div>
 
-      {/* warunkowe renderowanie: menu mobilne istnieje w DOM tylko, gdy jest otwarte */}
+      {/* menu mobilne jest w DOM tylko, gdy otwarte */}
       {isMobileOpen && <MobileNav id={MOBILE_NAV_ID} onNavigate={closeMobile} />}
     </header>
   );

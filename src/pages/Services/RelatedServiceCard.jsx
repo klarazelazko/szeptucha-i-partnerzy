@@ -1,12 +1,8 @@
-/**
- * Mała karta usługi w sekcji „Powiązane usługi kancelarii”.
- * Prostsza niż ServiceCard z katalogu: nazwa, krótki opis, cena i przycisk.
- * Bez etykiety kategorii nad nazwą (tak jak w katalogu ofert).
- */
 import { Link } from 'react-router-dom';
 import { formatPrice } from '../../utils/format.js';
 import styles from './RelatedServiceCard.module.css';
 
+// Mała karta w „Powiązane usługi kancelarii”: nazwa, opis, cena, przycisk
 export default function RelatedServiceCard({ service }) {
   return (
     <article className={styles.card}>
@@ -16,7 +12,7 @@ export default function RelatedServiceCard({ service }) {
       </div>
       <div className={styles.footer}>
         <p className={styles.price}>od {formatPrice(service.cenaBazowa)}</p>
-        {/* aria-label – czytnik ekranu usłyszy, której usługi dotyczy przycisk */}
+        {/* aria-label: czytnik powie, której usługi dotyczy */}
         <Link
           to={`/oferta/${service.slug}`}
           className={styles.button}

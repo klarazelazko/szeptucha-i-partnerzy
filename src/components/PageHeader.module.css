@@ -39,7 +39,7 @@
   text-wrap: pretty;
 }
 
-/* Wariant wyrównany do lewej (strona Zespół): szerszy i większy opis */
+/* align="left" (Zespół) */
 .left {
   align-items: flex-start;
   text-align: left;
@@ -51,7 +51,7 @@
   line-height: 1.625rem;
 }
 
-/* Ozdobna kreska z rombem pośrodku */
+/* kreska z rombem */
 .divider {
   display: flex;
   align-items: center;

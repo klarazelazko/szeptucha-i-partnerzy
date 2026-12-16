@@ -1,8 +1,4 @@
-/*
- * Kolory i rozmiar rombów można zmienić z zewnątrz zmiennymi CSS
- * (--meter-color, --meter-empty, --meter-size), np. w karcie usługi.
- * Domyślnie: mosiężne romby, jak w ciemnym motywie.
- */
+/* kolor i rozmiar można nadpisać z zewnątrz: --meter-color, --meter-empty, --meter-size */
 .meter {
   display: inline-flex;
   align-items: center;
@@ -13,12 +9,11 @@
 .dot {
   width: var(--meter-size, 6px);
   height: var(--meter-size, 6px);
-  transform: rotate(45deg); /* romb zamiast kółka – motyw ludowy */
+  transform: rotate(45deg); /* kwadrat obrócony o 45° = romb */
   border: 1px solid var(--meter-empty, var(--color-bone-muted));
   background: transparent;
 }
 
-/* Romb „zapełniony”: pełny mosiądz */
 .filled {
   border-color: var(--meter-color, var(--color-brass));
   background: var(--meter-color, var(--color-brass));

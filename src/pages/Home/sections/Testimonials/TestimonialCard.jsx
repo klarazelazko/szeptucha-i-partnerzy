@@ -1,7 +1,7 @@
-/** Karta jednej opinii: sygnatura sprawy, cytat i autor. */
 import Card from '../../../../components/ui/Card.jsx';
 import styles from './TestimonialCard.module.css';
 
+// Karta opinii: sygnatura, cytat, autor
 export default function TestimonialCard({ signature, quote, author }) {
   return (
     <Card as="blockquote" tone="dark" interactive className={styles.card}>

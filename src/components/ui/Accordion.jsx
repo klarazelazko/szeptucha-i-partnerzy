@@ -1,23 +1,15 @@
-/**
- * Akordeon: lista pytań, z których otwarte jest najwyżej jedno.
- *
- * Stan `openIndex` (useState) trzyma numer otwartej pozycji (null = wszystkie zamknięte).
- * Kliknięcie w otwartą pozycję ją zamyka, w inną – otwiera tę i zamyka poprzednią.
- *
- * @param {{ question: string, answer: string }[]} items
- * @param {number|null} defaultOpenIndex  która pozycja jest otwarta na starcie
- */
 import { useId, useState } from 'react';
 import Icon from './Icon.jsx';
 import { cx } from '../../utils/classNames.js';
 import styles from './Accordion.module.css';
 
+// Akordeon: otwarta najwyżej jedna pozycja (openIndex, null = wszystkie zamknięte)
 export default function Accordion({ items, defaultOpenIndex = null, className }) {
   const [openIndex, setOpenIndex] = useState(defaultOpenIndex);
-  // useId daje unikalny prefiks – łączy przycisk z panelem (aria-controls) bez kolizji id
+  // useId: unikalne id do połączenia przycisku z panelem (aria-controls)
   const baseId = useId();
 
-  const toggle = (index) => setOpenIndex((current) => (current === index ? null : index));
+  const toggle = (index) => setOpenIndex((current) => (current === index ? null : index)); // klik w otwartą zamyka
 
   return (
     <div className={cx(styles.accordion, className)}>
@@ -39,7 +31,7 @@ export default function Accordion({ items, defaultOpenIndex = null, className })
                 <Icon name="expandMore" className={cx(styles.icon, isOpen && styles.iconOpen)} />
               </button>
             </h3>
-            {/* hidden ukrywa zamkniętą odpowiedź także przed czytnikiem ekranu */}
+            {/* hidden: chowa też przed czytnikiem ekranu */}
             <p id={panelId} className={styles.panel} hidden={!isOpen}>
               {item.answer}
             </p>

@@ -1,4 +1,4 @@
-/* sticky + top: 0 → nagłówek zostaje u góry ekranu podczas przewijania */
+/* sticky + top: 0 → nagłówek zostaje u góry przy przewijaniu */
 .header {
   position: sticky;
   top: 0;
@@ -23,7 +23,7 @@
   gap: 0.75rem;
 }
 
-/* Hamburger tylko poniżej 1024 px; jasna ikona na przezroczystym tle */
+/* burger tylko poniżej 1024 px */
 .burger {
   background: none;
   color: var(--color-bone);
@@ -35,7 +35,7 @@
   }
 }
 
-/* Na bardzo wąskich ekranach CTA jest tylko w menu mobilnym */
+/* na bardzo wąskich ekranach CTA tylko w menu mobilnym */
 @media (max-width: 420px) {
   .cta {
     display: none;

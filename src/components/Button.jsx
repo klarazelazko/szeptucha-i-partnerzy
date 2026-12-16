@@ -1,12 +1,8 @@
-/**
- * Uniwersalny przycisk.
- * - z propem `to` renderuje <Link> (nawigacja React Routera, bez przeładowania strony),
- * - bez `to` renderuje zwykły <button>.
- * variant: 'primary' | 'secondary' | 'ghost'
- */
 import { Link } from 'react-router-dom';
 import styles from './Button.module.css';
 
+// Przycisk: z `to` renderuje <Link> (bez przeładowania), bez `to` zwykły <button>
+// variant: 'primary' | 'secondary' | 'ghost'
 export default function Button({ to, variant = 'primary', className = '', children, ...rest }) {
   const classes = `${styles.button} ${styles[variant]} ${className}`;
 

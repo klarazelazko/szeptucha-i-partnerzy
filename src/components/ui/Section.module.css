@@ -1,20 +1,17 @@
 .section {
   padding: 4rem 0;
-  /* Bez linii między sekcjami – oddziela je tylko odstęp i kolor tła */
 }
 
-/* Tła */
 .dark {
   background: var(--color-obsidian);
 }
 
-/* Panel ma jaśniejsze tło, które odróżnia go od sąsiednich sekcji */
 .panel {
   position: relative;
   background: var(--color-slate-panel);
 }
 
-/* Wąska kolumna – wygodna do czytania (np. FAQ) */
+/* width="narrow" (np. FAQ) */
 .narrow {
   max-width: 48rem;
   margin: 0 auto;

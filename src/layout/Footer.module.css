@@ -3,7 +3,7 @@
   padding: 3rem 0;
 }
 
-/* Kolumny: 1 na telefonie, 2 na tablecie, 4 na komputerze */
+/* 1 / 2 / 4 kolumny */
 .columns {
   display: grid;
   grid-template-columns: 1fr;

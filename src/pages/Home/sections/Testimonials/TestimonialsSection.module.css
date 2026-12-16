@@ -4,7 +4,7 @@
   gap: 2rem;
 }
 
-/* Nagłówek w 3 kolumnach: pusta | tytuł na środku | strzałki po prawej */
+/* pusta | tytuł | strzałki */
 .head {
   display: grid;
   grid-template-columns: 1fr;
@@ -28,7 +28,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* „Okno” karuzeli ucina strony poza widokiem */
+/* overflow: hidden ucina pozostałe strony */
 .viewport {
   overflow: hidden;
   padding-bottom: 0.5rem;
@@ -39,7 +39,7 @@
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Każda strona ma 100% szerokości okna i się nie kurczy */
+/* strona = 100% okna, nie kurczy się */
 .page {
   width: 100%;
   flex-shrink: 0;

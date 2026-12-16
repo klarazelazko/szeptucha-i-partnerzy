@@ -1,12 +1,9 @@
-/**
- * Przełącznik języka PL/EN.
- * Na razie zmienia tylko napis – tłumaczenia (i18n) dojdą w Lab V.
- */
 import { useState } from 'react';
 import styles from './LanguageSwitch.module.css';
 
 const LANGUAGES = ['PL', 'EN'];
 
+// Przełącznik PL/EN – na razie zmienia tylko napis (tłumaczenia później)
 export default function LanguageSwitch() {
   const [language, setLanguage] = useState(LANGUAGES[0]);
 

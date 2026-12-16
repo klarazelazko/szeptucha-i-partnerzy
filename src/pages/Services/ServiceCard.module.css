@@ -2,7 +2,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; /* opis u góry, cena zawsze na dole karty */
+  justify-content: space-between; /* cena zawsze na dole */
   gap: 1.25rem;
   padding: 1.5rem;
   background: var(--color-slate-panel);
@@ -16,7 +16,7 @@
   border-color: var(--color-brass);
 }
 
-/* Karta, która pojawia się po zmianie filtra, lekko „wjeżdża” od dołu */
+/* animacja wejścia po zmianie filtra */
 @keyframes cardIn {
   from {
     opacity: 0.4;
@@ -28,7 +28,7 @@
   }
 }
 
-/* Osoby, które wyłączyły animacje w systemie, ich nie dostają */
+/* system ustawiony na „mniej ruchu” → bez animacji */
 @media (prefers-reduced-motion: reduce) {
   .card {
     animation: none;
@@ -49,14 +49,14 @@
   font-weight: 600;
 }
 
-/* :hover też, bo globalne a:hover zmieniłoby kolor na czerwony */
+/* :hover wprost, bo globalne a:hover zmienia kolor */
 .link,
 .link:hover {
   color: var(--color-bone);
   text-decoration: none;
 }
 
-/* Rozciągnięcie obszaru kliknięcia linku na całą kartę */
+/* ::after rozciąga link na całą kartę */
 .link::after {
   content: '';
   position: absolute;
@@ -77,7 +77,7 @@
   gap: 1rem;
 }
 
-/* Dwie kolumny: CZAS | TRUDNOŚĆ */
+/* czas | trudność */
 .meta {
   display: grid;
   grid-template-columns: 1fr 1fr;

@@ -1,11 +1,10 @@
 .group {
-  min-width: 0; /* fieldset domyślnie nie chce się zwężać – to to naprawia */
+  min-width: 0; /* fieldset domyślnie się nie zwęża */
   margin: 0;
   padding: 0;
   border: none;
 }
 
-/* Podpis grupy: mała etykieta mono wielkimi literami */
 .legend {
   margin-bottom: 0.75rem;
   padding: 0;
@@ -22,7 +21,6 @@
   gap: 0.5rem;
 }
 
-/* Prostokątne „chipsy” – w ciemnym motywie nie zaokrąglamy rogów */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -44,7 +42,7 @@
   color: var(--color-bone);
 }
 
-/* Wybrana opcja: czerwone tło */
+/* wybrany filtr */
 .selected,
 .selected:hover {
   background: var(--color-vermilion);

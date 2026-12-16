@@ -1,11 +1,8 @@
-/**
- * Karta jednego kroku procedury: numer, linia ze strzałką, tytuł i opis.
- * Ostatni krok (isLast) zamiast strzałki ma kwadracik – „koniec procedury”.
- */
 import Card from '../../../../components/ui/Card.jsx';
 import Icon from '../../../../components/ui/Icon.jsx';
 import styles from './StepCard.module.css';
 
+// Karta kroku: numer, linia ze strzałką, tytuł, opis; ostatni krok ma kwadracik
 export default function StepCard({ number, title, text, isLast = false }) {
   return (
     <Card as="li" interactive lift className={styles.card}>

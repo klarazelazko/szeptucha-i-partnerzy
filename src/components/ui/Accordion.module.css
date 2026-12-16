@@ -16,7 +16,7 @@
   margin: 0;
 }
 
-/* Przycisk na całą szerokość, wygląda jak zwykły tekst */
+/* przycisk wygląda jak tekst */
 .trigger {
   display: flex;
   align-items: center;

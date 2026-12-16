@@ -1,12 +1,10 @@
-/**
- * Menu na wąskich ekranach (poniżej 1024 px): wszystkie pozycje jedna pod drugą.
- * Rodzic (Header) decyduje, czy menu jest widoczne, i przekazuje onNavigate,
- * żeby zamknąć menu po wyborze pozycji.
- */
 import { NavLink } from 'react-router-dom';
 import { CLIENT_NAV, MAIN_NAV } from '../../config/navigation.js';
 import styles from './MobileNav.module.css';
 
+// Menu mobilne (poniżej 1024 px); onNavigate zamyka je po kliknięciu
+
+// menu główne + „Dla klienta” w jednej liście
 const ALL_ITEMS = [...MAIN_NAV, ...CLIENT_NAV.items];
 
 export default function MobileNav({ id, onNavigate }) {

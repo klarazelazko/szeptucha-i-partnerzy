@@ -1,22 +1,21 @@
-/**
- * Hero: zdjęcie w tle przyciemnione gradientem, hasło, dwa przyciski i liczniki.
- * Zdjęcie leży w public/images – pliki z public/ są dostępne pod adresem od "/".
- */
 import ButtonLink from '../../../../components/ui/ButtonLink.jsx';
 import HeroStats from './HeroStats.jsx';
 import heroStats from '../../../../data/home/heroStats.json';
 import styles from './HeroSection.module.css';
 
+// Hero: zdjęcie w tle, hasło, dwa przyciski, liczniki
+// pliki z public/ są dostępne od "/", np. /images/hero.png
 export default function HeroSection() {
-  // Gdyby pliku zdjęcia zabrakło, chowamy <img> zamiast pokazywać ikonę „zepsutego” obrazka
+  // brak pliku → chowamy <img> zamiast ikonki zepsutego obrazka
   const hideBrokenImage = (event) => {
     event.currentTarget.hidden = true;
   };
 
   return (
     <section className={styles.hero}>
-      {/* alt="" – zdjęcie jest dekoracją, czytnik ekranu je pominie */}
+      {/* alt="": dekoracja */}
       <img src="/images/hero.png" alt="" className={styles.background} onError={hideBrokenImage} />
+      {/* gradient przyciemniający */}
       <div className={styles.shade} aria-hidden="true" />
 
       <div className={`container-wide ${styles.content}`}>
