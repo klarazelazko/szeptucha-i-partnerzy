@@ -7,7 +7,8 @@
  *  - po lewej: nazwa, opis, objawy i metoda postępowania,
  *  - po prawej: „przyklejona” karta charakterystyki z przyciskami
  *    „To chyba u mnie” (zgłoszenie z wybraną istotą) i linkiem do usługi,
- *  - pod spodem: inne istoty tego samego typu (te same karty co w bestiariuszu).
+ *  - pod spodem: inne istoty tego samego typu albo – gdy istota jest jedyna
+ *    w swoim typie – istoty wskazane ręcznie w polu `powiazane` (te same karty co w bestiariuszu).
  */
 import { Link, useParams } from 'react-router-dom';
 
@@ -44,9 +45,21 @@ export default function CreatureDetailsPage() {
   }
 
   const service = services.find((s) => s.slug === creature.usluga);
-  const sameType = creatures.filter((c) => c.typ === creature.typ && c.slug !== creature.slug);
   const isUrgent = creature.poziomZagrozenia >= URGENT_LEVEL;
   const typeLabel = CREATURE_TYPES[creature.typ];
+
+  // Sekcja na dole: domyślnie inne istoty tego samego typu.
+  // Jeśli istota jest jedyna w swoim typie (np. borowy – jedyna leśna),
+  // w JSON-ie wskazujemy ręcznie pole `powiazane` z tytułem i listą slugów.
+  const sameType = creatures.filter((c) => c.typ === creature.typ && c.slug !== creature.slug);
+  const related =
+    sameType.length > 0
+      ? sameType
+      : creatures.filter((c) => creature.powiazane?.istoty.includes(c.slug));
+  const relatedTitle =
+    sameType.length > 0
+      ? `Inne istoty typu „${typeLabel.toLowerCase()}”`
+      : creature.powiazane?.tytul;
 
   return (
     <div className={styles.page}>
@@ -131,8 +144,8 @@ export default function CreatureDetailsPage() {
         </aside>
       </div>
 
-      {/* ===== Inne istoty tego samego typu ===== */}
-      {sameType.length > 0 && (
+      {/* ===== Inne / powiązane istoty ===== */}
+      {related.length > 0 && (
         <>
           {/* Ozdobny separator: przerywane linie i mosiężny romb pośrodku */}
           <div className={styles.divider} aria-hidden="true">
@@ -141,10 +154,10 @@ export default function CreatureDetailsPage() {
 
           <section className={styles.related} aria-labelledby="inne-istoty">
             <h2 id="inne-istoty" className={styles.relatedTitle}>
-              Inne istoty typu „{typeLabel.toLowerCase()}”
+              {relatedTitle}
             </h2>
             <ul className={styles.grid}>
-              {sameType.map((c) => (
+              {related.map((c) => (
                 <li key={c.slug}>
                   <CreatureCard creature={c} />
                 </li>
