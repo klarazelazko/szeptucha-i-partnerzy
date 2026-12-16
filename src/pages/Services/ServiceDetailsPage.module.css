@@ -1,0 +1,312 @@
+/*
+ * Szczegóły usługi (ciemny motyw) – ten sam układ co karta istoty.
+ * Uwaga: global.css ładuje się po modułach, ale selektory klas (.x) i tak
+ * wygrywają z selektorami elementów (h1, p). Wyjątek: globalne a:hover –
+ * dlatego linki mają tu własne :hover z kolorem.
+ */
+
+/* Wąski kontener strony (72rem ≈ 1150 px) z odstępami u góry i u dołu */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  max-width: 72rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 2.5rem 1.5rem 4rem;
+  color: var(--color-bone-muted);
+}
+
+/* ===== Powrót do listy ===== */
+.back,
+.back:hover {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back {
+  color: var(--color-bone-muted);
+}
+
+.back:hover {
+  color: var(--color-brass);
+}
+
+/* ===== Dwie kolumny: treść (8/12) + karta charakterystyki (4/12) ===== */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr; /* na telefonie jedna pod drugą */
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 6vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-bone);
+}
+
+.lead {
+  max-width: 65ch; /* wygodna długość wiersza */
+  margin: 0;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* Wspólny styl nagłówków sekcji */
+.heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-bone);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Lista „Kiedy zamówić” z mosiężnym rombem zamiast kropki */
+.symptoms {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.symptoms li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.symptoms li::before {
+  content: '◆';
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--color-brass);
+}
+
+/* Ramka „Przygotowanie po stronie klienta”: panel z mosiężną kreską po lewej */
+.callout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  background: var(--color-slate-panel);
+  border: 1px solid var(--color-hairline);
+  border-left: 2px solid var(--color-brass);
+}
+
+.callout p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+/* Link do procedury reklamacyjnej w środku zdania – podkreślenie w kolorze mosiądzu */
+.inlineLink,
+.inlineLink:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-brass);
+  text-underline-offset: 4px;
+  transition: color 0.2s;
+}
+
+.inlineLink {
+  color: var(--color-bone);
+}
+
+.inlineLink:hover {
+  color: var(--color-brass);
+}
+
+/* ===== Karta parametrów usługi ===== */
+.spec {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--color-slate-panel);
+  border: 1px solid var(--color-hairline);
+  border-top: 2px solid var(--color-vermilion);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+/* Wiersz: etykieta po lewej, wartość po prawej, cienka linia pod spodem */
+.fact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+/* Ostatni wiersz bez linii */
+.fact:last-child {
+  padding-bottom: 0.25rem;
+  border-bottom: 0;
+}
+
+.fact dd {
+  margin: 0;
+}
+
+.factValue {
+  font-weight: 600;
+  color: var(--color-bone);
+}
+
+/* Kategoria jako link do przefiltrowanej oferty */
+.factLink,
+.factLink:hover {
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.factLink {
+  color: var(--color-bone);
+}
+
+.factLink:hover {
+  color: var(--color-brass);
+}
+
+/* Cena większą czcionką szeryfową */
+.price {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-bone);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Główny przycisk na całą szerokość, z mosiężną ramką jak we wzorze */
+.reportButton {
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border-color: var(--color-brass);
+}
+
+/* Drugorzędny link „Wróć do katalogu ofert”: ciemne tło, ramka podświetla się po najechaniu */
+.secondaryLink,
+.secondaryLink:hover {
+  padding: 0.75rem 1rem;
+  background: var(--color-obsidian);
+  color: var(--color-bone);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.secondaryLink {
+  border: 1px solid var(--color-hairline);
+}
+
+.secondaryLink:hover {
+  border: 1px solid var(--color-brass);
+}
+
+/* ===== Powiązane usługi: oddzielone od reszty cienką linią ===== */
+.related {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.relatedTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 600;
+  color: var(--color-bone);
+}
+
+/* Siatka kart: 1 / 2 kolumny; karty w rzędzie mają równą wysokość */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.grid > li {
+  display: flex;
+}
+
+.grid > li > * {
+  flex: 1;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding: 3.5rem 3rem 4.5rem;
+  }
+
+  .layout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .content {
+    grid-column: span 8;
+  }
+
+  /* Karta „przykleja się” pod nagłówkiem podczas przewijania */
+  .spec {
+    grid-column: span 4;
+    position: sticky;
+    top: 6rem;
+  }
+}
