@@ -1,11 +1,10 @@
 .group {
-  min-width: 0; /* fieldset domyślnie nie chce się zwężać – to to naprawia */
+  min-width: 0; /* fieldset domyslnie sie nie zweza */
   margin: 0;
   padding: 0;
   border: none;
 }
 
-/* Podpis grupy: mała etykieta mono wielkimi literami */
 .legend {
   margin-bottom: 0.75rem;
   padding: 0;
@@ -22,7 +21,6 @@
   gap: 0.5rem;
 }
 
-/* Prostokątne „chipsy” – w ciemnym motywie nie zaokrąglamy rogów */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -44,7 +42,7 @@
   color: var(--color-bone);
 }
 
-/* Wybrana opcja: czerwone tło */
+/* WYBRANY FILTR */
 .selected,
 .selected:hover {
   background: var(--color-vermilion);
@@ -55,6 +53,6 @@
 .count {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-variant-numeric: tabular-nums; /* cyfry równej szerokości */
+  font-variant-numeric: tabular-nums; /* cyfry rownej szerokosci */
   color: var(--color-bone-muted);
 }

@@ -1,16 +1,10 @@
-/**
- * Prostokątna karta z ramką – baza dla kart kroków, opinii, zjazdów itd.
- *
- * @param {'panel'|'dark'} tone  tło karty
- * @param {boolean} interactive  mosiężna ramka po najechaniu
- * @param {boolean} lift         dodatkowo lekko unosi się po najechaniu
- * @param {string} as            znacznik HTML (li, article, blockquote, figure…)
- */
 import { cx } from '../../utils/classNames.js';
 import styles from './Card.module.css';
 
+// KARTA Z RAMKA – BAZA DLA KART KROKOW, OPINII, ZJAZDOW
+// tone: 'panel' | 'dark'; interactive: RAMKA PO NAJECHANIU; lift: UNOSI SIE; as: ZNACZNIK HTML
 export default function Card({
-  as: Tag = 'div',
+  as: Tag = 'div', // zmiana nazwy propsa: as → Tag (wielka litera = komponent/tag)
   tone = 'panel',
   interactive = false,
   lift = false,

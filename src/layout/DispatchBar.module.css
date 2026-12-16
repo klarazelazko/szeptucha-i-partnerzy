@@ -29,7 +29,6 @@
   text-decoration: none;
 }
 
-/* Kontener kropki 10×10 px */
 .pulse {
   position: relative;
   display: inline-flex;
@@ -40,7 +39,7 @@
   flex-shrink: 0;
 }
 
-/* Rozchodzący się krąg (jak sygnał radiowy) */
+/* ROZCHODZACY SIE KRAG */
 .ping {
   position: absolute;
   inset: 0;
@@ -49,7 +48,7 @@
   animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-/* Kropka, która co sekundę gaśnie i zapala się */
+/* MIGAJACA KROPKA */
 .dot {
   position: relative;
   width: 0.5rem;
@@ -69,7 +68,7 @@
   50%, 95% { opacity: 0.05; transform: scale(0.75); }
 }
 
-/* Użytkownik prosi system o mniej ruchu → wyłączamy animacje */
+/* SYSTEM USTAWIONY NA „MNIEJ RUCHU” → BEZ ANIMACJI */
 @media (prefers-reduced-motion: reduce) {
   .ping,
   .dot {

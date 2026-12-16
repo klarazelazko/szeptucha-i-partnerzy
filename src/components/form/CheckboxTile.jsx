@@ -1,11 +1,8 @@
-/**
- * Kafelek z polem wyboru (checkbox) i podpisem – np. jeden objaw na liście.
- * Tak jak w ChoiceCard cały kafelek jest <label>, więc klika się go w całości.
- */
 import { cx } from '../../utils/classNames.js';
 import styles from './CheckboxTile.module.css';
 import inputs from './inputs.module.css';
 
+// KAFELEK Z CHECKBOXEM; CALY KAFELEK TO <label>, WIEC KLIKA SIE W CALOSCI
 export default function CheckboxTile({ label, checked, onChange }) {
   return (
     <label className={cx(styles.tile, checked && styles.checked)}>

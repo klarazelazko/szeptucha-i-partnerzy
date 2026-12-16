@@ -8,14 +8,14 @@
   margin: 0 0 0.5rem;
 }
 
-/* Jasna wersja (widoki z Lab I) */
+/* JASNA WERSJA */
 .light {
   border: 2px dashed var(--color-border);
   border-radius: var(--radius);
   background: var(--color-ivory);
 }
 
-/* Ciemna wersja: panel z cienką przerywaną linią */
+/* CIEMNA WERSJA */
 .dark {
   display: flex;
   flex-direction: column;

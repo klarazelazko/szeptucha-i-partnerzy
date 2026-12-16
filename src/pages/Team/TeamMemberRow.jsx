@@ -1,13 +1,6 @@
-/**
- * Jeden wiersz listy partnerów: imię (mono) + rola po lewej, zakres obowiązków po prawej.
- * Na telefonie obie części układają się jedna pod drugą.
- *
- * @param {string} name   imię, np. „Babka Hela”
- * @param {string} role   stanowisko, np. „Senior Szeptucha”
- * @param {string} scope  czym się zajmuje
- */
 import styles from './TeamMemberRow.module.css';
 
+// WIERSZ PARTNERA: IMIE I ROLA PO LEWEJ, ZAKRES PO PRAWEJ (NA TELEFONIE JEDNO POD DRUGIM)
 export default function TeamMemberRow({ name, role, scope }) {
   return (
     <li className={styles.row}>

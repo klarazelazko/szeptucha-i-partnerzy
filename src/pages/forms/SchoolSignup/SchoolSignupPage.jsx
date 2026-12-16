@@ -1,17 +1,3 @@
-/**
- * Formularz 5: SZKOŁA SZEPTANIA (/szkola)
- *
- * Strona ma trzy części: wstęp ze zdjęciem Babki Heli → kalendarz zjazdów → formularz zapisu.
- *
- * Jak to działa:
- * 1. Zjazdy są w pliku danych schoolSessions.json – karty i lista w formularzu
- *    powstają z tej samej tablicy (.map), więc zmiana daty czy ceny to zmiana w jednym miejscu.
- * 2. Wybrany zjazd (sessionId) trzymamy TUTAJ, w rodzicu, a nie w formularzu.
- *    Potrzebują go dwa komponenty: karty (który przycisk jest czerwony) i formularz
- *    (co pokazuje lista). To tzw. „podniesienie stanu” (lifting state up).
- * 3. „Wybierz zjazd” ustawia zjazd i przewija stronę do formularza.
- *    Do przewinięcia potrzebujemy samego elementu DOM sekcji – dostajemy go przez useRef.
- */
 import { useRef, useState } from 'react';
 
 import PageHeader from '../../../components/PageHeader.jsx';
@@ -23,19 +9,24 @@ import sessions from '../../../data/schoolSessions.json';
 import { GROUP_LIMIT } from '../../../data/schoolForm.js';
 import styles from './SchoolSignupPage.module.css';
 
-// Domyślnie wybrany pierwszy zjazd, na który są jeszcze miejsca
+// SZKOLA SZEPTANIA /szkola: WSTEP → KALENDARZ ZJAZDOW → FORMULARZ
+// - ZJAZDY Z schoolSessions.json: KARTY I LISTA W FORMULARZU Z TEJ SAMEJ TABLICY
+// - sessionId TRZYMA RODZIC, BO UZYWAJA GO KARTY I FORMULARZ (LIFTING STATE UP)
+// - useRef: DOSTEP DO <section> W DOM, ZEBY DO NIEJ PRZEWINAC
+
+// NA START PIERWSZY ZJAZD Z WOLNYMI MIEJSCAMI
 const FIRST_AVAILABLE = sessions.find((s) => s.wolneMiejsca > 0) ?? sessions[0];
 
 export default function SchoolSignupPage() {
   const [sessionId, setSessionId] = useState(FIRST_AVAILABLE.id);
-  // signupRef.current to element <section> z formularzem (React wpisze go po renderze)
+  // signupRef.current = <section> z formularzem (po renderze)
   const signupRef = useRef(null);
 
   function scrollToSignup() {
     signupRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // Kliknięcie „Wybierz zjazd” na karcie: zapamiętaj zjazd i przewiń do formularza
+  // „Wybierz zjazd”: zapamietaj + przewin
   function handleSelectSession(id) {
     setSessionId(id);
     scrollToSignup();
@@ -45,7 +36,7 @@ export default function SchoolSignupPage() {
     <>
       <PageHeader title="Szkoła Szeptania" divider={false} />
 
-      {/* ---------- 1. Wstęp: opis po lewej, zdjęcie prowadzącej po prawej ---------- */}
+      {/* 1. WSTEP */}
       <section className={`${styles.section} ${styles.introSection}`}>
         <div className={`container-wide ${styles.intro}`}>
           <div className={styles.introText}>
@@ -64,14 +55,14 @@ export default function SchoolSignupPage() {
             </div>
           </div>
 
-          {/* Plik leży w public/images – Vite serwuje folder public pod adresem „/” */}
+          {/* plik z public/images */}
           <figure className={styles.photo}>
             <img src="/images/hela.png" alt="Babka Hela — mistrzyni szeptania prowadząca zajęcia terenowe" />
           </figure>
         </div>
       </section>
 
-      {/* ---------- 2. Kalendarz zjazdów (karty z pliku JSON) ---------- */}
+      {/* 2. KALENDARZ */}
       <section className={styles.section} aria-labelledby="kalendarz-tytul">
         <div className={`container-wide ${styles.calendar}`}>
           <div className={styles.calendarHeader}>
@@ -94,7 +85,7 @@ export default function SchoolSignupPage() {
         </div>
       </section>
 
-      {/* ---------- 3. Formularz zapisu ---------- */}
+      {/* 3. FORMULARZ; ref podpina element pod signupRef */}
       <section id="zapisy" ref={signupRef} className={`${styles.section} ${styles.signup}`}>
         <div className={styles.signupInner}>
           <SignupForm sessionId={sessionId} onSessionChange={setSessionId} />

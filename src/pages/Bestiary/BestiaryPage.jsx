@@ -1,9 +1,3 @@
-/**
- * Widok biznesowy 2: BESTIARIUSZ SŁOWIAŃSKI
- * Wyszukiwarka (po nazwie, objawach i opisie) + filtry po typie i charakterze.
- * Tak jak w Ofercie, stan filtrów żyje w adresie URL (useSearchParams),
- * np. /bestiariusz?q=mokre&typ=wodna
- */
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
@@ -18,13 +12,17 @@ import { CREATURE_TYPES, CREATURE_CHARACTERS } from '../../data/dictionaries.js'
 import { normalizeText } from '../../utils/format.js';
 import styles from '../../styles/catalog.module.css';
 
+// BESTIARIUSZ /bestiariusz: WYSZUKIWARKA + FILTRY (TYP, CHARAKTER) + SORTOWANIE
+// FILTRY W URL (useSearchParams), NP. /bestiariusz?q=mokre&typ=wodna
+
+// localeCompare(…, 'pl'): SORTOWANIE Z POLSKIMI LITERAMI WE WLASCIWEJ KOLEJNOSCI
 const SORT_OPTIONS = {
   nazwa: { label: 'Alfabetycznie', compare: (a, b) => a.nazwa.localeCompare(b.nazwa, 'pl') },
   'zagrozenie-malejaco': { label: 'Zagrożenie: malejąco', compare: (a, b) => b.poziomZagrozenia - a.poziomZagrozenia },
   'zagrozenie-rosnaco': { label: 'Zagrożenie: rosnąco', compare: (a, b) => a.poziomZagrozenia - b.poziomZagrozenia },
 };
 
-/** Czy istota pasuje do wpisanej frazy? Szukamy w nazwie, objawach i opisie. */
+// SZUKA FRAZY W NAZWIE, OPISIE I OBJAWACH (BEZ POLSKICH ZNAKOW)
 function matchesQuery(creature, query) {
   if (!query) return true;
   const haystack = normalizeText([creature.nazwa, creature.opis, ...creature.objawy].join(' '));
@@ -39,6 +37,7 @@ export default function BestiaryPage() {
   const character = searchParams.get('charakter') ?? '';
   const sort = SORT_OPTIONS[searchParams.get('sort')] ? searchParams.get('sort') : 'nazwa';
 
+  // pusty value usuwa parametr; replace: bez nowego wpisu w historii przy kazdej literze
   function updateParam(name, value) {
     const next = new URLSearchParams(searchParams);
     if (value) {
@@ -53,6 +52,7 @@ export default function BestiaryPage() {
     setSearchParams({}, { replace: true });
   }
 
+  // useMemo: przelicza tylko przy zmianie filtrow
   const visibleCreatures = useMemo(() => {
     return creatures
       .filter((c) => matchesQuery(c, query))
@@ -61,10 +61,7 @@ export default function BestiaryPage() {
       .sort(SORT_OPTIONS[sort].compare);
   }, [query, type, character, sort]);
 
-  /**
-   * Liczniki przy filtrach uwzględniają POZOSTAŁE aktywne filtry,
-   * np. licznik „Wodna” pokazuje, ile istot wodnych pasuje do wpisanej frazy i charakteru.
-   */
+  // liczniki uwzgledniaja pozostale filtry (np. „Wodna” = wodne pasujace do frazy i charakteru)
   const typeOptions = Object.entries(CREATURE_TYPES).map(([value, label]) => ({
     value,
     label,
@@ -99,7 +96,7 @@ export default function BestiaryPage() {
               <label htmlFor="q" className={styles.fieldLabel}>
                 Nazwa lub objaw
               </label>
-              {/* type="search" daje w przeglądarce przycisk „×” do czyszczenia pola */}
+              {/* type="search": przycisk „×” do czyszczenia */}
               <input
                 id="q"
                 type="search"

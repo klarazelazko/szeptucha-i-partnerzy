@@ -1,19 +1,3 @@
-/**
- * Szczegóły usługi: /oferta/:slug
- * Jeden komponent obsługuje wszystkie usługi – slug z adresu (useParams)
- * wskazuje, którą usługę wyciągnąć z services.json (zamiast 13 osobnych stron).
- *
- * Teksty strony szczegółów są w polu `szczegoly` każdej usługi:
- *  - opis            dłuższy opis pod nazwą,
- *  - czas            dokładniejszy czas realizacji (opcjonalnie, inaczej krótki `czas`),
- *  - kiedy           { tytul?, punkty[] } – „Kiedy zamówić usługę”,
- *  - przebieg        { tytul, kroki[{ tytul, opis }] } – trzy kroki interwencji,
- *  - przygotowanie   { tytul?, tekst, linkReklamacji? } – ramka z informacjami dla klienta,
- *  - powiazane       slugi usług do sekcji „Powiązane usługi kancelarii”.
- *
- * Układ (ciemny motyw), taki sam jak na karcie istoty:
- * treść po lewej, „przyklejona” karta parametrów po prawej, powiązane usługi pod spodem.
- */
 import { Link, useParams } from 'react-router-dom';
 
 import ButtonLink from '../../components/ui/ButtonLink.jsx';
@@ -26,16 +10,19 @@ import { SERVICE_CATEGORIES } from '../../data/dictionaries.js';
 import { formatPrice } from '../../utils/format.js';
 import styles from './ServiceDetailsPage.module.css';
 
-// Od tej trudności przycisk zgłoszenia mówi o pilnej interwencji (strzyga)
+// SZCZEGOLY USLUGI /oferta/:slug – JEDEN KOMPONENT DLA WSZYSTKICH USLUG
+// slug Z ADRESU (useParams) WYBIERA USLUGE Z services.json
+// TEKSTY W POLU `szczegoly`: OPIS, CZAS?, KIEDY, PRZEBIEG, PRZYGOTOWANIE, POWIAZANE
+
+// OD TEJ TRUDNOSCI PRZYCISK MOWI „PILNA INTERWENCJA”
 const URGENT_LEVEL = 5;
-// Ile powiązanych usług pokazujemy pod spodem
 const RELATED_LIMIT = 2;
 
 export default function ServiceDetailsPage() {
-  const { slug } = useParams();
+  const { slug } = useParams(); // :slug z router.jsx
   const service = services.find((s) => s.slug === slug);
 
-  // Nieistniejący slug (np. /oferta/smok) – komunikat zamiast pustej strony
+  // zly slug (np. /oferta/smok) → komunikat
   if (!service) {
     return (
       <div className={styles.page}>
@@ -49,12 +36,12 @@ export default function ServiceDetailsPage() {
     );
   }
 
-  // `?? {}` – gdyby usługa nie miała jeszcze opisanych szczegółów, strona i tak się wyświetli
+  // ?? {}: dziala tez bez `szczegoly`
   const details = service.szczegoly ?? {};
   const category = SERVICE_CATEGORIES[service.kategoria];
   const isUrgent = service.trudnosc >= URGENT_LEVEL;
 
-  // Powiązane usługi: wskazane ręcznie w JSON-ie, a jeśli ich brak – inne z tej samej kategorii
+  // powiazane z JSON-a, a jak brak – inne z tej samej kategorii; filter(Boolean) usuwa nieznalezione
   const related = details.powiazane
     ? details.powiazane.map((s) => services.find((item) => item.slug === s)).filter(Boolean)
     : services.filter((s) => s.kategoria === service.kategoria && s.slug !== service.slug);
@@ -66,7 +53,7 @@ export default function ServiceDetailsPage() {
       </Link>
 
       <div className={styles.layout}>
-        {/* ===== Lewa kolumna: opis usługi ===== */}
+        {/* LEWA KOLUMNA: OPIS */}
         <article className={styles.content}>
           <header className={styles.intro}>
             <h1 className={styles.title}>{service.nazwa}</h1>
@@ -86,7 +73,7 @@ export default function ServiceDetailsPage() {
             </section>
           )}
 
-          {/* Bez opisanego przebiegu pokazujemy chociaż listę „W cenie” jako kroki */}
+          {/* brak przebiegu → lista „W cenie” jako kroki */}
           <section className={styles.section} aria-labelledby="przebieg">
             <h2 id="przebieg" className={styles.heading}>
               {details.przebieg?.tytul ?? 'W cenie'}
@@ -103,8 +90,7 @@ export default function ServiceDetailsPage() {
               </h2>
               <p>
                 {details.przygotowanie.tekst}
-                {/* Link w środku zdania – odmiana („procedurą reklamacyjną”) zależy od zdania,
-                    dlatego jego treść też jest w danych */}
+                {/* tekst linku w danych, bo odmiana zalezy od zdania */}
                 {details.przygotowanie.linkReklamacji && (
                   <>
                     {' '}
@@ -119,13 +105,13 @@ export default function ServiceDetailsPage() {
           )}
         </article>
 
-        {/* ===== Prawa kolumna: parametry usługi ===== */}
+        {/* PRAWA KOLUMNA: PARAMETRY (sticky) */}
         <aside className={styles.spec} aria-label="Parametry usługi">
           <dl className={styles.facts}>
             <div className={styles.fact}>
               <dt>Kategoria</dt>
               <dd>
-                {/* Link do oferty od razu przefiltrowanej po tej kategorii */}
+                {/* oferta od razu przefiltrowana */}
                 <Link to={`/oferta?kategoria=${service.kategoria}`} className={styles.factLink}>
                   {category.label}
                 </Link>
@@ -148,7 +134,7 @@ export default function ServiceDetailsPage() {
           </dl>
 
           <div className={styles.actions}>
-            {/* Zgłoszenie z już wybraną istotą (pierwszą, na którą działa usługa) */}
+            {/* formularz z wybrana istota (?istota=) */}
             <ButtonLink
               to={`/zgloszenie?istota=${service.istoty[0]}`}
               className={styles.reportButton}
@@ -162,7 +148,7 @@ export default function ServiceDetailsPage() {
         </aside>
       </div>
 
-      {/* ===== Powiązane usługi ===== */}
+      {/* POWIAZANE USLUGI */}
       {related.length > 0 && (
         <section className={styles.related} aria-labelledby="powiazane">
           <h2 id="powiazane" className={styles.relatedTitle}>

@@ -1,15 +1,11 @@
-/**
- * Przebieg usługi: ponumerowane kroki (01, 02, 03) w trzech kolumnach.
- * Między krokami strzałka „dalej”, przy ostatnim mały mosiężny kwadrat – koniec procedury.
- *
- * @param {{ tytul: string, opis?: string }[]} steps
- */
 import Icon from '../../components/ui/Icon.jsx';
 import styles from './ProcedureSteps.module.css';
 
+// PRZEBIEG USLUGI: KROKI 01, 02, 03; MIEDZY NIMI STRZALKA, NA KONCU KWADRAT
+// steps: [{ tytul, opis? }]
 export default function ProcedureSteps({ steps }) {
   return (
-    // <ol> – lista uporządkowana, kolejność kroków ma znaczenie
+    // <ol>, bo kolejnosc ma znaczenie
     <ol className={styles.steps}>
       {steps.map((step, index) => {
         const isLast = index === steps.length - 1;

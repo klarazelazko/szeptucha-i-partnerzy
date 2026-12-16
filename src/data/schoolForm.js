@@ -1,14 +1,11 @@
-/**
- * Stałe formularza zapisu do Szkoły Szeptania.
- * Same zjazdy (daty, ceny, miejsca) są w schoolSessions.json – tu tylko opcje pól.
- */
+// OPCJE FORMULARZA SZKOLY (ZJAZDY SA W schoolSessions.json)
 
-// Lista „Doświadczenie” – value trafia do stanu formularza, label widzi użytkownik
+// value DO STANU, label DLA UZYTKOWNIKA
 export const EXPERIENCE_OPTIONS = [
   { value: 'poczatkujacy', label: 'Początkujący — pierwsze zetknięcie' },
   { value: 'domowy', label: 'Praktykujący domowo' },
   { value: 'czeladnik', label: 'Czeladnik / zielarz' },
 ];
 
-// Maksymalna liczba osób w grupie (napis w nagłówku strony)
+// LIMIT OSOB W GRUPIE
 export const GROUP_LIMIT = 12;

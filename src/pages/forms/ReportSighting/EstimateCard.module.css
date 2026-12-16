@@ -27,7 +27,6 @@
   line-height: 1rem;
 }
 
-/* Wiersz: nazwa po lewej, kwota po prawej */
 .row {
   display: flex;
   align-items: center;

@@ -1,10 +1,6 @@
-/**
- * Jedno źródło prawdy dla nawigacji.
- * Z tych tablic korzystają: menu w nagłówku, menu mobilne i stopka –
- * zmiana adresu lub nazwy w jednym miejscu działa w całej aplikacji.
- */
+// WSZYSTKIE LINKI MENU I STOPKI W JEDNYM MIEJSCU
 
-// Główne pozycje menu
+// MENU GLOWNE
 export const MAIN_NAV = [
   { to: '/oferta', label: 'Oferta' },
   { to: '/bestiariusz', label: 'Bestiariusz' },
@@ -12,7 +8,7 @@ export const MAIN_NAV = [
   { to: '/szkola', label: 'Szkoła Szeptania' },
 ];
 
-// Podmenu „Dla klienta” – formularze i konto
+// PODMENU „DLA KLIENTA”
 export const CLIENT_NAV = {
   label: 'Dla klienta',
   items: [
@@ -25,10 +21,10 @@ export const CLIENT_NAV = {
   ],
 };
 
-// Główne wezwanie do działania (przycisk w nagłówku)
+// PRZYCISK W NAGLOWKU
 export const PRIMARY_CTA = { to: '/zgloszenie', label: 'Zgłoś zjawisko' };
 
-// Kolumny stopki
+// KOLUMNY STOPKI
 export const FOOTER_NAV = [
   {
     title: 'NAWIGACJA',
@@ -46,7 +42,7 @@ export const FOOTER_NAV = [
   },
 ];
 
-// Dane kontaktowe używane w pasku dyżuru
+// NUMER W PASKU DYZURU
 export const CONTACT = {
   hotline: '+48 12 400 19 74',
   hotlineHref: 'tel:+48124001974',

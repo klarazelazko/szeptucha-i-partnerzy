@@ -10,7 +10,6 @@
   color: var(--color-bone-muted);
 }
 
-/* Kontener ustawia ikonę strzałki na prawej krawędzi listy */
 .wrapper {
   position: relative;
 }
@@ -18,7 +17,7 @@
 .select {
   min-width: 7.5rem;
   padding: 0.5rem 2.25rem 0.5rem 0.75rem;
-  appearance: none; /* chowamy systemową strzałkę */
+  appearance: none; /* chowa systemowa strzalke */
   border: 1px solid var(--color-hairline);
   border-radius: 0;
   background: var(--color-slate-panel);
@@ -42,5 +41,5 @@
   font-size: 1.1rem;
   color: var(--color-bone-muted);
   transform: translateY(-50%);
-  pointer-events: none; /* kliknięcie w strzałkę ma trafić w <select> pod nią */
+  pointer-events: none; /* klik w ikone przechodzi do <select> */
 }

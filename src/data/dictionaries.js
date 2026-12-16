@@ -1,10 +1,6 @@
-/**
- * Słowniki – etykiety i opisy wartości używanych w danych JSON.
- * W JSON-ie trzymamy krótkie klucze (np. "przeganianie"),
- * a tu – teksty do wyświetlenia. Kolejność kluczy = kolejność filtrów.
- */
+// SLOWNIKI: KLUCZ Z JSON-a → TEKST DO WYSWIETLENIA; KOLEJNOSC = KOLEJNOSC FILTROW
 
-// icon = nazwa ikony z komponentu <Icon> (src/components/ui/Icon.jsx)
+// icon: NAZWA Z components/ui/Icon.jsx
 export const SERVICE_CATEGORIES = {
   przeganianie: { label: 'Przeganianie', icon: 'fire', description: 'Zmora, bies, licho – wyprowadzka bez okresu wypowiedzenia.' },
   negocjacje: { label: 'Negocjacje i ugody', icon: 'handshake', description: 'Utopiec, borowy, południca – da się dogadać.' },
@@ -26,4 +22,5 @@ export const CREATURE_CHARACTERS = {
   przyjazna: 'Przyjazna',
 };
 
+// INDEKS = POZIOM 1–5 (0 PUSTY)
 export const DIFFICULTY_LABELS = ['', 'bardzo łatwa', 'łatwa', 'średnia', 'trudna', 'ekstremalna'];

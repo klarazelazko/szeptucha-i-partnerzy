@@ -1,11 +1,8 @@
-/**
- * Tymczasowy widok dla tras, które powstaną w kolejnych laboratoriach.
- * Dzięki niemu routing działa w całości już na Lab I.
- */
 import Ornament from './Ornament.jsx';
 import Button from './Button.jsx';
 import styles from './PlaceholderPage.module.css';
 
+// TYMCZASOWA STRONA „W PRZYGOTOWANIU” DLA NIEGOTOWYCH WIDOKOW
 export default function PlaceholderPage({ title, lab, children }) {
   return (
     <section className={`container ${styles.placeholder}`}>

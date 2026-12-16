@@ -1,15 +1,8 @@
-/**
- * Wspólna „rama” sekcji strony: odstępy góra/dół, tło i kontener.
- * Dzięki temu każda sekcja strony głównej nie powtarza tych samych styli.
- *
- * @param {'default'|'dark'|'panel'} tone  tło: przezroczyste / czarne / panelowe
- * @param {'md'|'lg'} spacing              odstęp pionowy (md: 64→80 px, lg: 64→96 px)
- * @param {'wide'|'narrow'} width          szerokość treści: 1280 px albo 768 px
- * @param {string} innerClassName          klasa dla kontenera z treścią (układ sekcji)
- */
 import { cx } from '../../utils/classNames.js';
 import styles from './Section.module.css';
 
+// RAMA SEKCJI: ODSTEPY, TLO, KONTENER
+// tone: 'default' | 'dark' | 'panel'; SPACING: 'md' | 'lg'; WIDTH: 'wide' (1280) | 'narrow' (768)
 export default function Section({
   tone = 'default',
   spacing = 'lg',
@@ -17,7 +10,7 @@ export default function Section({
   className,
   innerClassName,
   children,
-  ...rest // np. aria-label, id
+  ...rest // np. id, aria-label
 }) {
   return (
     <section className={cx(styles.section, styles[tone], styles[spacing], className)} {...rest}>

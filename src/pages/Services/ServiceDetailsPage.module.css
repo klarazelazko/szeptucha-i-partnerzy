@@ -1,11 +1,5 @@
-/*
- * Szczegóły usługi (ciemny motyw) – ten sam układ co karta istoty.
- * Uwaga: global.css ładuje się po modułach, ale selektory klas (.x) i tak
- * wygrywają z selektorami elementów (h1, p). Wyjątek: globalne a:hover –
- * dlatego linki mają tu własne :hover z kolorem.
- */
+/* SZCZEGOLY USLUGI – UKLAD JAK KARTA ISTOTY. LINKI MAJA WLASNE :hover, BO GLOBALNE a:hover ZMIENIA KOLOR */
 
-/* Wąski kontener strony (72rem ≈ 1150 px) z odstępami u góry i u dołu */
 .page {
   display: flex;
   flex-direction: column;
@@ -17,7 +11,7 @@
   color: var(--color-bone-muted);
 }
 
-/* ===== Powrót do listy ===== */
+/* POWROT DO LISTY */
 .back,
 .back:hover {
   align-self: flex-start;
@@ -35,10 +29,10 @@
   color: var(--color-brass);
 }
 
-/* ===== Dwie kolumny: treść (8/12) + karta charakterystyki (4/12) ===== */
+/* DWIE KOLUMNY: TRESC 8/12 + PARAMETRY 4/12 */
 .layout {
   display: grid;
-  grid-template-columns: 1fr; /* na telefonie jedna pod drugą */
+  grid-template-columns: 1fr;
   gap: 2.5rem;
   align-items: start;
 }
@@ -65,13 +59,12 @@
 }
 
 .lead {
-  max-width: 65ch; /* wygodna długość wiersza */
+  max-width: 65ch;
   margin: 0;
   line-height: 1.65;
   text-wrap: pretty;
 }
 
-/* Wspólny styl nagłówków sekcji */
 .heading {
   margin: 0;
   font-family: var(--font-serif);
@@ -86,7 +79,7 @@
   gap: 0.75rem;
 }
 
-/* Lista „Kiedy zamówić” z mosiężnym rombem zamiast kropki */
+/* ROMB ZAMIAST KROPKI */
 .symptoms {
   display: flex;
   flex-direction: column;
@@ -110,7 +103,6 @@
   color: var(--color-brass);
 }
 
-/* Ramka „Przygotowanie po stronie klienta”: panel z mosiężną kreską po lewej */
 .callout {
   display: flex;
   flex-direction: column;
@@ -128,7 +120,6 @@
   text-wrap: pretty;
 }
 
-/* Link do procedury reklamacyjnej w środku zdania – podkreślenie w kolorze mosiądzu */
 .inlineLink,
 .inlineLink:hover {
   text-decoration: underline;
@@ -145,7 +136,7 @@
   color: var(--color-brass);
 }
 
-/* ===== Karta parametrów usługi ===== */
+/* PARAMETRY */
 .spec {
   display: flex;
   flex-direction: column;
@@ -163,7 +154,6 @@
   font-size: 0.75rem;
 }
 
-/* Wiersz: etykieta po lewej, wartość po prawej, cienka linia pod spodem */
 .fact {
   display: flex;
   align-items: center;
@@ -173,7 +163,6 @@
   border-bottom: 1px solid var(--color-hairline);
 }
 
-/* Ostatni wiersz bez linii */
 .fact:last-child {
   padding-bottom: 0.25rem;
   border-bottom: 0;
@@ -188,7 +177,6 @@
   color: var(--color-bone);
 }
 
-/* Kategoria jako link do przefiltrowanej oferty */
 .factLink,
 .factLink:hover {
   font-weight: 600;
@@ -204,7 +192,6 @@
   color: var(--color-brass);
 }
 
-/* Cena większą czcionką szeryfową */
 .price {
   font-family: var(--font-serif);
   font-size: 1.5rem;
@@ -220,14 +207,12 @@
   gap: 0.75rem;
 }
 
-/* Główny przycisk na całą szerokość, z mosiężną ramką jak we wzorze */
 .reportButton {
   justify-content: center;
   padding: 0.75rem 1rem;
   border-color: var(--color-brass);
 }
 
-/* Drugorzędny link „Wróć do katalogu ofert”: ciemne tło, ramka podświetla się po najechaniu */
 .secondaryLink,
 .secondaryLink:hover {
   padding: 0.75rem 1rem;
@@ -248,7 +233,7 @@
   border: 1px solid var(--color-brass);
 }
 
-/* ===== Powiązane usługi: oddzielone od reszty cienką linią ===== */
+/* POWIAZANE USLUGI */
 .related {
   display: flex;
   flex-direction: column;
@@ -265,7 +250,7 @@
   color: var(--color-bone);
 }
 
-/* Siatka kart: 1 / 2 kolumny; karty w rzędzie mają równą wysokość */
+/* 1 / 2 KOLUMNY */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -302,7 +287,7 @@
     grid-column: span 8;
   }
 
-  /* Karta „przykleja się” pod nagłówkiem podczas przewijania */
+  /* sticky: karta jedzie przy przewijaniu */
   .spec {
     grid-column: span 4;
     position: sticky;

@@ -1,12 +1,10 @@
-/* Trochę więcej miejsca pod nagłówkiem niż w Ofercie (bez linii – sekcje oddziela odstęp) */
 .pageHeader {
   padding-top: 4rem;
   padding-bottom: 4rem;
 }
 
-/* ---------- Zdjęcie + opis ---------- */
+/* ZDJECIE + OPIS */
 
-/* Telefon: jedna kolumna. Komputer: dwie równe kolumny */
 .intro {
   display: grid;
   grid-template-columns: 1fr;
@@ -21,7 +19,7 @@
   background: var(--color-slate-panel);
 }
 
-/* aspect-ratio trzyma kadr 3:2, object-fit: cover przycina zdjęcie zamiast je rozciągać */
+/* KADR 3:2; object-fit: cover PRZYCINA ZAMIAST ROZCIAGAC */
 .photo {
   display: block;
   width: 100%;
@@ -35,7 +33,6 @@
   gap: 1.5rem;
 }
 
-/* Opis pod tytułem: trochę większy i z większą interlinią niż domyślny */
 .heading p {
   font-size: 0.875rem;
   line-height: 1.6;
@@ -50,7 +47,7 @@
   list-style: none;
 }
 
-/* ---------- Oddziały ---------- */
+/* ODDZIALY */
 
 .offices {
   display: flex;
@@ -64,7 +61,6 @@
   gap: 1.5rem;
 }
 
-/* Przycisk wyrównany do prawej */
 .actions {
   display: flex;
   justify-content: flex-end;

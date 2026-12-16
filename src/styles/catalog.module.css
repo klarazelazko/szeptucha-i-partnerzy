@@ -1,8 +1,4 @@
-/*
- * Wspólny układ widoków-katalogów (Oferta, Bestiariusz) w ciemnym motywie:
- * panel filtrów po lewej (3 z 12 kolumn), wyniki po prawej (9 z 12).
- * Na wąskich ekranach panel ląduje nad wynikami.
- */
+/* WSPOLNY UKLAD OFERTY I BESTIARIUSZA: FILTRY 3/12 + WYNIKI 9/12 */
 .workspace {
   padding-top: 1rem;
   padding-bottom: 5rem;
@@ -16,7 +12,7 @@
   align-items: start;
 }
 
-/* ---------- Panel filtrów ---------- */
+/* FILTRY */
 .filters {
   display: flex;
   flex-direction: column;
@@ -59,8 +55,7 @@
   color: var(--color-brass);
 }
 
-/* Każda kolejna grupa filtrów jest oddzielona cienką linią od poprzedniej.
-   Linię rysujemy na <div> wokół grupy, a nie na <fieldset> – ramka fieldsetu przecinałaby się z <legend>. */
+/* LINIA NA <div>, NIE NA <fieldset> – TAM PRZECINALABY <legend> */
 .filterGroup + .filterGroup {
   padding-top: 1rem;
   border-top: 1px solid var(--color-hairline);
@@ -93,7 +88,7 @@
 }
 
 .input::placeholder {
-  color: rgba(181, 175, 164, 0.6); /* --color-bone-muted z przezroczystością */
+  color: rgba(181, 175, 164, 0.6);
 }
 
 .input:focus {
@@ -101,7 +96,6 @@
   border-color: var(--color-brass);
 }
 
-/* Wiersz „CENA BAZOWA DO …… 1500 zł” */
 .rangeHeader {
   display: flex;
   justify-content: space-between;
@@ -116,10 +110,7 @@
   color: var(--color-brass);
 }
 
-/*
- * Własny wygląd suwaka: cienki pasek i kwadratowy mosiężny uchwyt.
- * Uchwyt trzeba opisać osobno dla Chrome/Safari (-webkit-) i Firefoksa (-moz-).
- */
+/* SUWAK: UCHWYT OSOBNO DLA Chrome/Safari (-webkit-) I FIREFOKSA (-moz-) */
 .range {
   width: 100%;
   height: 4px;
@@ -154,7 +145,7 @@
   color: var(--color-bone-muted);
 }
 
-/* ---------- Wyniki ---------- */
+/* WYNIKI */
 .results {
   display: flex;
   flex-direction: column;
@@ -184,7 +175,7 @@
   color: var(--color-bone);
 }
 
-/* Siatka kart: 1 kolumna na telefonie, 2 na tablecie, 3 na dużym ekranie */
+/* 1 / 2 / 3 KOLUMNY */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -194,7 +185,7 @@
   list-style: none;
 }
 
-/* Karty w jednym rzędzie mają równą wysokość */
+/* KARTY W RZEDZIE ROWNEJ WYSOKOSCI */
 .grid > li {
   display: flex;
 }
@@ -203,7 +194,6 @@
   flex: 1;
 }
 
-/* Przycisk w pustym stanie: ciemny z mosiężną ramką */
 .outlineButton {
   padding: 0.625rem 1.25rem;
   border: 1px solid var(--color-brass);
@@ -233,7 +223,7 @@
 
   .filters {
     grid-column: span 3;
-    /* panel „przykleja się” pod nagłówkiem podczas przewijania długiej listy */
+    /* sticky: filtry jada przy przewijaniu */
     position: sticky;
     top: 6rem;
   }

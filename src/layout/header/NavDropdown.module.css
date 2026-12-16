@@ -2,7 +2,7 @@
   position: relative;
 }
 
-/* zerujemy wygląd <button>, resztę daje klasa .link z MainNav */
+/* RESET <button>, WYGLAD Z .link W MainNav */
 .trigger {
   background: none;
   border-top: none;
@@ -12,7 +12,7 @@
   cursor: pointer;
 }
 
-/* padding-top tworzy „mostek” – kursor nie opuszcza menu w drodze do listy */
+/* padding-top = „MOSTEK”, MENU NIE ZNIKA W DRODZE KURSORA DO LISTY */
 .panel {
   position: absolute;
   top: 100%;
@@ -49,7 +49,7 @@
   color: var(--color-bone);
 }
 
-/* NavLink nadaje globalną klasę "active" (spoza modułu), stąd :global */
+/* NavLink DODAJE GLOBALNA KLASE "active", STAD :global */
 .item:global(.active) {
   color: var(--color-bone);
   box-shadow: inset 2px 0 0 var(--color-brass);

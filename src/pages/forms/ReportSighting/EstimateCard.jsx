@@ -1,15 +1,9 @@
-/**
- * „Wstępny kosztorys” w prawej kolumnie formularza.
- * Nie ma własnego stanu – dostaje gotowe liczby w propsach od ReportSightingPage.
- * Gdy użytkownik zmieni usługę, tryb albo region, rodzic renderuje się ponownie
- * z nowymi wartościami, więc kosztorys od razu pokazuje nowe kwoty.
- *
- * @param {object} estimate  { serviceName, base, urgency, travel, total }
- */
 import Icon from '../../../components/ui/Icon.jsx';
 import { formatPrice } from '../../../utils/format.js';
 import styles from './EstimateCard.module.css';
 
+// WSTEPNY KOSZTORYS: BEZ STANU, LICZBY PRZYCHODZA OD ReportSightingPage
+// ZMIANA OPCJI → RODZIC RENDERUJE SIE NA NOWO → NOWE KWOTY
 export default function EstimateCard({ estimate }) {
   const rows = [
     { label: 'Stawka bazowa', value: formatPrice(estimate.base) },
@@ -23,7 +17,7 @@ export default function EstimateCard({ estimate }) {
         Wstępny kosztorys
       </h2>
 
-      {/* <dl> = lista „nazwa → wartość”, w sam raz na pozycje kosztorysu */}
+      {/* <dl>: pary nazwa → kwota */}
       <dl className={styles.list}>
         <div className={styles.row}>
           <dt>Wybrana usługa</dt>
@@ -37,7 +31,7 @@ export default function EstimateCard({ estimate }) {
         ))}
       </dl>
 
-      {/* aria-live: czytnik ekranu ogłosi nową kwotę po zmianie opcji */}
+      {/* aria-live: czytnik oglosi nowa kwote */}
       <div className={styles.total} aria-live="polite">
         <span className={styles.totalLabel}>Szacunek od</span>
         <span className={styles.totalValue}>{formatPrice(estimate.total)}</span>

@@ -1,15 +1,3 @@
-/**
- * Karta istoty: /bestiariusz/:slug
- * Jeden komponent obsługuje wszystkie istoty – slug z adresu wskazuje,
- * którą istotę wyciągnąć z creatures.json (zamiast 12 osobnych stron).
- *
- * Układ (ciemny motyw):
- *  - po lewej: nazwa, opis, objawy i metoda postępowania,
- *  - po prawej: „przyklejona” karta charakterystyki z przyciskami
- *    „To chyba u mnie” (zgłoszenie z wybraną istotą) i linkiem do usługi,
- *  - pod spodem: inne istoty tego samego typu albo – gdy istota jest jedyna
- *    w swoim typie – istoty wskazane ręcznie w polu `powiazane` (te same karty co w bestiariuszu).
- */
 import { Link, useParams } from 'react-router-dom';
 
 import ButtonLink from '../../components/ui/ButtonLink.jsx';
@@ -23,14 +11,17 @@ import { CREATURE_TYPES } from '../../data/dictionaries.js';
 import { capitalize } from '../../utils/format.js';
 import styles from './CreatureDetailsPage.module.css';
 
-// Od tego poziomu pokazujemy ostrzeżenie o pilnym kontakcie
+// KARTA ISTOTY /bestiariusz/:slug – JEDEN KOMPONENT DLA WSZYSTKICH ISTOT (slug Z useParams)
+// LEWA KOLUMNA: OPIS, OBJAWY, METODA; PRAWA: PARAMETRY I PRZYCISKI; NA DOLE POWIAZANE ISTOTY
+
+// OD TEGO POZIOMU OSTRZEZENIE
 const URGENT_LEVEL = 5;
 
 export default function CreatureDetailsPage() {
-  const { slug } = useParams();
+  const { slug } = useParams(); // :slug z router.jsx
   const creature = creatures.find((c) => c.slug === slug);
 
-  // Zły adres, np. /bestiariusz/smok – zamiast pustej strony pokazujemy komunikat
+  // zly slug → komunikat
   if (!creature) {
     return (
       <div className={styles.page}>
@@ -48,9 +39,8 @@ export default function CreatureDetailsPage() {
   const isUrgent = creature.poziomZagrozenia >= URGENT_LEVEL;
   const typeLabel = CREATURE_TYPES[creature.typ];
 
-  // Sekcja na dole: domyślnie inne istoty tego samego typu.
-  // Jeśli istota jest jedyna w swoim typie (np. borowy – jedyna leśna),
-  // w JSON-ie wskazujemy ręcznie pole `powiazane` z tytułem i listą slugów.
+  // na dole inne istoty tego typu; jak jedyna w typie (borowy) – lista z pola `powiazane`
+  // ?. : brak `powiazane` nie wywala bledu
   const sameType = creatures.filter((c) => c.typ === creature.typ && c.slug !== creature.slug);
   const related =
     sameType.length > 0
@@ -68,14 +58,14 @@ export default function CreatureDetailsPage() {
       </Link>
 
       <div className={styles.layout}>
-        {/* ===== Lewa kolumna: opis istoty ===== */}
+        {/* LEWA KOLUMNA */}
         <article className={styles.content}>
           <header className={styles.intro}>
             <h1 className={styles.title}>{creature.nazwa}</h1>
             <p className={styles.lead}>{creature.opisSzczegolowy}</p>
           </header>
 
-          {/* role="alert" – czytnik ekranu od razu odczyta ostrzeżenie */}
+          {/* role="alert": czytnik od razu odczyta */}
           {isUrgent && (
             <p className={styles.alert} role="alert">
               <strong>Najwyższy poziom zagrożenia.</strong> Nie działaj na własną rękę, zgłoś
@@ -83,7 +73,7 @@ export default function CreatureDetailsPage() {
             </p>
           )}
 
-          {/* aria-labelledby łączy sekcję z jej nagłówkiem (dostępność) */}
+          {/* aria-labelledby: nazwa sekcji = jej naglowek */}
           <section className={styles.section} aria-labelledby="objawy">
             <h2 id="objawy" className={styles.heading}>
               Objawy
@@ -103,9 +93,9 @@ export default function CreatureDetailsPage() {
           </section>
         </article>
 
-        {/* ===== Prawa kolumna: karta charakterystyki ===== */}
+        {/* PRAWA KOLUMNA (sticky) */}
         <aside className={styles.spec} aria-label="Karta charakterystyki istoty">
-          {/* <dl> = lista „nazwa → wartość”, idealna na dane techniczne */}
+          {/* <dl>: pary nazwa → wartosc */}
           <dl className={styles.facts}>
             <div className={styles.fact}>
               <dt>Typ</dt>
@@ -130,11 +120,11 @@ export default function CreatureDetailsPage() {
           </dl>
 
           <div className={styles.actions}>
-            {/* Kluczowe przejście: istota → formularz zgłoszenia z już wybraną istotą */}
+            {/* formularz z wybrana istota */}
             <ButtonLink to={`/zgloszenie?istota=${creature.slug}`} className={styles.reportButton}>
               To chyba u mnie
             </ButtonLink>
-            {/* Usługa może nie istnieć (literówka w JSON) – wtedy po prostu jej nie pokazujemy */}
+            {/* brak uslugi w JSON-ie → bez linku */}
             {service && (
               <Link to={`/oferta/${service.slug}`} className={styles.serviceLink}>
                 Usługa: {service.nazwa}
@@ -144,10 +134,10 @@ export default function CreatureDetailsPage() {
         </aside>
       </div>
 
-      {/* ===== Inne / powiązane istoty ===== */}
+      {/* POWIAZANE ISTOTY */}
       {related.length > 0 && (
         <>
-          {/* Ozdobny separator: przerywane linie i mosiężny romb pośrodku */}
+          {/* SEPARATOR Z ROMBEM */}
           <div className={styles.divider} aria-hidden="true">
             <span />
           </div>

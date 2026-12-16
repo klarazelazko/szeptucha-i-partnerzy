@@ -1,30 +1,24 @@
-/**
- * Własny hook z logiką karuzeli – bez żadnego wyglądu, więc można go użyć
- * w dowolnej karuzeli (opinie, bestiariusz…).
- *
- * @param {number} count       liczba stron/slajdów
- * @param {object} options
- * @param {number} options.interval  co ile ms przełączać automatycznie (0 = bez autoodtwarzania)
- * @returns {{ index, next, prev, pause, resume }}
- */
 import { useCallback, useEffect, useState } from 'react';
 
+// WLASNY HOOK KARUZELI: SAMA LOGIKA (index, next, prev, pause), BEZ WYGLADU
+// interval = CO ILE MS PRZELACZAC, 0 = BEZ AUTO
 export function useCarousel(count, { interval = 0 } = {}) {
   const [index, setIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // Operator % „zawija” indeks: po ostatniej stronie wracamy do pierwszej i odwrotnie
+  // % zawija indeks: po ostatnim slajdzie pierwszy, przed pierwszym ostatni
+  // useCallback: ta sama funkcja miedzy renderami (jest w zaleznosciach useEffect)
   const goTo = useCallback((target) => setIndex(((target % count) + count) % count), [count]);
   const next = () => goTo(index + 1);
   const prev = () => goTo(index - 1);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!interval || isPaused || prefersReducedMotion || count < 2) return undefined;
+    if (!interval || isPaused || prefersReducedMotion || count < 2) return undefined; // bez auto, gdy uzytkownik nie chce animacji
 
-    // Timer liczy od nowa po każdej zmianie strony – także po kliknięciu strzałki
+    // efekt odpala sie po kazdej zmianie index, wiec timer liczy od nowa
     const timer = setTimeout(() => goTo(index + 1), interval);
-    // Sprzątanie: kasujemy timer przy zmianie strony lub odmontowaniu komponentu
+    // cleanup: kasuje stary timer
     return () => clearTimeout(timer);
   }, [index, isPaused, interval, count, goTo]);
 

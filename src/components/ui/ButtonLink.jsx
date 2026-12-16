@@ -1,17 +1,10 @@
-/**
- * Prostokątny przycisk-link ciemnego motywu (np. „Zgłoś zjawisko →”).
- * Renderuje <Link> z React Routera – przejście bez przeładowania strony.
- *
- * @param {string}  to       adres trasy, np. "/zgloszenie"
- * @param {'primary'|'outline'} variant  czerwony albo ciemny z mosiężną ramką
- * @param {'sm'|'md'|'lg'} size          różnią się tylko odstępami
- * @param {boolean} arrow    strzałka na końcu, przesuwa się po najechaniu
- */
 import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
 import { cx } from '../../utils/classNames.js';
 import styles from './ButtonLink.module.css';
 
+// PRZYCISK-LINK (<Link>) CIEMNEGO MOTYWU
+// variant: 'primary' (CZERWONY) | 'outline'; size: 'sm' | 'md' | 'lg'; ARROW: STRZALKA NA KONCU
 export default function ButtonLink({
   to,
   variant = 'primary',
@@ -19,7 +12,7 @@ export default function ButtonLink({
   arrow = false,
   className,
   children,
-  ...rest // np. onClick – przekazujemy dalej do <Link>
+  ...rest // reszta propsow (np. onClick) idzie do <Link>
 }) {
   return (
     <Link to={to} className={cx(styles.button, styles[variant], styles[size], className)} {...rest}>

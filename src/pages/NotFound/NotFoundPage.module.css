@@ -1,5 +1,4 @@
-/* Ciemne tło na całą dostępną wysokość, karta wyśrodkowana w pionie.
-   min-height: 70vh – gdy strona jest errorElementem (bez layoutu), też wypełnia ekran. */
+/* WLASNE CIEMNE TLO – JAKO errorElement STRONA NIE MA LAYOUTU */
 .page {
   display: flex;
   align-items: center;
@@ -10,7 +9,6 @@
   background: var(--color-obsidian);
 }
 
-/* Wąska kolumna: 42 rem (672 px), z marginesami bocznymi na telefonie */
 .inner {
   width: 100%;
   max-width: 42rem;
@@ -29,7 +27,6 @@
   text-align: center;
 }
 
-/* Duże „404” – szeryfowy Cormorant, cyfry równej szerokości */
 .code {
   margin: 0;
   font-family: var(--font-serif);
@@ -65,7 +62,6 @@
   text-wrap: pretty;
 }
 
-/* Przycisk z mosiężną ramką, jak we wzorze (ButtonLink ma domyślnie czerwoną) */
 .homeButton {
   margin-top: 0.5rem;
   border-color: var(--color-brass);
@@ -85,12 +81,12 @@
   color: var(--color-bone-muted);
 }
 
-/* :hover podany wprost – inaczej globalne a:hover zmieniłoby kolor na czerwony */
+/* :hover WPROST, BO GLOBALNE a:hover ZMIENIA KOLOR */
 .phone,
 .phone:hover {
   color: var(--color-bone);
   text-decoration: none;
-  white-space: nowrap; /* numer telefonu nie łamie się w połowie */
+  white-space: nowrap; /* numer sie nie lamie */
 }
 
 .error {

@@ -20,7 +20,7 @@
   transition: color 0.15s, border-color 0.15s;
 }
 
-/* Najechanie i aktywna strona: jasny tekst i mosiężne podkreślenie */
+/* HOVER I AKTYWNA STRONA */
 .link:hover,
 .active {
   color: var(--color-bone);

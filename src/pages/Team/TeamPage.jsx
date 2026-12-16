@@ -1,9 +1,3 @@
-/**
- * Widok „Zespół” (/zespol), ciemny motyw.
- * Trzy części: nagłówek strony → zdjęcie + opis + lista partnerów → dwa oddziały i przycisk do Szkoły.
- * Wszystkie treści (zdjęcie, osoby, oddziały) są w src/data/team.json,
- * więc zmiana tekstu nie wymaga grzebania w JSX.
- */
 import PageHeader from '../../components/PageHeader.jsx';
 import Section from '../../components/ui/Section.jsx';
 import SectionHeading from '../../components/ui/SectionHeading.jsx';
@@ -13,8 +7,9 @@ import OfficeCard from './OfficeCard.jsx';
 import team from '../../data/team.json';
 import styles from './TeamPage.module.css';
 
+// WIDOK /zespol: NAGLOWEK, ZDJECIE + PARTNERZY, ODDZIALY; TRESCI W data/team.json
 export default function TeamPage() {
-  // Destrukturyzacja: wyciągamy trzy części pliku JSON do osobnych stałych
+  // destrukturyzacja: trzy czesci JSON-a do osobnych stalych
   const { zdjecie, czlonkowie, oddzialy } = team;
 
   return (
@@ -24,9 +19,8 @@ export default function TeamPage() {
         sprawę prowadzi wyznaczony partner odpowiedzialny za protokół i gwarancję.
       </PageHeader>
 
-      {/* 1. Zdjęcie po lewej, opis i partnerzy po prawej */}
+      {/* ZDJECIE | OPIS I PARTNERZY */}
       <Section spacing="md" innerClassName={styles.intro} aria-label="O zespole">
-        {/* Zdjęcie w ramce bez podpisu – kto jest na zdjęciu, mówi tekst alternatywny (alt) */}
         <div className={styles.photoFrame}>
           <img className={styles.photo} src={zdjecie.src} alt={zdjecie.alt} />
         </div>
@@ -39,7 +33,7 @@ export default function TeamPage() {
             className={styles.heading}
           />
 
-          {/* map() zamienia każdą osobę z JSON-a na jeden wiersz listy */}
+          {/* map(): kazda osoba → wiersz; key musi byc unikalny */}
           <ul className={styles.members}>
             {czlonkowie.map((osoba) => (
               <TeamMemberRow key={osoba.slug} name={osoba.imie} role={osoba.rola} scope={osoba.zakres} />
@@ -48,7 +42,7 @@ export default function TeamPage() {
         </div>
       </Section>
 
-      {/* 2. Oddziały na jaśniejszym panelu */}
+      {/* ODDZIALY */}
       <Section tone="panel" spacing="md" innerClassName={styles.offices} aria-label="Oddziały">
         <SectionHeading title="Dwa oddziały operacyjne" align="center" />
 
@@ -60,7 +54,6 @@ export default function TeamPage() {
           ))}
         </div>
 
-        {/* <Link> (w ButtonLink) – przejście do /szkola bez przeładowania strony */}
         <div className={styles.actions}>
           <ButtonLink to="/szkola" size="md" arrow>
             Zobacz zjazdy Szkoły Szeptania

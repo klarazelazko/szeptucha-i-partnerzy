@@ -1,19 +1,13 @@
-/*
- * Globalne style i paleta „Szeptuchy”.
- * Wszystkie kolory trzymamy w zmiennych CSS, dzięki temu
- * w Lab II łatwo dodamy motyw nocny (wystarczy podmienić zmienne).
- */
+/* STYLE GLOBALNE. KOLORY W ZMIENNYCH CSS (var(--nazwa)) – ZMIANA W JEDNYM MIEJSCU.
+   LADUJE SIE PO MODULACH: W KLASACH GLOBALNYCH NIE UZYWAC SKROTOW padding/margin */
 :root {
-  /* tło: len i kość słoniowa */
+  /* jasna paleta (stare widoki) */
   --color-linen: #f4eee2;
   --color-ivory: #fbf8f1;
-  /* leśna zieleń */
   --color-forest: #1f3b2d;
   --color-forest-light: #2f5a44;
-  /* czerwień jak nić na nadgarstku */
   --color-thread: #b3261e;
   --color-thread-dark: #8c1c16;
-  /* wosk */
   --color-wax: #e8c77a;
   --color-wax-dark: #c79f45;
 
@@ -29,19 +23,18 @@
   --shadow-hover: 0 8px 24px rgba(42, 37, 32, 0.14);
   --max-width: 1180px;
 
-  /* ===== Ciemna paleta „Kancelaria & Dyspozytornia” (Lab II) =====
-     Używają jej: pasek dyżuru, nagłówek, stopka i strona główna. */
-  --color-obsidian: #141513;      /* tło strony */
-  --color-slate-panel: #20221e;   /* tło kart i paneli */
-  --color-bone: #f2ece1;          /* główny jasny tekst */
+  /* ciemna paleta (glowny wyglad) */
+  --color-obsidian: #141513;      /* tlo strony */
+  --color-slate-panel: #20221e;   /* tlo kart i paneli */
+  --color-bone: #f2ece1;          /* glowny jasny tekst */
   --color-bone-muted: #b5afa4;    /* tekst drugoplanowy */
-  --color-vermilion: #8c2d23;     /* czerwień przycisków i paska dyżuru */
+  --color-vermilion: #8c2d23;     /* czerwien przyciskow i paska dyzuru */
   --color-vermilion-hover: #6b211a;
   --color-hairline: #3a3d36;      /* cienkie linie i obramowania */
-  --color-brass: #9e855b;         /* mosiądz: akcenty, hover obramowań */
+  --color-brass: #9e855b;         /* mosiadz: akcenty, hover obramowan */
 
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Consolas', monospace;
-  --max-width-wide: 80rem;        /* 1280 px – szerokość treści w ciemnym layoucie */
+  --max-width-wide: 80rem;        /* 1280 px */
 }
 
 *,
@@ -88,7 +81,6 @@ img {
   display: block;
 }
 
-/* Wspólny kontener treści o ograniczonej szerokości */
 .container {
   width: 100%;
   max-width: var(--max-width);
@@ -96,9 +88,7 @@ img {
   padding: 0 1.25rem;
 }
 
-/* Szerszy kontener ciemnego layoutu: 1280 px, marginesy 24 px (od 1024 px: 48 px).
-   Ustawiamy TYLKO odstępy boczne (padding-left/right), bo global.css ładuje się
-   po modułach CSS – skrót „padding: 0 …” nadpisałby odstępy góra/dół komponentów. */
+/* TYLKO padding-left/right: SKROT „padding” NADPISALBY ODSTEPY Z MODULOW */
 .container-wide {
   width: 100%;
   max-width: var(--max-width-wide);
@@ -115,13 +105,13 @@ img {
   }
 }
 
-/* Widoczny fokus dla nawigacji klawiaturą (dostępność) */
+/* OBWODKA PRZY NAWIGACJI KLAWIATURA */
 :focus-visible {
   outline: 3px solid var(--color-wax-dark);
   outline-offset: 2px;
 }
 
-/* Tekst tylko dla czytników ekranu */
+/* TEKST TYLKO DLA CZYTNIKA EKRANU */
 .visually-hidden {
   position: absolute;
   width: 1px;

@@ -1,7 +1,4 @@
-/*
- * Układ: formularz 8 z 12 kolumn, kosztorys 4 z 12 (od 1024 px).
- * Na węższych ekranach kosztorys ląduje pod formularzem.
- */
+/* FORMULARZ 8/12 + KOSZTORYS 4/12 (OD 1024 PX), WEZIEJ KOSZTORYS POD SPODEM */
 .workspace {
   padding-top: 1rem;
   padding-bottom: 5rem;
@@ -12,10 +9,10 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  align-items: start; /* bez tego kolumny rozciągnęłyby się do równej wysokości i sticky by nie działał */
+  align-items: start; /* bez tego kolumny maja rowna wysokosc i sticky nie dziala */
 }
 
-/* ---------- Formularz ---------- */
+/* FORMULARZ */
 .form {
   display: flex;
   flex-direction: column;
@@ -25,7 +22,6 @@
   background: var(--color-slate-panel);
 }
 
-/* Siatka 2 kolumn dla kart i pól (na telefonie 1 kolumna) */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -51,7 +47,6 @@
   gap: 0.625rem;
 }
 
-/* Stopka formularza: notka po lewej, przycisk po prawej */
 .footer {
   display: flex;
   flex-direction: column;
@@ -98,7 +93,7 @@
   transform: translateX(0.25rem);
 }
 
-/* ---------- Prawa kolumna ---------- */
+/* PRAWA KOLUMNA */
 .aside {
   display: flex;
   flex-direction: column;
@@ -110,12 +105,12 @@
   flex-direction: column;
   gap: 0.5rem;
   padding: 1.5rem;
-  border: 1px solid rgba(140, 45, 35, 0.7); /* vermilion z przezroczystością */
+  border: 1px solid rgba(140, 45, 35, 0.7);
   background: var(--color-obsidian);
 }
 
 .urgentBadge {
-  align-self: flex-start; /* plakietka szeroka na tekst, nie na całą kartę */
+  align-self: flex-start; /* szeroka na tekst */
   padding: 0.125rem 0.5rem;
   background: var(--color-vermilion);
   color: var(--color-bone);
@@ -126,8 +121,7 @@
   text-transform: uppercase;
 }
 
-/* Numer jest linkiem tel: – na telefonie od razu dzwoni.
-   :hover podajemy jawnie, bo globalne a:hover zmieniłoby kolor na czerwony */
+/* :hover WPROST, BO GLOBALNE a:hover ZMIENIA KOLOR */
 .urgentPhone,
 .urgentPhone:hover {
   color: var(--color-bone);
@@ -154,7 +148,7 @@
   text-wrap: pretty;
 }
 
-/* ---------- Tablet: 2 kolumny w siatkach ---------- */
+/* TABLET: 2 KOLUMNY */
 @media (min-width: 640px) {
   .grid,
   .symptoms {
@@ -168,7 +162,7 @@
   }
 }
 
-/* ---------- Komputer: formularz + kosztorys obok siebie ---------- */
+/* DESKTOP: FORMULARZ + KOSZTORYS OBOK SIEBIE */
 @media (min-width: 1024px) {
   .layout {
     grid-template-columns: repeat(12, 1fr);
@@ -181,7 +175,7 @@
 
   .aside {
     grid-column: span 4;
-    position: sticky; /* kosztorys „jedzie” razem z przewijaniem */
-    top: 6rem; /* pod przyklejonym nagłówkiem */
+    position: sticky; /* sticky: kosztorys jedzie przy przewijaniu */
+    top: 6rem; /* pod naglowkiem */
   }
 }

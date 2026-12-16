@@ -1,19 +1,13 @@
-/**
- * Nagłówek sekcji: tytuł (h2) i opcjonalny opis pod nim.
- *
- * @param {'sm'|'md'|'lg'} size  sm: 30→36 px, md: 36 px, lg: 36→48 px
- * @param {'left'|'center'} align
- * @param {string} as            znacznik tytułu, domyślnie 'h2'
- */
 import { cx } from '../../utils/classNames.js';
 import styles from './SectionHeading.module.css';
 
+// NAGLOWEK SEKCJI: TYTUL + OPCJONALNY OPIS; size: 'sm' | 'md' | 'lg', align: 'left' | 'center'
 export default function SectionHeading({
   title,
   lead,
   size = 'md',
   align = 'left',
-  as: Tag = 'h2', // „as” pozwala zmienić znacznik bez nowego komponentu
+  as: Tag = 'h2', // as: inny znacznik tytulu bez nowego komponentu
   className,
 }) {
   return (

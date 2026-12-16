@@ -1,13 +1,12 @@
-/** Jedna osoba na liście zespołu: imię i rola, staż i region, specjalizacja. */
 import { Link } from 'react-router-dom';
 import styles from './TeamMemberItem.module.css';
 
+// OSOBA NA LISCIE ZESPOLU (STRONA GLOWNA); LINK DO /zespol
 export default function TeamMemberItem({ name, role, meta, text }) {
   return (
     <li className={styles.item}>
       <div className={styles.head}>
         <h3 className={styles.name}>
-          {/* prowadzi do pełnego widoku zespołu */}
           <Link to="/zespol" className={styles.link}>
             {name} — {role}
           </Link>

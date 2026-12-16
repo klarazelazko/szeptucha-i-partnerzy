@@ -1,4 +1,3 @@
-/** „Kto odbiera zgłoszenia” – zdjęcie zespołu i lista osób. */
 import Section from '../../../../components/ui/Section.jsx';
 import SectionHeading from '../../../../components/ui/SectionHeading.jsx';
 import Card from '../../../../components/ui/Card.jsx';
@@ -6,6 +5,7 @@ import TeamMemberItem from './TeamMemberItem.jsx';
 import teamMembers from '../../../../data/home/teamMembers.json';
 import styles from './TeamSection.module.css';
 
+// „KTO ODBIERA ZGLOSZENIA”: ZDJECIE ZESPOLU + LISTA OSOB
 export default function TeamSection() {
   return (
     <Section innerClassName={styles.grid}>
@@ -21,7 +21,7 @@ export default function TeamSection() {
         />
         <ul className={styles.list}>
           {teamMembers.map((member) => (
-            // {...member} przekazuje wszystkie pola obiektu jako propsy
+            // {...member}: wszystkie pola obiektu jako propsy
             <TeamMemberItem key={member.name} {...member} />
           ))}
         </ul>

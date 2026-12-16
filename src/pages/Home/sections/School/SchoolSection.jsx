@@ -1,4 +1,3 @@
-/** Szkoła Szeptania: opis z przyciskiem zapisu i kalendarz zjazdów (kafelki z JSON). */
 import Section from '../../../../components/ui/Section.jsx';
 import SectionHeading from '../../../../components/ui/SectionHeading.jsx';
 import ButtonLink from '../../../../components/ui/ButtonLink.jsx';
@@ -6,6 +5,7 @@ import MeetingCard from './MeetingCard.jsx';
 import meetings from '../../../../data/home/schoolMeetings.json';
 import styles from './SchoolSection.module.css';
 
+// SZKOLA SZEPTANIA: OPIS Z PRZYCISKIEM + KALENDARZ ZJAZDOW (schoolMeetings.json)
 export default function SchoolSection() {
   return (
     <Section innerClassName={styles.grid}>

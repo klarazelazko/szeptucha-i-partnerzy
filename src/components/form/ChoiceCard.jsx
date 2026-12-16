@@ -1,21 +1,10 @@
-/**
- * Duża „karta wyboru” – cała karta jest etykietą (<label>) przycisku opcji (radio),
- * więc kliknięcie w dowolne miejsce karty zaznacza opcję.
- * Zaznaczona karta dostaje mosiężną ramkę.
- *
- * @param {string}  name         nazwa grupy – radia o tej samej nazwie wykluczają się
- * @param {string}  value        wartość tej opcji
- * @param {boolean} checked      czy opcja jest wybrana (steruje nią stan rodzica)
- * @param {function} onChange    wywoływana z `value`, gdy użytkownik wybierze tę kartę
- * @param {string}  title        nazwa opcji
- * @param {string}  description  krótki opis pod nazwą
- * @param {string}  meta         opcjonalny dopisek na dole, np. cena „od 450 zł”
- * @param {'large'|'compact'} size  large: nazwa szeryfowa (usługi), compact: zwykła (tryb wyjazdu)
- */
 import { cx } from '../../utils/classNames.js';
 import styles from './ChoiceCard.module.css';
 import inputs from './inputs.module.css';
 
+// KARTA WYBORU (RADIO): CALA KARTA TO <label>, KLIK W NIA ZAZNACZA OPCJE
+// RADIA O TYM SAMYM name WYKLUCZAJA SIE; checked STERUJE RODZIC
+// size: 'large' (USLUGI) | 'compact' (TRYB WYJAZDU)
 export default function ChoiceCard({ name, value, checked, onChange, title, description, meta, size = 'large' }) {
   return (
     <label className={cx(styles.card, styles[size], checked && styles.checked)}>

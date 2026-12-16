@@ -1,17 +1,8 @@
-/**
- * Nagłówek widoku w ciemnym motywie (Oferta, Bestiariusz):
- * duży szeryfowy tytuł, opcjonalny podpis (mono, mosiądz), opis i ozdobna kreska z rombem.
- *
- * @param {string} title    tytuł strony – jedyny <h1> na stronie
- * @param {string} kicker   krótki podpis pod tytułem, np. „Baza wiedzy”
- * @param children          opis pod tytułem (zwykły tekst)
- * @param {boolean} divider  czy pokazać ozdobną kreskę (formularz „Zgłoś zjawisko” jej nie ma)
- * @param {'center'|'left'} align  wyrównanie treści; 'left' ma strona Zespół
- * @param {string} className  dodatkowa klasa z modułu strony (np. linia na dole)
- */
 import { cx } from '../utils/classNames.js';
 import styles from './PageHeader.module.css';
 
+// NAGLOWEK WIDOKU: TYTUL (JEDYNY <h1>), kicker, OPIS (children), OZDOBNA KRESKA
+// divider: CZY KRESKA; align: 'center' | 'left'
 export default function PageHeader({
   title,
   kicker,
@@ -22,13 +13,13 @@ export default function PageHeader({
 }) {
   return (
     <header className={cx(styles.header, className)}>
-      {/* styles[align] → styles.center albo styles.left */}
+      {/* styles[align] → styles.center / styles.left */}
       <div className={cx('container-wide', styles.inner, styles[align])}>
         <h1 className={styles.title}>{title}</h1>
         {kicker && <p className={styles.kicker}>{kicker}</p>}
         {children && <p className={styles.lead}>{children}</p>}
 
-        {/* Separator: linia – romb – linia. Czysta dekoracja, więc aria-hidden */}
+        {/* linia – romb – linia, dekoracja */}
         {divider && (
           <div className={styles.divider} aria-hidden="true">
             <span className={styles.line} />
