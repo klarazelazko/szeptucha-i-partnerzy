@@ -80,10 +80,8 @@ export default function ServicesPage() {
 
   return (
     <>
-      <PageHeader title="Oferta">
-        Nie tylko wypędzamy. Negocjujemy, opiekujemy się dobrymi duchami i chronimy.
-        Ceny bazowe – dokładną wycenę przygotuje kalkulator.
-      </PageHeader>
+      {/* Sam tytuł z ozdobną kreską – bez opisu, jak we wzorze */}
+      <PageHeader title="Oferta" />
 
       <section className={styles.workspace}>
         <div className={`container-wide ${styles.layout}`}>
