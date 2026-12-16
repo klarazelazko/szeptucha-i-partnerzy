@@ -83,7 +83,7 @@ export default function BestiaryPage() {
 
   return (
     <>
-      <PageHeader title="Bestiariusz słowiański" kicker="Baza wiedzy" />
+      <PageHeader title="Bestiariusz" />
 
       <section className={styles.workspace}>
         <div className={`container-wide ${styles.layout}`}>

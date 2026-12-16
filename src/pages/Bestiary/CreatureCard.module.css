@@ -40,6 +40,7 @@
   gap: 0.75rem;
 }
 
+/* space-between: sama plakietka zostaje po lewej, a z typem – typ po lewej, plakietka po prawej */
 .top {
   display: flex;
   flex-wrap: wrap;

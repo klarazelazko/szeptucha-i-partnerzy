@@ -13,13 +13,19 @@ import styles from './CreatureCard.module.css';
 // Ile objawów pokazać na karcie (reszta w szczegółach)
 const SYMPTOMS_ON_CARD = 3;
 
-export default function CreatureCard({ creature }) {
+/**
+ * @param {object}  creature  istota z creatures.json
+ * @param {boolean} showType  czy pokazać typ (np. „NOCNA”) nad nazwą.
+ *   W katalogu go nie ma (wzór), a na stronie szczegółów, w sekcji
+ *   z istotami z różnych typów, pomaga je odróżnić.
+ */
+export default function CreatureCard({ creature, showType = false }) {
   return (
     <article className={styles.card}>
       <div className={styles.body}>
-        {/* Typ istoty po lewej, plakietka charakteru po prawej */}
+        {/* Plakietka charakteru; z typem: typ po lewej, plakietka po prawej */}
         <div className={styles.top}>
-          <span className={styles.type}>{CREATURE_TYPES[creature.typ]}</span>
+          {showType && <span className={styles.type}>{CREATURE_TYPES[creature.typ]}</span>}
           <CharacterBadge creature={creature} />
         </div>
 

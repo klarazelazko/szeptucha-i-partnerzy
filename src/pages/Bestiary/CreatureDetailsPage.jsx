@@ -159,7 +159,7 @@ export default function CreatureDetailsPage() {
             <ul className={styles.grid}>
               {related.map((c) => (
                 <li key={c.slug}>
-                  <CreatureCard creature={c} />
+                  <CreatureCard creature={c} showType />
                 </li>
               ))}
             </ul>
