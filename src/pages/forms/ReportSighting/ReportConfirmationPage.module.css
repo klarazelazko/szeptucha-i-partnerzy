@@ -23,7 +23,7 @@
   background: var(--color-slate-panel);
 }
 
-/* plakietka statusu */
+/* PLAKIETKA STATUSU */
 .status {
   display: flex;
   justify-content: center;
@@ -35,7 +35,7 @@
   padding: 0.625rem 1.25rem;
   border: 1px solid var(--color-brass);
   background: var(--color-vermilion);
-  box-shadow: 0 0 24px rgba(140, 45, 35, 0.45); /* poświata */
+  box-shadow: 0 0 24px rgba(140, 45, 35, 0.45); /* poswiata */
   color: var(--color-bone);
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -44,7 +44,7 @@
   text-transform: uppercase;
 }
 
-/* tytuł i opis */
+/* TYTUL I OPIS */
 .intro {
   display: flex;
   flex-direction: column;
@@ -73,7 +73,7 @@
   color: var(--color-bone);
 }
 
-/* podsumowanie */
+/* PODSUMOWANIE */
 .summary {
   display: grid;
   grid-template-columns: 1fr;
@@ -111,7 +111,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* kolejne kroki */
+/* KOLEJNE KROKI */
 .steps {
   display: flex;
   flex-direction: column;
@@ -135,7 +135,7 @@
   gap: 0.625rem;
   margin: 0;
   padding: 0;
-  list-style: none; /* numery „01.” są w JSX */
+  list-style: none; /* numery „01.” sa w JSX */
   font-size: 0.75rem;
   line-height: 1.1rem;
   color: var(--color-bone-muted);
@@ -153,7 +153,7 @@
   color: var(--color-brass);
 }
 
-/* przyciski */
+/* PRZYCISKI */
 .actions {
   display: flex;
   flex-direction: column;
@@ -176,7 +176,7 @@
   background: var(--color-obsidian);
 }
 
-/* notka pod kartą */
+/* NOTKA POD KARTA */
 .emergency {
   margin: 1.25rem 0 0;
   font-family: var(--font-mono);
@@ -186,7 +186,7 @@
   color: var(--color-bone-muted);
 }
 
-/* :hover wprost, bo globalne a:hover zmienia kolor */
+/* :hover WPROST, BO GLOBALNE a:hover ZMIENIA KOLOR */
 .emergencyPhone,
 .emergencyPhone:hover {
   color: var(--color-bone);

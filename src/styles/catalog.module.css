@@ -1,4 +1,4 @@
-/* Wspólny układ Oferty i Bestiariusza: filtry 3/12 + wyniki 9/12 */
+/* WSPOLNY UKLAD OFERTY I BESTIARIUSZA: FILTRY 3/12 + WYNIKI 9/12 */
 .workspace {
   padding-top: 1rem;
   padding-bottom: 5rem;
@@ -12,7 +12,7 @@
   align-items: start;
 }
 
-/* filtry */
+/* FILTRY */
 .filters {
   display: flex;
   flex-direction: column;
@@ -55,7 +55,7 @@
   color: var(--color-brass);
 }
 
-/* linia na <div>, nie na <fieldset> – tam przecinałaby <legend> */
+/* LINIA NA <div>, NIE NA <fieldset> – TAM PRZECINALABY <legend> */
 .filterGroup + .filterGroup {
   padding-top: 1rem;
   border-top: 1px solid var(--color-hairline);
@@ -110,7 +110,7 @@
   color: var(--color-brass);
 }
 
-/* suwak: uchwyt osobno dla Chrome/Safari (-webkit-) i Firefoksa (-moz-) */
+/* SUWAK: UCHWYT OSOBNO DLA Chrome/Safari (-webkit-) I FIREFOKSA (-moz-) */
 .range {
   width: 100%;
   height: 4px;
@@ -145,7 +145,7 @@
   color: var(--color-bone-muted);
 }
 
-/* wyniki */
+/* WYNIKI */
 .results {
   display: flex;
   flex-direction: column;
@@ -175,7 +175,7 @@
   color: var(--color-bone);
 }
 
-/* 1 / 2 / 3 kolumny */
+/* 1 / 2 / 3 KOLUMNY */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -185,7 +185,7 @@
   list-style: none;
 }
 
-/* karty w rzędzie równej wysokości */
+/* KARTY W RZEDZIE ROWNEJ WYSOKOSCI */
 .grid > li {
   display: flex;
 }
@@ -223,7 +223,7 @@
 
   .filters {
     grid-column: span 3;
-    /* sticky: filtry jadą przy przewijaniu */
+    /* sticky: filtry jada przy przewijaniu */
     position: sticky;
     top: 6rem;
   }

@@ -16,7 +16,7 @@
   border-color: var(--color-brass);
 }
 
-/* animacja wejścia po zmianie filtra */
+/* ANIMACJA WEJSCIA PO ZMIANIE FILTRA */
 @keyframes cardIn {
   from {
     opacity: 0.4;
@@ -63,14 +63,14 @@
   font-weight: 600;
 }
 
-/* :hover wprost, bo globalne a:hover zmienia kolor */
+/* :hover WPROST, BO GLOBALNE a:hover ZMIENIA KOLOR */
 .link,
 .link:hover {
   color: var(--color-bone);
   text-decoration: none;
 }
 
-/* ::after rozciąga link na całą kartę */
+/* ::after ROZCIAGA LINK NA CALA KARTE */
 .link::after {
   content: '';
   position: absolute;
@@ -137,7 +137,7 @@
   color: var(--color-brass);
 }
 
-/* z-index: przycisk nad rozciągniętym linkiem karty */
+/* z-index: PRZYCISK NAD ROZCIAGNIETYM LINKIEM KARTY */
 .report,
 .report:hover {
   color: var(--color-bone);

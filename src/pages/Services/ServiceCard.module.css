@@ -16,7 +16,7 @@
   border-color: var(--color-brass);
 }
 
-/* animacja wejścia po zmianie filtra */
+/* ANIMACJA WEJSCIA PO ZMIANIE FILTRA */
 @keyframes cardIn {
   from {
     opacity: 0.4;
@@ -28,7 +28,7 @@
   }
 }
 
-/* system ustawiony na „mniej ruchu” → bez animacji */
+/* SYSTEM USTAWIONY NA „MNIEJ RUCHU” → BEZ ANIMACJI */
 @media (prefers-reduced-motion: reduce) {
   .card {
     animation: none;
@@ -49,14 +49,14 @@
   font-weight: 600;
 }
 
-/* :hover wprost, bo globalne a:hover zmienia kolor */
+/* :hover WPROST, BO GLOBALNE a:hover ZMIENIA KOLOR */
 .link,
 .link:hover {
   color: var(--color-bone);
   text-decoration: none;
 }
 
-/* ::after rozciąga link na całą kartę */
+/* ::after ROZCIAGA LINK NA CALA KARTE */
 .link::after {
   content: '';
   position: absolute;
@@ -77,7 +77,7 @@
   gap: 1rem;
 }
 
-/* czas | trudność */
+/* CZAS | TRUDNOSC */
 .meta {
   display: grid;
   grid-template-columns: 1fr 1fr;

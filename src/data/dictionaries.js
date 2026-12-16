@@ -1,6 +1,6 @@
-// Słowniki: klucz z JSON-a → tekst do wyświetlenia; kolejność = kolejność filtrów
+// SLOWNIKI: KLUCZ Z JSON-a → TEKST DO WYSWIETLENIA; KOLEJNOSC = KOLEJNOSC FILTROW
 
-// icon: nazwa z components/ui/Icon.jsx
+// icon: NAZWA Z components/ui/Icon.jsx
 export const SERVICE_CATEGORIES = {
   przeganianie: { label: 'Przeganianie', icon: 'fire', description: 'Zmora, bies, licho – wyprowadzka bez okresu wypowiedzenia.' },
   negocjacje: { label: 'Negocjacje i ugody', icon: 'handshake', description: 'Utopiec, borowy, południca – da się dogadać.' },
@@ -22,5 +22,5 @@ export const CREATURE_CHARACTERS = {
   przyjazna: 'Przyjazna',
 };
 
-// indeks = poziom 1–5 (0 pusty)
+// INDEKS = POZIOM 1–5 (0 PUSTY)
 export const DIFFICULTY_LABELS = ['', 'bardzo łatwa', 'łatwa', 'średnia', 'trudna', 'ekstremalna'];

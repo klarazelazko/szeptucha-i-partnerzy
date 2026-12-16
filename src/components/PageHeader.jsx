@@ -1,8 +1,8 @@
 import { cx } from '../utils/classNames.js';
 import styles from './PageHeader.module.css';
 
-// Nagłówek widoku: tytuł (jedyny <h1>), kicker, opis (children), ozdobna kreska
-// divider: czy kreska; align: 'center' | 'left'
+// NAGLOWEK WIDOKU: TYTUL (JEDYNY <h1>), kicker, OPIS (children), OZDOBNA KRESKA
+// divider: CZY KRESKA; align: 'center' | 'left'
 export default function PageHeader({
   title,
   kicker,

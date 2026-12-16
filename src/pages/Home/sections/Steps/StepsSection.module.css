@@ -15,7 +15,7 @@
   align-self: flex-start;
 }
 
-/* 1 / 2 / 4 kolumny */
+/* 1 / 2 / 4 KOLUMNY */
 .grid {
   display: grid;
   grid-template-columns: 1fr;

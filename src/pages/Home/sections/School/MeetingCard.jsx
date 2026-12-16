@@ -1,7 +1,7 @@
 import Card from '../../../../components/ui/Card.jsx';
 import styles from './MeetingCard.module.css';
 
-// Kafelek zjazdu: okres, data jak kartka z kalendarza, tytuł, opis
+// KAFELEK ZJAZDU: OKRES, DATA JAK KARTKA Z KALENDARZA, TYTUL, OPIS
 export default function MeetingCard({ period, label, day, month, title, text }) {
   return (
     <Card as="article" interactive className={styles.card}>

@@ -1,13 +1,13 @@
 import { CONTACT } from '../config/navigation.js';
 import styles from './DispatchBar.module.css';
 
-// Czerwony pasek dyżuru z numerem linii pilnej (tylko strona główna)
+// CZERWONY PASEK DYZURU Z NUMEREM LINII PILNEJ (TYLKO STRONA GLOWNA)
 export default function DispatchBar() {
   return (
     <div className={styles.bar}>
       <div className={`container-wide ${styles.inner}`}>
         <span className={styles.status}>
-          {/* pulsująca kropka: animacja @keyframes w CSS */}
+          {/* pulsujaca kropka: animacja @keyframes w CSS */}
           <span className={styles.pulse} aria-hidden="true">
             <span className={styles.ping} />
             <span className={styles.dot} />

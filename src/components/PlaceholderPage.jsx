@@ -2,7 +2,7 @@ import Ornament from './Ornament.jsx';
 import Button from './Button.jsx';
 import styles from './PlaceholderPage.module.css';
 
-// Tymczasowa strona „w przygotowaniu” dla niegotowych widoków
+// TYMCZASOWA STRONA „W PRZYGOTOWANIU” DLA NIEGOTOWYCH WIDOKOW
 export default function PlaceholderPage({ title, lab, children }) {
   return (
     <section className={`container ${styles.placeholder}`}>

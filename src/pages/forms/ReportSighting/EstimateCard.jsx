@@ -2,8 +2,8 @@ import Icon from '../../../components/ui/Icon.jsx';
 import { formatPrice } from '../../../utils/format.js';
 import styles from './EstimateCard.module.css';
 
-// Wstępny kosztorys: bez stanu, liczby przychodzą od ReportSightingPage
-// zmiana opcji → rodzic renderuje się na nowo → nowe kwoty
+// WSTEPNY KOSZTORYS: BEZ STANU, LICZBY PRZYCHODZA OD ReportSightingPage
+// ZMIANA OPCJI → RODZIC RENDERUJE SIE NA NOWO → NOWE KWOTY
 export default function EstimateCard({ estimate }) {
   const rows = [
     { label: 'Stawka bazowa', value: formatPrice(estimate.base) },
@@ -31,7 +31,7 @@ export default function EstimateCard({ estimate }) {
         ))}
       </dl>
 
-      {/* aria-live: czytnik ogłosi nową kwotę */}
+      {/* aria-live: czytnik oglosi nowa kwote */}
       <div className={styles.total} aria-live="polite">
         <span className={styles.totalLabel}>Szacunek od</span>
         <span className={styles.totalValue}>{formatPrice(estimate.total)}</span>

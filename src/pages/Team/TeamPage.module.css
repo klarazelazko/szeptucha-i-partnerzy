@@ -3,7 +3,7 @@
   padding-bottom: 4rem;
 }
 
-/* zdjęcie + opis */
+/* ZDJECIE + OPIS */
 
 .intro {
   display: grid;
@@ -19,7 +19,7 @@
   background: var(--color-slate-panel);
 }
 
-/* kadr 3:2; object-fit: cover przycina zamiast rozciągać */
+/* KADR 3:2; object-fit: cover PRZYCINA ZAMIAST ROZCIAGAC */
 .photo {
   display: block;
   width: 100%;
@@ -47,7 +47,7 @@
   list-style: none;
 }
 
-/* oddziały */
+/* ODDZIALY */
 
 .offices {
   display: flex;

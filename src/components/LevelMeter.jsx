@@ -1,11 +1,11 @@
 import styles from './LevelMeter.module.css';
 
-// Poziom 1–5 w kropkach (trudność usługi, zagrożenie istoty)
+// POZIOM 1–5 W KROPKACH (TRUDNOSC USLUGI, ZAGROZENIE ISTOTY)
 export default function LevelMeter({ value, max = 5, label }) {
   return (
     <span className={styles.meter} title={`${label}: ${value}/${max}`}>
       <span className="visually-hidden">{`${label}: ${value} na ${max}`}</span>
-      {/* Array.from({ length: 5 }) → 5 kropek; pełne do value */}
+      {/* Array.from({ length: 5 }) → 5 kropek; pelne do value */}
       {Array.from({ length: max }, (_, i) => (
         <span
           key={i}

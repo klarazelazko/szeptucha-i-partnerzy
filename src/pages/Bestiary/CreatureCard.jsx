@@ -5,12 +5,12 @@ import CharacterBadge from './CharacterBadge.jsx';
 import { CREATURE_TYPES } from '../../data/dictionaries.js';
 import styles from './CreatureCard.module.css';
 
-// Karta istoty: cała prowadzi do szczegółów, „To chyba u mnie” → /zgloszenie?istota=slug
+// KARTA ISTOTY: CALA PROWADZI DO SZCZEGOLOW, „TO CHYBA U MNIE” → /zgloszenie?istota=slug
 
-// reszta objawów w szczegółach
+// RESZTA OBJAWOW W SZCZEGOLACH
 const SYMPTOMS_ON_CARD = 3;
 
-// showType: typ nad nazwą – tylko w „powiązanych” na stronie szczegółów
+// showType: TYP NAD NAZWA – TYLKO W „POWIAZANYCH” NA STRONIE SZCZEGOLOW
 export default function CreatureCard({ creature, showType = false }) {
   return (
     <article className={styles.card}>

@@ -11,7 +11,7 @@
   background: var(--color-slate-panel);
 }
 
-/* width="narrow" (np. FAQ) */
+/* width="narrow" (NP. FAQ) */
 .narrow {
   max-width: 48rem;
   margin: 0 auto;

@@ -8,7 +8,7 @@
   padding-top: 0;
 }
 
-/* 1. wstęp */
+/* 1. WSTEP */
 .intro {
   display: grid;
   grid-template-columns: 1fr;
@@ -91,12 +91,12 @@
 .photo img {
   display: block;
   width: 100%;
-  aspect-ratio: 3 / 2; /* układ nie skacze przed wczytaniem */
-  object-fit: cover; /* kadruje zamiast rozciągać */
+  aspect-ratio: 3 / 2; /* uklad nie skacze przed wczytaniem */
+  object-fit: cover; /* kadruje zamiast rozciagac */
   background: var(--color-slate-panel);
 }
 
-/* 2. kalendarz */
+/* 2. KALENDARZ */
 .calendar {
   display: flex;
   flex-direction: column;
@@ -133,9 +133,9 @@
   gap: 1.5rem;
 }
 
-/* 3. zapisy */
+/* 3. ZAPISY */
 .signup {
-  /* scroll-margin: przyklejony nagłówek nie zasłoni formularza po przewinięciu */
+  /* scroll-margin: przyklejony naglowek nie zasloni formularza po przewinieciu */
   scroll-margin-top: 5rem;
 }
 
@@ -152,7 +152,7 @@
   }
 }
 
-/* desktop: wstęp 7/12 + 5/12 */
+/* DESKTOP: WSTEP 7/12 + 5/12 */
 @media (min-width: 1024px) {
   .intro {
     grid-template-columns: 7fr 5fr;

@@ -1,8 +1,8 @@
 import { cx } from '../../utils/classNames.js';
 import styles from './Section.module.css';
 
-// Rama sekcji: odstępy, tło, kontener
-// tone: 'default' | 'dark' | 'panel'; spacing: 'md' | 'lg'; width: 'wide' (1280) | 'narrow' (768)
+// RAMA SEKCJI: ODSTEPY, TLO, KONTENER
+// tone: 'default' | 'dark' | 'panel'; SPACING: 'md' | 'lg'; WIDTH: 'wide' (1280) | 'narrow' (768)
 export default function Section({
   tone = 'default',
   spacing = 'lg',

@@ -1,7 +1,7 @@
 import styles from './EmptyState.module.css';
 
-// Komunikat „brak wyników” / „nie znaleziono”
-// headingLevel: 1, gdy zastępuje całą stronę; tone: 'light' | 'dark'
+// KOMUNIKAT „BRAK WYNIKOW” / „NIE ZNALEZIONO”
+// headingLevel: 1, GDY ZASTEPUJE CALA STRONE; tone: 'light' | 'dark'
 export default function EmptyState({ title, headingLevel = 3, tone = 'light', children }) {
   // tag w zmiennej z wielkiej litery → React renderuje <h1>, <h3> itd.
   const Heading = `h${headingLevel}`;

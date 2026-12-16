@@ -23,21 +23,21 @@ import { formatPrice } from '../../../utils/format.js';
 import controls from '../../../components/form/controls.module.css';
 import styles from './ReportSightingPage.module.css';
 
-// Formularz /zgloszenie: usługa → objawy → wyjazd i kontakt; po prawej kosztorys
-// - cały formularz w jednym obiekcie stanu `form`, pola kontrolowane (value + onChange)
-// - kosztorys to nie stan: liczony z `form` przy każdym renderze
-// - ?istota=slug (z bestiariusza) wypełnia byt i usługę na starcie
-// - po wysłaniu navigate do /zgloszenie/potwierdzenie z danymi w state
+// FORMULARZ /zgloszenie: USLUGA → OBJAWY → WYJAZD I KONTAKT; PO PRAWEJ KOSZTORYS
+// - CALY FORMULARZ W JEDNYM OBIEKCIE STANU `form`, POLA KONTROLOWANE (value + onChange)
+// - KOSZTORYS TO NIE STAN: LICZONY Z `form` PRZY KAZDYM RENDERZE
+// - ?istota=slug (Z BESTIARIUSZA) WYPELNIA BYT I USLUGE NA STARCIE
+// - PO WYSLANIU navigate DO /zgloszenie/potwierdzenie Z DANYMI W state
 
-// stan startowy; znana istota → jej usługa → kategoria (np. „przeganianie”)
+// STAN STARTOWY; ZNANA ISTOTA → JEJ USLUGA → KATEGORIA (NP. „PRZEGANIANIE”)
 function getInitialForm(creatureSlug) {
   const creature = creatures.find((c) => c.slug === creatureSlug);
   const service = creature && services.find((s) => s.slug === creature.usluga);
 
   return {
     service: service ? service.kategoria : 'przeganianie',
-    creature: creature ? creature.slug : '', // '' = „nie mam pewności”
-    symptoms: [], // tablica zaznaczonych objawów
+    creature: creature ? creature.slug : '', // '' = „nie mam pewnosci”
+    symptoms: [], // tablica zaznaczonych objawow
     notes: '',
     urgency: 'standard',
     region: 'krakow',
@@ -47,13 +47,13 @@ function getInitialForm(creatureSlug) {
   };
 }
 
-// walidacja: zwraca { pole: 'komunikat' }, pusty obiekt = OK
+// WALIDACJA: ZWRACA { pole: 'komunikat' }, PUSTY OBIEKT = OK
 function validate(form) {
   const errors = {};
   if (!form.address.trim()) errors.address = 'Podaj miejscowość i ulicę.';
   if (!form.name.trim()) errors.name = 'Podaj imię i nazwisko.';
 
-  const digits = form.phone.replace(/\D/g, ''); // same cyfry: spacje i + nie przeszkadzają
+  const digits = form.phone.replace(/\D/g, ''); // same cyfry: spacje i + nie przeszkadzaja
   if (!digits) errors.phone = 'Podaj telefon – oddzwonimy, żeby potwierdzić termin.';
   else if (digits.length < 9) errors.phone = 'Numer telefonu jest za krótki (min. 9 cyfr).';
 
@@ -63,26 +63,26 @@ function validate(form) {
 export default function ReportSightingPage() {
   const [searchParams] = useSearchParams();
 
-  // funkcja w useState: liczy się tylko przy pierwszym renderze
+  // funkcja w useState: liczy sie tylko przy pierwszym renderze
   const [form, setForm] = useState(() => getInitialForm(searchParams.get('istota')));
   const [errors, setErrors] = useState({});
-  // navigate: przejście na inną stronę z kodu
+  // navigate: przejscie na inna strone z kodu
   const navigate = useNavigate();
 
-  // nowy obiekt (kopia + jedno pole), bo stanu nie zmienia się bezpośrednio; [name] = pole o tej nazwie
-  // przy okazji czyści błąd tego pola
+  // nowy obiekt (kopia + jedno pole), bo stanu nie zmienia sie bezposrednio; [name] = pole o tej nazwie
+  // przy okazji czysci blad tego pola
   function updateField(name, value) {
     setForm((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: undefined }));
   }
 
-  // zaznaczony → dopisz, odznaczony → usuń z tablicy
+  // zaznaczony → dopisz, odznaczony → usun z tablicy
   function toggleSymptom(value, isChecked) {
     const next = isChecked ? [...form.symptoms, value] : form.symptoms.filter((s) => s !== value);
     updateField('symptoms', next);
   }
 
-  // kosztorys liczony z bieżącego stanu (nie osobny useState)
+  // kosztorys liczony z biezacego stanu (nie osobny useState)
   const selectedService = findOption(SERVICE_OPTIONS, form.service);
   const estimate = {
     serviceName: selectedService.label,
@@ -93,14 +93,14 @@ export default function ReportSightingPage() {
   estimate.total = estimate.base + estimate.urgency + estimate.travel;
 
   function handleSubmit(event) {
-    event.preventDefault(); // bez przeładowania strony
+    event.preventDefault(); // bez przeladowania strony
 
     const newErrors = validate(form);
     setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return; // są błędy → zostajemy
+    if (Object.keys(newErrors).length > 0) return; // sa bledy → zostajemy
 
-    // brak backendu – tu byłby fetch POST
-    // state: dane doczepione do przejścia, niewidoczne w adresie
+    // brak backendu – tu bylby fetch POST
+    // state: dane doczepione do przejscia, niewidoczne w adresie
     navigate('/zgloszenie/potwierdzenie', {
       state: {
         serviceName: estimate.serviceName,
@@ -111,8 +111,8 @@ export default function ReportSightingPage() {
     });
   }
 
-  // wspólne propsy pól tekstowych (rozkładane przez {...textFieldProps('x')})
-  // aria-invalid / aria-describedby: czytnik wie, że jest błąd i gdzie
+  // wspolne propsy pol tekstowych (rozkladane przez {...textFieldProps('x')})
+  // aria-invalid / aria-describedby: czytnik wie, ze jest blad i gdzie
   function textFieldProps(name) {
     return {
       id: `zgloszenie-${name}`,
@@ -130,9 +130,9 @@ export default function ReportSightingPage() {
 
       <section className={styles.workspace}>
         <div className={`container-wide ${styles.layout}`}>
-          {/* noValidate: bez dymków przeglądarki, błędy pokazujemy sami */}
+          {/* noValidate: bez dymkow przegladarki, bledy pokazujemy sami */}
           <form className={styles.form} onSubmit={handleSubmit} noValidate>
-            {/* 1. usługa */}
+            {/* 1. USLUGA */}
             <FormSection title="Rodzaj usługi">
               <div className={styles.grid}>
                 {SERVICE_OPTIONS.map((option) => (
@@ -150,7 +150,7 @@ export default function ReportSightingPage() {
               </div>
             </FormSection>
 
-            {/* 2. objawy */}
+            {/* 2. OBJAWY */}
             <FormSection title="Rozpoznanie i objawy">
               <Field id="zgloszenie-istota" label="Podejrzewany byt z bestiariusza (opcjonalnie)">
                 <div className={controls.selectWrapper}>
@@ -172,7 +172,7 @@ export default function ReportSightingPage() {
                 </div>
               </Field>
 
-              {/* role="group" + aria-labelledby: wspólny podpis checkboxów */}
+              {/* role="group" + aria-labelledby: wspolny podpis checkboxow */}
               <div className={styles.group} role="group" aria-labelledby="zgloszenie-objawy">
                 <span id="zgloszenie-objawy" className={styles.groupLabel}>
                   Obserwowane objawy
@@ -201,7 +201,7 @@ export default function ReportSightingPage() {
               </Field>
             </FormSection>
 
-            {/* 3. wyjazd i kontakt */}
+            {/* 3. WYJAZD I KONTAKT */}
             <FormSection title="Tryb wyjazdu i dane kontaktowe">
               <div className={styles.grid}>
                 {URGENCY_OPTIONS.map((option) => (
@@ -261,7 +261,7 @@ export default function ReportSightingPage() {
 
           </form>
 
-          {/* prawa kolumna (sticky): kosztorys i linia pilna */}
+          {/* PRAWA KOLUMNA (sticky): KOSZTORYS I LINIA PILNA */}
           <aside className={styles.aside} aria-label="Podsumowanie wyceny i linia pilna">
             <EstimateCard estimate={estimate} />
 

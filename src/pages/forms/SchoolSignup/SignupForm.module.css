@@ -19,14 +19,14 @@
   text-align: center;
 }
 
-/* 1 kolumna, od 640 px 2 */
+/* 1 KOLUMNA, OD 640 PX 2 */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
 }
 
-/* na całą szerokość */
+/* NA CALA SZEROKOSC */
 .wide {
   grid-column: 1 / -1;
 }
@@ -77,7 +77,7 @@
   color: var(--color-bone-muted);
 }
 
-/* potwierdzenie */
+/* POTWIERDZENIE */
 .confirmation {
   display: flex;
   align-items: flex-start;

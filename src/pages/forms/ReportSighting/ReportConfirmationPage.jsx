@@ -4,11 +4,11 @@ import ButtonLink from '../../../components/ui/ButtonLink.jsx';
 import { formatPrice } from '../../../utils/format.js';
 import styles from './ReportConfirmationPage.module.css';
 
-// Potwierdzenie /zgloszenie/potwierdzenie
-// dane przychodzą z navigate(..., { state }) w formularzu, czytamy je przez useLocation().state
-// wejście z palca (brak state) → <Navigate> wraca do formularza
+// POTWIERDZENIE /zgloszenie/potwierdzenie
+// DANE PRZYCHODZA Z navigate(..., { state }) W FORMULARZU, CZYTAMY JE PRZEZ useLocation().state
+// WEJSCIE Z PALCA (BRAK state) → <Navigate> WRACA DO FORMULARZA
 
-// stałe teksty kroków
+// STALE TEKSTY KROKOW
 const NEXT_STEPS = [
   'Dyspozytor weryfikuje opisane objawy pod kątem wpisów w Bestiariuszu i przypisuje dyżurną szeptuchę.',
   'Kontaktujemy się telefonicznie, aby potwierdzić dokładny adres oraz zalecenia bezpieczeństwa przed przyjazdem.',
@@ -16,7 +16,7 @@ const NEXT_STEPS = [
 ];
 
 export default function ReportConfirmationPage() {
-  const { state: report } = useLocation(); // state zmienione na nazwę report
+  const { state: report } = useLocation(); // state zmienione na nazwe report
 
   // replace: „wstecz” nie wraca na pusty ekran
   if (!report) {
@@ -49,7 +49,7 @@ export default function ReportConfirmationPage() {
             </p>
           </div>
 
-          {/* co klient wybrał */}
+          {/* CO KLIENT WYBRAL */}
           <dl className={styles.summary}>
             {summary.map((item) => (
               <div key={item.label} className={styles.summaryItem}>

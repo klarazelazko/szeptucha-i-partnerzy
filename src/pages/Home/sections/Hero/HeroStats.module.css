@@ -1,4 +1,4 @@
-/* gap: 1px + tło w kolorze linii = cienkie linie między kafelkami */
+/* gap: 1px + TLO W KOLORZE LINII = CIENKIE LINIE MIEDZY KAFELKAMI */
 .stats {
   display: grid;
   grid-template-columns: 1fr;

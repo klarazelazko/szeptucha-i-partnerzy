@@ -1,5 +1,5 @@
-/* Style globalne. Kolory w zmiennych CSS (var(--nazwa)) – zmiana w jednym miejscu.
-   Ładuje się PO modułach: w klasach globalnych nie używać skrótów padding/margin */
+/* STYLE GLOBALNE. KOLORY W ZMIENNYCH CSS (var(--nazwa)) – ZMIANA W JEDNYM MIEJSCU.
+   LADUJE SIE PO MODULACH: W KLASACH GLOBALNYCH NIE UZYWAC SKROTOW padding/margin */
 :root {
   /* jasna paleta (stare widoki) */
   --color-linen: #f4eee2;
@@ -23,15 +23,15 @@
   --shadow-hover: 0 8px 24px rgba(42, 37, 32, 0.14);
   --max-width: 1180px;
 
-  /* ciemna paleta (główny wygląd) */
-  --color-obsidian: #141513;      /* tło strony */
-  --color-slate-panel: #20221e;   /* tło kart i paneli */
-  --color-bone: #f2ece1;          /* główny jasny tekst */
+  /* ciemna paleta (glowny wyglad) */
+  --color-obsidian: #141513;      /* tlo strony */
+  --color-slate-panel: #20221e;   /* tlo kart i paneli */
+  --color-bone: #f2ece1;          /* glowny jasny tekst */
   --color-bone-muted: #b5afa4;    /* tekst drugoplanowy */
-  --color-vermilion: #8c2d23;     /* czerwień przycisków i paska dyżuru */
+  --color-vermilion: #8c2d23;     /* czerwien przyciskow i paska dyzuru */
   --color-vermilion-hover: #6b211a;
   --color-hairline: #3a3d36;      /* cienkie linie i obramowania */
-  --color-brass: #9e855b;         /* mosiądz: akcenty, hover obramowań */
+  --color-brass: #9e855b;         /* mosiadz: akcenty, hover obramowan */
 
   --font-mono: 'IBM Plex Mono', ui-monospace, 'Consolas', monospace;
   --max-width-wide: 80rem;        /* 1280 px */
@@ -88,7 +88,7 @@ img {
   padding: 0 1.25rem;
 }
 
-/* tylko padding-left/right: skrót „padding” nadpisałby odstępy z modułów */
+/* TYLKO padding-left/right: SKROT „padding” NADPISALBY ODSTEPY Z MODULOW */
 .container-wide {
   width: 100%;
   max-width: var(--max-width-wide);
@@ -105,13 +105,13 @@ img {
   }
 }
 
-/* obwódka przy nawigacji klawiaturą */
+/* OBWODKA PRZY NAWIGACJI KLAWIATURA */
 :focus-visible {
   outline: 3px solid var(--color-wax-dark);
   outline-offset: 2px;
 }
 
-/* tekst tylko dla czytnika ekranu */
+/* TEKST TYLKO DLA CZYTNIKA EKRANU */
 .visually-hidden {
   position: absolute;
   width: 1px;

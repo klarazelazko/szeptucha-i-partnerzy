@@ -4,7 +4,7 @@ import { CLIENT_NAV, MAIN_NAV } from '../../config/navigation.js';
 import { cx } from '../../utils/classNames.js';
 import styles from './MainNav.module.css';
 
-// Menu główne na desktopie (od 1024 px)
+// MENU GLOWNE NA DESKTOPIE (OD 1024 PX)
 export default function MainNav() {
   return (
     <nav aria-label="Nawigacja główna" className={styles.nav}>

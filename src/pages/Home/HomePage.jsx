@@ -5,7 +5,7 @@ import TestimonialsSection from './sections/Testimonials/TestimonialsSection.jsx
 import SchoolSection from './sections/School/SchoolSection.jsx';
 import FaqSection from './sections/Faq/FaqSection.jsx';
 
-// Strona główna: tylko układa sekcje (każda w sections/, treści w data/home/*.json)
+// STRONA GLOWNA: TYLKO UKLADA SEKCJE (KAZDA W sections/, TRESCI W data/home/*.json)
 export default function HomePage() {
   return (
     <>

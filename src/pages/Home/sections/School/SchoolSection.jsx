@@ -5,7 +5,7 @@ import MeetingCard from './MeetingCard.jsx';
 import meetings from '../../../../data/home/schoolMeetings.json';
 import styles from './SchoolSection.module.css';
 
-// Szkoła Szeptania: opis z przyciskiem + kalendarz zjazdów (schoolMeetings.json)
+// SZKOLA SZEPTANIA: OPIS Z PRZYCISKIEM + KALENDARZ ZJAZDOW (schoolMeetings.json)
 export default function SchoolSection() {
   return (
     <Section innerClassName={styles.grid}>

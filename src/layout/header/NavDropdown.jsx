@@ -4,12 +4,12 @@ import { cx } from '../../utils/classNames.js';
 import navStyles from './MainNav.module.css';
 import styles from './NavDropdown.module.css';
 
-// Rozwijane podmenu („Dla klienta”): hover, klik, Escape zamyka
+// ROZWIJANE PODMENU („DLA KLIENTA”): HOVER, KLIK, ESCAPE ZAMYKA
 export default function NavDropdown({ label, items }) {
   const [isOpen, setIsOpen] = useState(false);
   const { pathname } = useLocation();
 
-  const isActive = items.some((item) => pathname.startsWith(item.to)); // podświetlenie, gdy jesteśmy na podstronie
+  const isActive = items.some((item) => pathname.startsWith(item.to)); // podswietlenie, gdy jestesmy na podstronie
   const close = () => setIsOpen(false);
 
   return (
@@ -19,7 +19,7 @@ export default function NavDropdown({ label, items }) {
       onMouseLeave={close}
       onKeyDown={(event) => event.key === 'Escape' && close()}
     >
-      {/* klasy z MainNav, żeby wyglądał jak reszta menu */}
+      {/* klasy z MainNav, zeby wygladal jak reszta menu */}
       <button
         type="button"
         className={cx(navStyles.link, styles.trigger, isActive && navStyles.active)}

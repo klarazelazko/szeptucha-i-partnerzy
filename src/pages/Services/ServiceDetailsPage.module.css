@@ -1,4 +1,4 @@
-/* Szczegóły usługi – układ jak karta istoty. Linki mają własne :hover, bo globalne a:hover zmienia kolor */
+/* SZCZEGOLY USLUGI – UKLAD JAK KARTA ISTOTY. LINKI MAJA WLASNE :hover, BO GLOBALNE a:hover ZMIENIA KOLOR */
 
 .page {
   display: flex;
@@ -11,7 +11,7 @@
   color: var(--color-bone-muted);
 }
 
-/* powrót do listy */
+/* POWROT DO LISTY */
 .back,
 .back:hover {
   align-self: flex-start;
@@ -29,7 +29,7 @@
   color: var(--color-brass);
 }
 
-/* dwie kolumny: treść 8/12 + parametry 4/12 */
+/* DWIE KOLUMNY: TRESC 8/12 + PARAMETRY 4/12 */
 .layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -79,7 +79,7 @@
   gap: 0.75rem;
 }
 
-/* romb zamiast kropki */
+/* ROMB ZAMIAST KROPKI */
 .symptoms {
   display: flex;
   flex-direction: column;
@@ -136,7 +136,7 @@
   color: var(--color-brass);
 }
 
-/* parametry */
+/* PARAMETRY */
 .spec {
   display: flex;
   flex-direction: column;
@@ -233,7 +233,7 @@
   border: 1px solid var(--color-brass);
 }
 
-/* powiązane usługi */
+/* POWIAZANE USLUGI */
 .related {
   display: flex;
   flex-direction: column;
@@ -250,7 +250,7 @@
   color: var(--color-bone);
 }
 
-/* 1 / 2 kolumny */
+/* 1 / 2 KOLUMNY */
 .grid {
   display: grid;
   grid-template-columns: 1fr;

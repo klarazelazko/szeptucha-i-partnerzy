@@ -39,7 +39,7 @@
   flex-shrink: 0;
 }
 
-/* rozchodzący się krąg */
+/* ROZCHODZACY SIE KRAG */
 .ping {
   position: absolute;
   inset: 0;
@@ -48,7 +48,7 @@
   animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
-/* migająca kropka */
+/* MIGAJACA KROPKA */
 .dot {
   position: relative;
   width: 0.5rem;
@@ -68,7 +68,7 @@
   50%, 95% { opacity: 0.05; transform: scale(0.75); }
 }
 
-/* system ustawiony na „mniej ruchu” → bez animacji */
+/* SYSTEM USTAWIONY NA „MNIEJ RUCHU” → BEZ ANIMACJI */
 @media (prefers-reduced-motion: reduce) {
   .ping,
   .dot {

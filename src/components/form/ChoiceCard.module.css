@@ -37,7 +37,7 @@
   font-size: 0.75rem;
   line-height: 1rem;
   color: var(--color-brass);
-  font-variant-numeric: tabular-nums; /* cyfry równej szerokości */
+  font-variant-numeric: tabular-nums; /* cyfry rownej szerokosci */
 }
 
 /* size="large" */

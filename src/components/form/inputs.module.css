@@ -1,5 +1,5 @@
-/* Własne radio i checkbox: appearance: none chowa systemowy wygląd,
-   ale to nadal <input>, więc działa klawiatura i czytnik ekranu */
+/* WLASNE RADIO I CHECKBOX: appearance: none CHOWA SYSTEMOWY WYGLAD,
+   ALE TO NADAL <input>, WIEC DZIALA KLAWIATURA I CZYTNIK EKRANU */
 .radio,
 .checkbox {
   flex-shrink: 0;
@@ -17,13 +17,13 @@
   border-radius: 50%;
 }
 
-/* zaznaczone radio: kropka z radial-gradient */
+/* ZAZNACZONE RADIO: KROPKA Z radial-gradient */
 .radio:checked {
   border-color: var(--color-vermilion);
   background: radial-gradient(circle, var(--color-bone) 0 28%, var(--color-vermilion) 32%);
 }
 
-/* ptaszek = obrócone obramowanie ::after */
+/* PTASZEK = OBROCONE OBRAMOWANIE ::after */
 .checkbox {
   position: relative;
 }

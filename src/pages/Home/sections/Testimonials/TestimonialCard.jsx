@@ -1,7 +1,7 @@
 import Card from '../../../../components/ui/Card.jsx';
 import styles from './TestimonialCard.module.css';
 
-// Karta opinii: sygnatura, cytat, autor
+// KARTA OPINII: SYGNATURA, CYTAT, AUTOR
 export default function TestimonialCard({ signature, quote, author }) {
   return (
     <Card as="blockquote" tone="dark" interactive className={styles.card}>

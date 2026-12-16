@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import styles from './TeamMemberItem.module.css';
 
-// Osoba na liście zespołu (strona główna); link do /zespol
+// OSOBA NA LISCIE ZESPOLU (STRONA GLOWNA); LINK DO /zespol
 export default function TeamMemberItem({ name, role, meta, text }) {
   return (
     <li className={styles.item}>

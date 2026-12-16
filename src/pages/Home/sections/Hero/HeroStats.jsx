@@ -1,6 +1,6 @@
 import styles from './HeroStats.module.css';
 
-// Trzy liczniki pod hasłem; <dl> = lista „nazwa – wartość”
+// TRZY LICZNIKI POD HASLEM; <dl> = LISTA „NAZWA – WARTOSC”
 export default function HeroStats({ stats, className = '' }) {
   return (
     <dl className={`${styles.stats} ${className}`}>

@@ -17,7 +17,7 @@
 .select {
   min-width: 7.5rem;
   padding: 0.5rem 2.25rem 0.5rem 0.75rem;
-  appearance: none; /* chowa systemową strzałkę */
+  appearance: none; /* chowa systemowa strzalke */
   border: 1px solid var(--color-hairline);
   border-radius: 0;
   background: var(--color-slate-panel);
@@ -41,5 +41,5 @@
   font-size: 1.1rem;
   color: var(--color-bone-muted);
   transform: translateY(-50%);
-  pointer-events: none; /* klik w ikonę przechodzi do <select> */
+  pointer-events: none; /* klik w ikone przechodzi do <select> */
 }

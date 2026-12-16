@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import styles from './Button.module.css';
 
-// Przycisk: z `to` renderuje <Link> (bez przeładowania), bez `to` zwykły <button>
+// PRZYCISK: Z `to` RENDERUJE <Link> (BEZ PRZELADOWANIA), BEZ `to` ZWYKLY <button>
 // variant: 'primary' | 'secondary' | 'ghost'
 export default function Button({ to, variant = 'primary', className = '', children, ...rest }) {
   const classes = `${styles.button} ${styles[variant]} ${className}`;

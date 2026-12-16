@@ -3,13 +3,13 @@ import Icon from './Icon.jsx';
 import { cx } from '../../utils/classNames.js';
 import styles from './Accordion.module.css';
 
-// Akordeon: otwarta najwyżej jedna pozycja (openIndex, null = wszystkie zamknięte)
+// AKORDEON: OTWARTA NAJWYZEJ JEDNA POZYCJA (openIndex, null = WSZYSTKIE ZAMKNIETE)
 export default function Accordion({ items, defaultOpenIndex = null, className }) {
   const [openIndex, setOpenIndex] = useState(defaultOpenIndex);
-  // useId: unikalne id do połączenia przycisku z panelem (aria-controls)
+  // useId: unikalne id do polaczenia przycisku z panelem (aria-controls)
   const baseId = useId();
 
-  const toggle = (index) => setOpenIndex((current) => (current === index ? null : index)); // klik w otwartą zamyka
+  const toggle = (index) => setOpenIndex((current) => (current === index ? null : index)); // klik w otwarta zamyka
 
   return (
     <div className={cx(styles.accordion, className)}>
@@ -31,7 +31,7 @@ export default function Accordion({ items, defaultOpenIndex = null, className })
                 <Icon name="expandMore" className={cx(styles.icon, isOpen && styles.iconOpen)} />
               </button>
             </h3>
-            {/* hidden: chowa też przed czytnikiem ekranu */}
+            {/* hidden: chowa tez przed czytnikiem ekranu */}
             <p id={panelId} className={styles.panel} hidden={!isOpen}>
               {item.answer}
             </p>

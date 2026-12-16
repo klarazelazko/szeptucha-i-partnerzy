@@ -9,12 +9,12 @@ import sessions from '../../../data/schoolSessions.json';
 import { GROUP_LIMIT } from '../../../data/schoolForm.js';
 import styles from './SchoolSignupPage.module.css';
 
-// Szkoła Szeptania /szkola: wstęp → kalendarz zjazdów → formularz
-// - zjazdy z schoolSessions.json: karty i lista w formularzu z tej samej tablicy
-// - sessionId trzyma rodzic, bo używają go karty i formularz (lifting state up)
-// - useRef: dostęp do <section> w DOM, żeby do niej przewinąć
+// SZKOLA SZEPTANIA /szkola: WSTEP → KALENDARZ ZJAZDOW → FORMULARZ
+// - ZJAZDY Z schoolSessions.json: KARTY I LISTA W FORMULARZU Z TEJ SAMEJ TABLICY
+// - sessionId TRZYMA RODZIC, BO UZYWAJA GO KARTY I FORMULARZ (LIFTING STATE UP)
+// - useRef: DOSTEP DO <section> W DOM, ZEBY DO NIEJ PRZEWINAC
 
-// na start pierwszy zjazd z wolnymi miejscami
+// NA START PIERWSZY ZJAZD Z WOLNYMI MIEJSCAMI
 const FIRST_AVAILABLE = sessions.find((s) => s.wolneMiejsca > 0) ?? sessions[0];
 
 export default function SchoolSignupPage() {
@@ -26,7 +26,7 @@ export default function SchoolSignupPage() {
     signupRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  // „Wybierz zjazd”: zapamiętaj + przewiń
+  // „Wybierz zjazd”: zapamietaj + przewin
   function handleSelectSession(id) {
     setSessionId(id);
     scrollToSignup();
@@ -36,7 +36,7 @@ export default function SchoolSignupPage() {
     <>
       <PageHeader title="Szkoła Szeptania" divider={false} />
 
-      {/* 1. wstęp */}
+      {/* 1. WSTEP */}
       <section className={`${styles.section} ${styles.introSection}`}>
         <div className={`container-wide ${styles.intro}`}>
           <div className={styles.introText}>
@@ -62,7 +62,7 @@ export default function SchoolSignupPage() {
         </div>
       </section>
 
-      {/* 2. kalendarz */}
+      {/* 2. KALENDARZ */}
       <section className={styles.section} aria-labelledby="kalendarz-tytul">
         <div className={`container-wide ${styles.calendar}`}>
           <div className={styles.calendarHeader}>
@@ -85,7 +85,7 @@ export default function SchoolSignupPage() {
         </div>
       </section>
 
-      {/* 3. formularz; ref podpina element pod signupRef */}
+      {/* 3. FORMULARZ; ref podpina element pod signupRef */}
       <section id="zapisy" ref={signupRef} className={`${styles.section} ${styles.signup}`}>
         <div className={styles.signupInner}>
           <SignupForm sessionId={sessionId} onSessionChange={setSessionId} />

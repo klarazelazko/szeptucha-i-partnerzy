@@ -20,7 +20,7 @@
   transition: color 0.15s, border-color 0.15s;
 }
 
-/* hover i aktywna strona */
+/* HOVER I AKTYWNA STRONA */
 .link:hover,
 .active {
   color: var(--color-bone);

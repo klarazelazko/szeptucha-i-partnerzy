@@ -1,4 +1,4 @@
-/* Wygląd <input>, <textarea>, <select> w ciemnych formularzach: className={controls.input} */
+/* WYGLAD <input>, <textarea>, <select> W CIEMNYCH FORMULARZACH: className={controls.input} */
 .input,
 .textarea,
 .select {
@@ -19,7 +19,7 @@
   color: rgba(181, 175, 164, 0.6);
 }
 
-/* fokus: mosiężna ramka */
+/* FOKUS: MOSIEZNA RAMKA */
 .input:focus,
 .textarea:focus,
 .select:focus {
@@ -27,7 +27,7 @@
   border-color: var(--color-brass);
 }
 
-/* błąd: aria-invalid ustawiany w JSX */
+/* BLAD: aria-invalid USTAWIANY W JSX */
 .input[aria-invalid='true'],
 .textarea[aria-invalid='true'] {
   border-color: #e07a6c;
@@ -38,7 +38,7 @@
   resize: vertical; /* tylko w pionie */
 }
 
-/* <select>: systemowa strzałka schowana, własna ikona po prawej */
+/* <select>: SYSTEMOWA STRZALKA SCHOWANA, WLASNA IKONA PO PRAWEJ */
 .selectWrapper {
   position: relative;
 }
@@ -56,5 +56,5 @@
   font-size: 1.1rem;
   color: var(--color-bone-muted);
   transform: translateY(-50%);
-  pointer-events: none; /* klik w ikonę przechodzi do <select> */
+  pointer-events: none; /* klik w ikone przechodzi do <select> */
 }

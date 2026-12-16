@@ -1,4 +1,4 @@
-/* własne ciemne tło – jako errorElement strona nie ma layoutu */
+/* WLASNE CIEMNE TLO – JAKO errorElement STRONA NIE MA LAYOUTU */
 .page {
   display: flex;
   align-items: center;
@@ -81,12 +81,12 @@
   color: var(--color-bone-muted);
 }
 
-/* :hover wprost, bo globalne a:hover zmienia kolor */
+/* :hover WPROST, BO GLOBALNE a:hover ZMIENIA KOLOR */
 .phone,
 .phone:hover {
   color: var(--color-bone);
   text-decoration: none;
-  white-space: nowrap; /* numer się nie łamie */
+  white-space: nowrap; /* numer sie nie lamie */
 }
 
 .error {

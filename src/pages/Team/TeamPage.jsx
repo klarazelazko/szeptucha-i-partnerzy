@@ -7,9 +7,9 @@ import OfficeCard from './OfficeCard.jsx';
 import team from '../../data/team.json';
 import styles from './TeamPage.module.css';
 
-// Widok /zespol: nagłówek, zdjęcie + partnerzy, oddziały; treści w data/team.json
+// WIDOK /zespol: NAGLOWEK, ZDJECIE + PARTNERZY, ODDZIALY; TRESCI W data/team.json
 export default function TeamPage() {
-  // destrukturyzacja: trzy części JSON-a do osobnych stałych
+  // destrukturyzacja: trzy czesci JSON-a do osobnych stalych
   const { zdjecie, czlonkowie, oddzialy } = team;
 
   return (
@@ -19,7 +19,7 @@ export default function TeamPage() {
         sprawę prowadzi wyznaczony partner odpowiedzialny za protokół i gwarancję.
       </PageHeader>
 
-      {/* zdjęcie | opis i partnerzy */}
+      {/* ZDJECIE | OPIS I PARTNERZY */}
       <Section spacing="md" innerClassName={styles.intro} aria-label="O zespole">
         <div className={styles.photoFrame}>
           <img className={styles.photo} src={zdjecie.src} alt={zdjecie.alt} />
@@ -33,7 +33,7 @@ export default function TeamPage() {
             className={styles.heading}
           />
 
-          {/* map(): każda osoba → wiersz; key musi być unikalny */}
+          {/* map(): kazda osoba → wiersz; key musi byc unikalny */}
           <ul className={styles.members}>
             {czlonkowie.map((osoba) => (
               <TeamMemberRow key={osoba.slug} name={osoba.imie} role={osoba.rola} scope={osoba.zakres} />
@@ -42,7 +42,7 @@ export default function TeamPage() {
         </div>
       </Section>
 
-      {/* oddziały */}
+      {/* ODDZIALY */}
       <Section tone="panel" spacing="md" innerClassName={styles.offices} aria-label="Oddziały">
         <SectionHeading title="Dwa oddziały operacyjne" align="center" />
 

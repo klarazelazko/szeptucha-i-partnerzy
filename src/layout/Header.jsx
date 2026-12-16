@@ -8,9 +8,9 @@ import IconButton from '../components/ui/IconButton.jsx';
 import { PRIMARY_CTA } from '../config/navigation.js';
 import styles from './Header.module.css';
 
-// Nagłówek przyklejony u góry: logo, menu, język, CTA, burger (menu mobilne)
+// NAGLOWEK PRZYKLEJONY U GORY: LOGO, MENU, JEZYK, CTA, BURGER (MENU MOBILNE)
 
-// wspólne id: przycisk wskazuje menu przez aria-controls
+// WSPOLNE ID: PRZYCISK WSKAZUJE MENU PRZEZ aria-controls
 const MOBILE_NAV_ID = 'mobile-nav';
 
 export default function Header() {
@@ -35,7 +35,7 @@ export default function Header() {
             className={styles.burger}
             aria-expanded={isMobileOpen}
             aria-controls={MOBILE_NAV_ID}
-            onClick={() => setIsMobileOpen((open) => !open)} // funkcja w setState: bierze aktualną wartość
+            onClick={() => setIsMobileOpen((open) => !open)} // funkcja w setState: bierze aktualna wartosc
           />
         </div>
       </div>

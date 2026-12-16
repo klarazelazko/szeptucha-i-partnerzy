@@ -1,5 +1,5 @@
 .group {
-  min-width: 0; /* fieldset domyślnie się nie zwęża */
+  min-width: 0; /* fieldset domyslnie sie nie zweza */
   margin: 0;
   padding: 0;
   border: none;
@@ -42,7 +42,7 @@
   color: var(--color-bone);
 }
 
-/* wybrany filtr */
+/* WYBRANY FILTR */
 .selected,
 .selected:hover {
   background: var(--color-vermilion);
@@ -53,6 +53,6 @@
 .count {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-variant-numeric: tabular-nums; /* cyfry równej szerokości */
+  font-variant-numeric: tabular-nums; /* cyfry rownej szerokosci */
   color: var(--color-bone-muted);
 }

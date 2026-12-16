@@ -3,7 +3,7 @@ import styles from './LanguageSwitch.module.css';
 
 const LANGUAGES = ['PL', 'EN'];
 
-// Przełącznik PL/EN – na razie zmienia tylko napis (tłumaczenia później)
+// PRZELACZNIK PL/EN – NA RAZIE ZMIENIA TYLKO NAPIS (TLUMACZENIA POZNIEJ)
 export default function LanguageSwitch() {
   const [language, setLanguage] = useState(LANGUAGES[0]);
 

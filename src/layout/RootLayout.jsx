@@ -4,17 +4,17 @@ import Header from './Header.jsx';
 import Footer from './Footer.jsx';
 import styles from './RootLayout.module.css'; // CSS Modules: klasy lokalne, styles.shell → unikalna nazwa
 
-// Wspólny układ: pasek dyżuru, nagłówek, treść (<Outlet />), stopka
+// WSPOLNY UKLAD: PASEK DYZURU, NAGLOWEK, TRESC (<Outlet />), STOPKA
 
-// adresy z ciemnym tłem
+// ADRESY Z CIEMNYM TLEM
 const DARK_PAGES = ['/', '/oferta', '/bestiariusz', '/zgloszenie', '/zgloszenie/potwierdzenie', '/szkola', '/zespol'];
 
-// ciemne tło też dla podstron, np. /oferta/zmora
+// CIEMNE TLO TEZ DLA PODSTRON, NP. /oferta/zmora
 const DARK_PREFIXES = ['/bestiariusz/', '/oferta/'];
 
 export default function RootLayout() {
   const { pathname } = useLocation();
-  // useMatches(): wszystkie trasy pasujące do adresu; handle.dark ustawia np. 404 w router.jsx
+  // useMatches(): wszystkie trasy pasujace do adresu; handle.dark ustawia np. 404 w router.jsx
   const matches = useMatches();
   const isDark =
     DARK_PAGES.includes(pathname) ||
@@ -25,15 +25,15 @@ export default function RootLayout() {
 
   return (
     <div className={styles.shell}>
-      {/* pasek dyżuru tylko na stronie głównej */}
+      {/* PASEK DYZURU TYLKO NA STRONIE GLOWNEJ */}
       {isHome && <DispatchBar />}
       <Header />
       <main className={isDark ? styles.mainDark : styles.main} id="tresc">
-        {/* tu router wstawia aktualny widok */}
+        {/* TU ROUTER WSTAWIA AKTUALNY WIDOK */}
         <Outlet />
       </main>
       <Footer />
-      {/* nowa strona → przewija na górę; „wstecz” → wraca do pozycji */}
+      {/* nowa strona → przewija na gore; „wstecz” → wraca do pozycji */}
       <ScrollRestoration />
     </div>
   );

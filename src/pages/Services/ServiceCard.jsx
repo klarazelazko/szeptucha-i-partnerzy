@@ -3,13 +3,13 @@ import LevelMeter from '../../components/LevelMeter.jsx';
 import { formatPrice } from '../../utils/format.js';
 import styles from './ServiceCard.module.css';
 
-// Karta usługi w /oferta; tylko wyświetla `service`, bez stanu
+// KARTA USLUGI W /oferta; TYLKO WYSWIETLA `service`, BEZ STANU
 export default function ServiceCard({ service }) {
   return (
     <article className={styles.card}>
       <div className={styles.body}>
         <h3 className={styles.title}>
-          {/* ::after w CSS rozciąga link na całą kartę */}
+          {/* ::after w CSS rozciaga link na cala karte */}
           <Link to={`/oferta/${service.slug}`} className={styles.link}>
             {service.nazwa}
           </Link>
@@ -18,7 +18,7 @@ export default function ServiceCard({ service }) {
         <p className={styles.description}>{service.krotkiOpis}</p>
       </div>
 
-      {/* dół karty: czas, trudność, cena */}
+      {/* DOL KARTY: CZAS, TRUDNOSC, CENA */}
       <div className={styles.footer}>
         <dl className={styles.meta}>
           <div>

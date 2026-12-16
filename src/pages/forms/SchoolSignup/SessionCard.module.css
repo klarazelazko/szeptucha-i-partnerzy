@@ -21,7 +21,7 @@
 }
 
 .body {
-  flex: 1; /* stopki kart w rzędzie na tej samej wysokości */
+  flex: 1; /* stopki kart w rzedzie na tej samej wysokosci */
   display: flex;
   align-items: flex-start;
   gap: 1.25rem;

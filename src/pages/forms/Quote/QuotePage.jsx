@@ -2,7 +2,7 @@ import { useSearchParams } from 'react-router-dom';
 import PlaceholderPage from '../../../components/PlaceholderPage.jsx';
 import services from '../../../data/services.json';
 
-// Kalkulator wyceny – na razie strona „w przygotowaniu”; czyta ?usluga= z adresu
+// KALKULATOR WYCENY – NA RAZIE STRONA „W PRZYGOTOWANIU”; CZYTA ?usluga= Z ADRESU
 export default function QuotePage() {
   const [searchParams] = useSearchParams();
   const service = services.find((s) => s.slug === searchParams.get('usluga'));

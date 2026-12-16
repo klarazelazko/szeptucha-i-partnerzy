@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { formatPrice } from '../../utils/format.js';
 import styles from './RelatedServiceCard.module.css';
 
-// Mała karta w „Powiązane usługi kancelarii”: nazwa, opis, cena, przycisk
+// MALA KARTA W „POWIAZANE USLUGI KANCELARII”: NAZWA, OPIS, CENA, PRZYCISK
 export default function RelatedServiceCard({ service }) {
   return (
     <article className={styles.card}>
@@ -12,7 +12,7 @@ export default function RelatedServiceCard({ service }) {
       </div>
       <div className={styles.footer}>
         <p className={styles.price}>od {formatPrice(service.cenaBazowa)}</p>
-        {/* aria-label: czytnik powie, której usługi dotyczy */}
+        {/* aria-label: czytnik powie, ktorej uslugi dotyczy */}
         <Link
           to={`/oferta/${service.slug}`}
           className={styles.button}

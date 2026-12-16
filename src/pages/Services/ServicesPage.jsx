@@ -11,17 +11,17 @@ import { SERVICE_CATEGORIES } from '../../data/dictionaries.js';
 import { formatPrice } from '../../utils/format.js';
 import styles from '../../styles/catalog.module.css';
 
-// Oferta /oferta: lista usług, filtry (kategoria, cena), sortowanie
-// filtry w URL (useSearchParams), nie w useState: link da się wysłać, działa „wstecz” i odświeżenie
+// OFERTA /oferta: LISTA USLUG, FILTRY (KATEGORIA, CENA), SORTOWANIE
+// FILTRY W URL (useSearchParams), NIE W useState: LINK DA SIE WYSLAC, DZIALA „WSTECZ” I ODSWIEZENIE
 
-// zakres suwaka liczony z danych
+// ZAKRES SUWAKA LICZONY Z DANYCH
 const PRICES = services.map((s) => s.cenaBazowa);
 const MIN_PRICE = Math.min(...PRICES);
 const MAX_PRICE = Math.max(...PRICES);
 
-// compare dla sort(): wynik < 0 → a przed b
+// compare DLA sort(): WYNIK < 0 → A PRZED B
 const SORT_OPTIONS = {
-  domyslnie: { label: 'Polecane', compare: () => 0 }, // 0 = kolejność z JSON-a
+  domyslnie: { label: 'Polecane', compare: () => 0 }, // 0 = kolejnosc z JSON-a
   'cena-rosnaco': { label: 'Cena: rosnąco', compare: (a, b) => a.cenaBazowa - b.cenaBazowa },
   'cena-malejaco': { label: 'Cena: malejąco', compare: (a, b) => b.cenaBazowa - a.cenaBazowa },
   trudnosc: { label: 'Trudność: malejąco', compare: (a, b) => b.trudnosc - a.trudnosc },
@@ -30,13 +30,13 @@ const SORT_OPTIONS = {
 export default function ServicesPage() {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // odczyt z URL + wartości domyślne; zły ?sort → domyślne
+  // odczyt z URL + wartosci domyslne; zly ?sort → domyslne
   const category = searchParams.get('kategoria') ?? '';
   const maxPrice = Number(searchParams.get('maxCena')) || MAX_PRICE;
   const sort = SORT_OPTIONS[searchParams.get('sort')] ? searchParams.get('sort') : 'domyslnie';
 
   // zmienia jeden parametr; pusty usuwa go z adresu
-  // replace: true – suwak nie robi setek wpisów w historii
+  // replace: true – suwak nie robi setek wpisow w historii
   function updateParam(name, value) {
     const next = new URLSearchParams(searchParams);
     if (value === '' || value === null) {
@@ -51,8 +51,8 @@ export default function ServicesPage() {
     setSearchParams({}, { replace: true });
   }
 
-  // useMemo: przelicza tylko przy zmianie filtrów
-  // filter() zwraca nową tablicę, więc sort() nie rusza services
+  // useMemo: przelicza tylko przy zmianie filtrow
+  // filter() zwraca nowa tablice, wiec sort() nie rusza services
   const visibleServices = useMemo(() => {
     return services
       .filter((service) => (category ? service.kategoria === category : true))
@@ -60,7 +60,7 @@ export default function ServicesPage() {
       .sort(SORT_OPTIONS[sort].compare);
   }, [category, maxPrice, sort]);
 
-  // liczniki przy filtrach (z uwzględnieniem ceny)
+  // liczniki przy filtrach (z uwzglednieniem ceny)
   const categoryOptions = Object.entries(SERVICE_CATEGORIES).map(([value, info]) => ({
     value,
     label: info.label,
@@ -73,7 +73,7 @@ export default function ServicesPage() {
 
       <section className={styles.workspace}>
         <div className={`container-wide ${styles.layout}`}>
-          {/* filtry */}
+          {/* FILTRY */}
           <aside className={styles.filters} aria-label="Filtry oferty">
             <div className={styles.filtersHeader}>
               <h2 className={styles.filtersTitle}>Filtry</h2>
@@ -119,10 +119,10 @@ export default function ServicesPage() {
             </div>
           </aside>
 
-          {/* wyniki */}
+          {/* WYNIKI */}
           <div className={styles.results}>
             <div className={styles.toolbar}>
-              {/* aria-live: czytnik ogłosi nową liczbę wyników */}
+              {/* aria-live: czytnik oglosi nowa liczbe wynikow */}
               <p className={styles.resultCount} aria-live="polite">
                 Znaleziono <strong>{visibleServices.length}</strong> z {services.length} usług
               </p>

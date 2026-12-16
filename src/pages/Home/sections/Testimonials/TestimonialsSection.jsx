@@ -7,7 +7,7 @@ import { chunk } from '../../../../utils/chunk.js';
 import testimonials from '../../../../data/home/testimonials.json';
 import styles from './TestimonialsSection.module.css';
 
-// Karuzela opinii, po 3 na stronę; logika w useCarousel, tu tylko wygląd
+// KARUZELA OPINII, PO 3 NA STRONE; LOGIKA W useCarousel, TU TYLKO WYGLAD
 
 const PER_PAGE = 3;
 const AUTOPLAY_MS = 6500;
@@ -23,7 +23,7 @@ export default function TestimonialsSection() {
       <div className={styles.head}>
         <SectionHeading title="Opinie klientów" size="sm" align="center" className={styles.title} />
         <div className={styles.controls}>
-          {/* aria-live: czytnik ogłosi zmianę strony */}
+          {/* aria-live: czytnik oglosi zmiane strony */}
           <span className={styles.counter} aria-live="polite">
             {pad(index + 1)} / {pad(PAGES.length)}
           </span>

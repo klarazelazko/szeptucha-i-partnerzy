@@ -2,9 +2,9 @@ import { cx } from '../../utils/classNames.js';
 import styles from './ChoiceCard.module.css';
 import inputs from './inputs.module.css';
 
-// Karta wyboru (radio): cała karta to <label>, klik w nią zaznacza opcję
-// radia o tym samym name wykluczają się; checked steruje rodzic
-// size: 'large' (usługi) | 'compact' (tryb wyjazdu)
+// KARTA WYBORU (RADIO): CALA KARTA TO <label>, KLIK W NIA ZAZNACZA OPCJE
+// RADIA O TYM SAMYM name WYKLUCZAJA SIE; checked STERUJE RODZIC
+// size: 'large' (USLUGI) | 'compact' (TRYB WYJAZDU)
 export default function ChoiceCard({ name, value, checked, onChange, title, description, meta, size = 'large' }) {
   return (
     <label className={cx(styles.card, styles[size], checked && styles.checked)}>

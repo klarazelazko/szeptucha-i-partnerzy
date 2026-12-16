@@ -1,11 +1,11 @@
 import Icon from '../../components/ui/Icon.jsx';
 import styles from './ProcedureSteps.module.css';
 
-// Przebieg usługi: kroki 01, 02, 03; między nimi strzałka, na końcu kwadrat
+// PRZEBIEG USLUGI: KROKI 01, 02, 03; MIEDZY NIMI STRZALKA, NA KONCU KWADRAT
 // steps: [{ tytul, opis? }]
 export default function ProcedureSteps({ steps }) {
   return (
-    // <ol>, bo kolejność ma znaczenie
+    // <ol>, bo kolejnosc ma znaczenie
     <ol className={styles.steps}>
       {steps.map((step, index) => {
         const isLast = index === steps.length - 1;

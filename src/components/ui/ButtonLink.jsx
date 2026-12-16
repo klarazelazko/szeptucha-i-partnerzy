@@ -3,8 +3,8 @@ import Icon from './Icon.jsx';
 import { cx } from '../../utils/classNames.js';
 import styles from './ButtonLink.module.css';
 
-// Przycisk-link (<Link>) ciemnego motywu
-// variant: 'primary' (czerwony) | 'outline'; size: 'sm' | 'md' | 'lg'; arrow: strzałka na końcu
+// PRZYCISK-LINK (<Link>) CIEMNEGO MOTYWU
+// variant: 'primary' (CZERWONY) | 'outline'; size: 'sm' | 'md' | 'lg'; ARROW: STRZALKA NA KONCU
 export default function ButtonLink({
   to,
   variant = 'primary',
@@ -12,7 +12,7 @@ export default function ButtonLink({
   arrow = false,
   className,
   children,
-  ...rest // reszta propsów (np. onClick) idzie do <Link>
+  ...rest // reszta propsow (np. onClick) idzie do <Link>
 }) {
   return (
     <Link to={to} className={cx(styles.button, styles[variant], styles[size], className)} {...rest}>

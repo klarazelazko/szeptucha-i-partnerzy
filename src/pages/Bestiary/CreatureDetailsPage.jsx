@@ -11,17 +11,17 @@ import { CREATURE_TYPES } from '../../data/dictionaries.js';
 import { capitalize } from '../../utils/format.js';
 import styles from './CreatureDetailsPage.module.css';
 
-// Karta istoty /bestiariusz/:slug – jeden komponent dla wszystkich istot (slug z useParams)
-// lewa kolumna: opis, objawy, metoda; prawa: parametry i przyciski; na dole powiązane istoty
+// KARTA ISTOTY /bestiariusz/:slug – JEDEN KOMPONENT DLA WSZYSTKICH ISTOT (slug Z useParams)
+// LEWA KOLUMNA: OPIS, OBJAWY, METODA; PRAWA: PARAMETRY I PRZYCISKI; NA DOLE POWIAZANE ISTOTY
 
-// od tego poziomu ostrzeżenie
+// OD TEGO POZIOMU OSTRZEZENIE
 const URGENT_LEVEL = 5;
 
 export default function CreatureDetailsPage() {
   const { slug } = useParams(); // :slug z router.jsx
   const creature = creatures.find((c) => c.slug === slug);
 
-  // zły slug → komunikat
+  // zly slug → komunikat
   if (!creature) {
     return (
       <div className={styles.page}>
@@ -40,7 +40,7 @@ export default function CreatureDetailsPage() {
   const typeLabel = CREATURE_TYPES[creature.typ];
 
   // na dole inne istoty tego typu; jak jedyna w typie (borowy) – lista z pola `powiazane`
-  // ?. : brak `powiazane` nie wywala błędu
+  // ?. : brak `powiazane` nie wywala bledu
   const sameType = creatures.filter((c) => c.typ === creature.typ && c.slug !== creature.slug);
   const related =
     sameType.length > 0
@@ -58,7 +58,7 @@ export default function CreatureDetailsPage() {
       </Link>
 
       <div className={styles.layout}>
-        {/* lewa kolumna */}
+        {/* LEWA KOLUMNA */}
         <article className={styles.content}>
           <header className={styles.intro}>
             <h1 className={styles.title}>{creature.nazwa}</h1>
@@ -73,7 +73,7 @@ export default function CreatureDetailsPage() {
             </p>
           )}
 
-          {/* aria-labelledby: nazwa sekcji = jej nagłówek */}
+          {/* aria-labelledby: nazwa sekcji = jej naglowek */}
           <section className={styles.section} aria-labelledby="objawy">
             <h2 id="objawy" className={styles.heading}>
               Objawy
@@ -93,9 +93,9 @@ export default function CreatureDetailsPage() {
           </section>
         </article>
 
-        {/* prawa kolumna (sticky) */}
+        {/* PRAWA KOLUMNA (sticky) */}
         <aside className={styles.spec} aria-label="Karta charakterystyki istoty">
-          {/* <dl>: pary nazwa → wartość */}
+          {/* <dl>: pary nazwa → wartosc */}
           <dl className={styles.facts}>
             <div className={styles.fact}>
               <dt>Typ</dt>
@@ -120,11 +120,11 @@ export default function CreatureDetailsPage() {
           </dl>
 
           <div className={styles.actions}>
-            {/* formularz z wybraną istotą */}
+            {/* formularz z wybrana istota */}
             <ButtonLink to={`/zgloszenie?istota=${creature.slug}`} className={styles.reportButton}>
               To chyba u mnie
             </ButtonLink>
-            {/* brak usługi w JSON-ie → bez linku */}
+            {/* brak uslugi w JSON-ie → bez linku */}
             {service && (
               <Link to={`/oferta/${service.slug}`} className={styles.serviceLink}>
                 Usługa: {service.nazwa}
@@ -134,10 +134,10 @@ export default function CreatureDetailsPage() {
         </aside>
       </div>
 
-      {/* powiązane istoty */}
+      {/* POWIAZANE ISTOTY */}
       {related.length > 0 && (
         <>
-          {/* separator z rombem */}
+          {/* SEPARATOR Z ROMBEM */}
           <div className={styles.divider} aria-hidden="true">
             <span />
           </div>

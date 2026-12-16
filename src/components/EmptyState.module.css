@@ -8,14 +8,14 @@
   margin: 0 0 0.5rem;
 }
 
-/* jasna wersja */
+/* JASNA WERSJA */
 .light {
   border: 2px dashed var(--color-border);
   border-radius: var(--radius);
   background: var(--color-ivory);
 }
 
-/* ciemna wersja */
+/* CIEMNA WERSJA */
 .dark {
   display: flex;
   flex-direction: column;

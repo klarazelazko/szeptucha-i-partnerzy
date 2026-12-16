@@ -1,12 +1,12 @@
 import styles from './FilterChips.module.css';
 
-// Przyciski-filtry z jedną wybraną opcją; '' = „Wszystkie”
-// komponent kontrolowany: value i onChange przychodzą od rodzica
+// PRZYCISKI-FILTRY Z JEDNA WYBRANA OPCJA; '' = „WSZYSTKIE”
+// KOMPONENT KONTROLOWANY: VALUE I onChange PRZYCHODZA OD RODZICA
 export default function FilterChips({ label, options, value, onChange, allLabel = 'Wszystkie' }) {
   const allOptions = [{ value: '', label: allLabel }, ...options];
 
   return (
-    // fieldset + legend: wspólny podpis grupy (dla czytnika ekranu)
+    // fieldset + legend: wspolny podpis grupy (dla czytnika ekranu)
     <fieldset className={styles.group}>
       <legend className={styles.legend}>{label}</legend>
       <div className={styles.chips}>
@@ -16,7 +16,7 @@ export default function FilterChips({ label, options, value, onChange, allLabel 
             <button
               key={option.value || 'all'}
               type="button"
-              // aria-pressed: który filtr jest włączony
+              // aria-pressed: ktory filtr jest wlaczony
               aria-pressed={isSelected}
               className={isSelected ? `${styles.chip} ${styles.selected}` : styles.chip}
               onClick={() => onChange(option.value)}

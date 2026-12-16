@@ -55,7 +55,7 @@
   color: var(--color-bone);
 }
 
-/* :hover wprost, bo globalne a:hover zmienia kolor */
+/* :hover WPROST, BO GLOBALNE a:hover ZMIENIA KOLOR */
 .button,
 .button:hover {
   padding: 0.375rem 0.75rem;

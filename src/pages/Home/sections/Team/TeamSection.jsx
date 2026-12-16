@@ -5,7 +5,7 @@ import TeamMemberItem from './TeamMemberItem.jsx';
 import teamMembers from '../../../../data/home/teamMembers.json';
 import styles from './TeamSection.module.css';
 
-// „Kto odbiera zgłoszenia”: zdjęcie zespołu + lista osób
+// „KTO ODBIERA ZGLOSZENIA”: ZDJECIE ZESPOLU + LISTA OSOB
 export default function TeamSection() {
   return (
     <Section innerClassName={styles.grid}>

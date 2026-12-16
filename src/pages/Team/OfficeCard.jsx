@@ -1,6 +1,6 @@
 import styles from './OfficeCard.module.css';
 
-// Karta oddziału: miasto (h3) + opis (children)
+// KARTA ODDZIALU: MIASTO (h3) + OPIS (children)
 export default function OfficeCard({ city, children }) {
   return (
     <article className={styles.card}>

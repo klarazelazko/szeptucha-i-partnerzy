@@ -3,7 +3,7 @@
   overflow: hidden;
 }
 
-/* object-fit: cover – kadruje zamiast rozciągać */
+/* object-fit: cover – KADRUJE ZAMIAST ROZCIAGAC */
 .background {
   position: absolute;
   inset: 0;
@@ -16,7 +16,7 @@
   user-select: none;
 }
 
-/* gradient: zdjęcie przechodzi w tło */
+/* GRADIENT: ZDJECIE PRZECHODZI W TLO */
 .shade {
   position: absolute;
   inset: 0;
@@ -29,7 +29,7 @@
   pointer-events: none;
 }
 
-/* z-index: treść nad zdjęciem */
+/* z-index: TRESC NAD ZDJECIEM */
 .content {
   position: relative;
   z-index: 10;
@@ -54,7 +54,7 @@
   line-height: 1;
   font-weight: 600;
   color: var(--color-bone);
-  text-wrap: balance; /* równe długości linii */
+  text-wrap: balance; /* rowne dlugosci linii */
 }
 
 .lead {
@@ -83,7 +83,7 @@
   padding: 0 1.5rem 4rem;
 }
 
-/* animacja wejścia */
+/* ANIMACJA WEJSCIA */
 .animate {
   animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
 }

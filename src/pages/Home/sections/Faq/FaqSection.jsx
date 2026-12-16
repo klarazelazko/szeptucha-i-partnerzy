@@ -4,7 +4,7 @@ import Accordion from '../../../../components/ui/Accordion.jsx';
 import faq from '../../../../data/home/faq.json';
 import styles from './FaqSection.module.css';
 
-// Częste pytania: akordeon z faq.json, pierwsze pytanie otwarte
+// CZESTE PYTANIA: AKORDEON Z faq.json, PIERWSZE PYTANIE OTWARTE
 export default function FaqSection() {
   return (
     <Section width="narrow" innerClassName={styles.inner}>

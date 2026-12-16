@@ -1,6 +1,6 @@
 import PlaceholderPage from '../../../components/PlaceholderPage.jsx';
 
-// Zgoda i wywiad – na razie strona „w przygotowaniu”
+// ZGODA I WYWIAD – NA RAZIE STRONA „W PRZYGOTOWANIU”
 export default function ConsentPage() {
   return <PlaceholderPage title="Zgoda i wywiad" lab="Lab IV" />;
 }

@@ -1,6 +1,6 @@
 import PlaceholderPage from '../../../components/PlaceholderPage.jsx';
 
-// Rezerwacja wizyty – na razie strona „w przygotowaniu”
+// REZERWACJA WIZYTY – NA RAZIE STRONA „W PRZYGOTOWANIU”
 export default function BookingPage() {
   return <PlaceholderPage title="Rezerwacja wizyty" lab="Lab III" />;
 }

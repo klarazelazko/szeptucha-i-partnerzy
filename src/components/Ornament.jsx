@@ -1,16 +1,16 @@
 import styles from './Ornament.module.css';
 
-// Ozdobny separator w SVG (wycinanka); aria-hidden, bo to dekoracja
+// OZDOBNY SEPARATOR W SVG (WYCINANKA); aria-hidden, BO TO DEKORACJA
 export default function Ornament({ className = '' }) {
   return (
     <div className={`${styles.ornament} ${className}`} aria-hidden="true">
       <span className={styles.line} />
       <svg viewBox="0 0 120 32" className={styles.svg}>
-        {/* środkowa rozeta */}
+        {/* SRODKOWA ROZETA */}
         <path d="M60 2 L66 16 L60 30 L54 16 Z" fill="var(--color-thread)" />
         <path d="M46 16 L60 11 L74 16 L60 21 Z" fill="var(--color-forest)" />
         <circle cx="60" cy="16" r="3" fill="var(--color-wax)" />
-        {/* boczne listki */}
+        {/* BOCZNE LISTKI */}
         <path d="M30 16 Q38 8 44 16 Q38 24 30 16 Z" fill="var(--color-forest-light)" />
         <path d="M90 16 Q82 8 76 16 Q82 24 90 16 Z" fill="var(--color-forest-light)" />
         <circle cx="22" cy="16" r="2.5" fill="var(--color-thread)" />

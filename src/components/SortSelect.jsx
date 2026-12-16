@@ -1,8 +1,8 @@
 import Icon from './ui/Icon.jsx';
 import styles from './SortSelect.module.css';
 
-// Lista „Sortuj:” (Oferta, Bestiariusz); options: { klucz: { label } }
-// strzałka systemowa schowana w CSS (appearance: none), rysujemy własną ikonę
+// LISTA „SORTUJ:” (OFERTA, BESTIARIUSZ); options: { klucz: { label } }
+// STRZALKA SYSTEMOWA SCHOWANA W CSS (appearance: none), RYSUJEMY WLASNA IKONE
 export default function SortSelect({ id, options, value, onChange }) {
   return (
     <div className={styles.sort}>

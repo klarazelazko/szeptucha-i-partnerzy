@@ -1,4 +1,4 @@
-/* desktop: zdjęcie | tekst */
+/* DESKTOP: ZDJECIE | TEKST */
 .grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -13,7 +13,7 @@
   }
 }
 
-/* stałe proporcje 4:3 */
+/* STALE PROPORCJE 4:3 */
 .photo {
   aspect-ratio: 4 / 3;
   overflow: hidden;

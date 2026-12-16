@@ -3,8 +3,8 @@ import HeroStats from './HeroStats.jsx';
 import heroStats from '../../../../data/home/heroStats.json';
 import styles from './HeroSection.module.css';
 
-// Hero: zdjęcie w tle, hasło, dwa przyciski, liczniki
-// pliki z public/ są dostępne od "/", np. /images/hero.png
+// HERO: ZDJECIE W TLE, HASLO, DWA PRZYCISKI, LICZNIKI
+// PLIKI Z public/ SA DOSTEPNE OD "/", NP. /images/hero.png
 export default function HeroSection() {
   // brak pliku → chowamy <img> zamiast ikonki zepsutego obrazka
   const hideBrokenImage = (event) => {
@@ -15,7 +15,7 @@ export default function HeroSection() {
     <section className={styles.hero}>
       {/* alt="": dekoracja */}
       <img src="/images/hero.png" alt="" className={styles.background} onError={hideBrokenImage} />
-      {/* gradient przyciemniający */}
+      {/* GRADIENT PRZYCIEMNIAJACY */}
       <div className={styles.shade} aria-hidden="true" />
 
       <div className={`container-wide ${styles.content}`}>

@@ -4,7 +4,7 @@
   gap: 2rem;
 }
 
-/* pusta | tytuł | strzałki */
+/* PUSTA | TYTUL | STRZALKI */
 .head {
   display: grid;
   grid-template-columns: 1fr;
@@ -28,7 +28,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* overflow: hidden ucina pozostałe strony */
+/* overflow: hidden UCINA POZOSTALE STRONY */
 .viewport {
   overflow: hidden;
   padding-bottom: 0.5rem;
@@ -39,7 +39,7 @@
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* strona = 100% okna, nie kurczy się */
+/* STRONA = 100% OKNA, NIE KURCZY SIE */
 .page {
   width: 100%;
   flex-shrink: 0;

@@ -1,6 +1,6 @@
 import styles from './TeamMemberRow.module.css';
 
-// Wiersz partnera: imię i rola po lewej, zakres po prawej (na telefonie jedno pod drugim)
+// WIERSZ PARTNERA: IMIE I ROLA PO LEWEJ, ZAKRES PO PRAWEJ (NA TELEFONIE JEDNO POD DRUGIM)
 export default function TeamMemberRow({ name, role, scope }) {
   return (
     <li className={styles.row}>

@@ -1,8 +1,8 @@
 import { cx } from '../../utils/classNames.js';
 import styles from './Card.module.css';
 
-// Karta z ramką – baza dla kart kroków, opinii, zjazdów
-// tone: 'panel' | 'dark'; interactive: ramka po najechaniu; lift: unosi się; as: znacznik HTML
+// KARTA Z RAMKA – BAZA DLA KART KROKOW, OPINII, ZJAZDOW
+// tone: 'panel' | 'dark'; interactive: RAMKA PO NAJECHANIU; lift: UNOSI SIE; as: ZNACZNIK HTML
 export default function Card({
   as: Tag = 'div', // zmiana nazwy propsa: as → Tag (wielka litera = komponent/tag)
   tone = 'panel',

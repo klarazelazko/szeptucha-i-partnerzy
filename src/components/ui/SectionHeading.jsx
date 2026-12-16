@@ -1,13 +1,13 @@
 import { cx } from '../../utils/classNames.js';
 import styles from './SectionHeading.module.css';
 
-// Nagłówek sekcji: tytuł + opcjonalny opis; size: 'sm' | 'md' | 'lg', align: 'left' | 'center'
+// NAGLOWEK SEKCJI: TYTUL + OPCJONALNY OPIS; size: 'sm' | 'md' | 'lg', align: 'left' | 'center'
 export default function SectionHeading({
   title,
   lead,
   size = 'md',
   align = 'left',
-  as: Tag = 'h2', // as: inny znacznik tytułu bez nowego komponentu
+  as: Tag = 'h2', // as: inny znacznik tytulu bez nowego komponentu
   className,
 }) {
   return (

@@ -1,6 +1,6 @@
 import styles from './FormSection.module.css';
 
-// Część formularza: fieldset + legend (czytnik ekranu czyta podpis z każdym polem)
+// CZESC FORMULARZA: fieldset + legend (CZYTNIK EKRANU CZYTA PODPIS Z KAZDYM POLEM)
 export default function FormSection({ title, children }) {
   return (
     <fieldset className={styles.section}>

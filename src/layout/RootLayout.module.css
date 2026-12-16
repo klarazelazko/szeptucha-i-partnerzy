@@ -1,4 +1,4 @@
-/* stopka zawsze na dole: treść (flex: 1) zajmuje wolne miejsce */
+/* STOPKA ZAWSZE NA DOLE: TRESC (flex: 1) ZAJMUJE WOLNE MIEJSCE */
 .shell {
   min-height: 100vh;
   display: flex;
@@ -6,14 +6,14 @@
   background: var(--color-obsidian);
 }
 
-/* jasne widoki */
+/* JASNE WIDOKI */
 .main {
   flex: 1;
   padding: 2.5rem 0 4rem;
   background: var(--color-linen);
 }
 
-/* ciemne widoki (lista w RootLayout.jsx) */
+/* CIEMNE WIDOKI (LISTA W RootLayout.jsx) */
 .mainDark {
   flex: 1;
   background: var(--color-obsidian);

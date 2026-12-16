@@ -2,9 +2,9 @@ import { Link } from 'react-router-dom';
 import { FOOTER_NAV } from '../config/navigation.js';
 import styles from './Footer.module.css';
 
-// Stopka: marka, kolumny linków (config/navigation.js), prawa autorskie
+// STOPKA: MARKA, KOLUMNY LINKOW (config/navigation.js), PRAWA AUTORSKIE
 
-// bieżący rok, bez ręcznej zmiany co roku
+// BIEZACY ROK, BEZ RECZNEJ ZMIANY CO ROKU
 const YEAR = new Date().getFullYear();
 
 function FooterColumn({ title, text, links = [] }) {

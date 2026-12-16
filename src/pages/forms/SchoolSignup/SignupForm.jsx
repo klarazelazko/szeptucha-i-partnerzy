@@ -9,10 +9,10 @@ import { formatPrice, splitDate } from '../../../utils/format.js';
 import controls from '../../../components/form/controls.module.css';
 import styles from './SignupForm.module.css';
 
-// Formularz zapisu na zjazd
-// - sessionId nie jest tu stanem: przychodzi od rodzica (+ onSessionChange)
-// - reszta pól w obiekcie `form`, walidacja własna (noValidate)
-// - po wysłaniu ramka z potwierdzeniem i czyszczenie pól
+// FORMULARZ ZAPISU NA ZJAZD
+// - sessionId NIE JEST TU STANEM: PRZYCHODZI OD RODZICA (+ onSessionChange)
+// - RESZTA POL W OBIEKCIE `form`, WALIDACJA WLASNA (noValidate)
+// - PO WYSLANIU RAMKA Z POTWIERDZENIEM I CZYSZCZENIE POL
 
 const EMPTY_FORM = {
   name: '',
@@ -21,10 +21,10 @@ const EMPTY_FORM = {
   experience: EXPERIENCE_OPTIONS[0].value,
 };
 
-// regex: „coś@coś.coś” bez spacji
+// REGEX: „cos@cos.cos” BEZ SPACJI
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// walidacja: zwraca { pole: 'komunikat' }, pusty obiekt = OK
+// WALIDACJA: ZWRACA { pole: 'komunikat' }, PUSTY OBIEKT = OK
 function validate(form) {
   const errors = {};
 
@@ -41,7 +41,7 @@ function validate(form) {
   return errors;
 }
 
-// np. „Zjazd I — Szczodre Gody (21 GRU 2026, Supraśl · 420 zł)”
+// NP. „ZJAZD I — SZCZODRE GODY (21 GRU 2026, SUPRASL · 420 ZL)”
 function sessionLabel(session) {
   const { day, month, year } = splitDate(session.data);
   return `Zjazd ${session.numer} — ${session.nazwa} (${day} ${month} ${year}, ${session.miejsce} · ${formatPrice(session.cena)})`;
@@ -50,17 +50,17 @@ function sessionLabel(session) {
 export default function SignupForm({ sessionId, onSessionChange }) {
   const [form, setForm] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
-  // null = niewysłany; potem { number, session }
+  // null = niewyslany; potem { number, session }
   const [confirmation, setConfirmation] = useState(null);
 
-  // kopia stanu + jedno pole; czyści błąd tego pola
+  // kopia stanu + jedno pole; czysci blad tego pola
   function updateField(name, value) {
     setForm((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: undefined }));
   }
 
   function handleSubmit(event) {
-    event.preventDefault(); // bez przeładowania strony
+    event.preventDefault(); // bez przeladowania strony
 
     const newErrors = validate(form);
     setErrors(newErrors);
@@ -69,10 +69,10 @@ export default function SignupForm({ sessionId, onSessionChange }) {
     // brak backendu – numer losujemy: SZK-rok/100–999
     const number = `SZK-${new Date().getFullYear()}/${Math.floor(100 + Math.random() * 900)}`;
     setConfirmation({ number, session: sessions.find((s) => s.id === sessionId) });
-    setForm(EMPTY_FORM); // czyści pola
+    setForm(EMPTY_FORM); // czysci pola
   }
 
-  // wspólne propsy pól tekstowych
+  // wspolne propsy pol tekstowych
   function textFieldProps(name) {
     return {
       id: `szkola-${name}`,
@@ -89,7 +89,7 @@ export default function SignupForm({ sessionId, onSessionChange }) {
       <h2 className={styles.title}>Zapisz się na wybrany zjazd!</h2>
 
       <div className={styles.grid}>
-        {/* wartość od rodzica → lista i karty zawsze zgodne */}
+        {/* wartosc od rodzica → lista i karty zawsze zgodne */}
         <div className={styles.wide}>
           <Field id="szkola-zjazd" label="Wybrany zjazd">
             <div className={controls.selectWrapper}>
@@ -149,7 +149,7 @@ export default function SignupForm({ sessionId, onSessionChange }) {
         <p className={styles.note}>W cenie zjazdu: materiały zielarskie, skrypt i ciepły posiłek.</p>
       </div>
 
-      {/* tylko po wysłaniu; role="status": czytnik odczyta */}
+      {/* tylko po wyslaniu; role="status": czytnik odczyta */}
       {confirmation && (
         <div className={styles.confirmation} role="status">
           <Icon name="verified" className={styles.confirmationIcon} />

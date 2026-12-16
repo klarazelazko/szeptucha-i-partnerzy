@@ -5,7 +5,7 @@ import StepCard from './StepCard.jsx';
 import steps from '../../../../data/home/steps.json';
 import styles from './StepsSection.module.css';
 
-// „Jak działamy?”: nagłówek z przyciskiem + karty kroków (<ol>)
+// „JAK DZIALAMY?”: NAGLOWEK Z PRZYCISKIEM + KARTY KROKOW (<ol>)
 export default function StepsSection() {
   return (
     <Section tone="dark" spacing="md" innerClassName={styles.inner}>

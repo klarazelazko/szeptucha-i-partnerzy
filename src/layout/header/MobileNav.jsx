@@ -2,9 +2,9 @@ import { NavLink } from 'react-router-dom';
 import { CLIENT_NAV, MAIN_NAV } from '../../config/navigation.js';
 import styles from './MobileNav.module.css';
 
-// Menu mobilne (poniżej 1024 px); onNavigate zamyka je po kliknięciu
+// MENU MOBILNE (PONIZEJ 1024 PX); onNavigate ZAMYKA JE PO KLIKNIECIU
 
-// menu główne + „Dla klienta” w jednej liście
+// MENU GLOWNE + „DLA KLIENTA” W JEDNEJ LISCIE
 const ALL_ITEMS = [...MAIN_NAV, ...CLIENT_NAV.items];
 
 export default function MobileNav({ id, onNavigate }) {

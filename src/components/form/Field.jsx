@@ -1,6 +1,6 @@
 import styles from './Field.module.css';
 
-// Pole formularza: etykieta + kontrolka (children) + błąd
+// POLE FORMULARZA: ETYKIETA + KONTROLKA (children) + BLAD
 export default function Field({ id, label, error, children }) {
   return (
     <div className={styles.field}>
@@ -8,7 +8,7 @@ export default function Field({ id, label, error, children }) {
         {label}
       </label>
       {children}
-      {/* to id kontrolka ma w aria-describedby → czytnik odczyta błąd */}
+      {/* to id kontrolka ma w aria-describedby → czytnik odczyta blad */}
       {error && (
         <p id={`${id}-error`} className={styles.error}>
           {error}

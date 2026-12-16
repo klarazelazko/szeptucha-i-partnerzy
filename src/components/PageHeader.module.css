@@ -39,7 +39,7 @@
   text-wrap: pretty;
 }
 
-/* align="left" (Zespół) */
+/* align="left" (ZESPOL) */
 .left {
   align-items: flex-start;
   text-align: left;
@@ -51,7 +51,7 @@
   line-height: 1.625rem;
 }
 
-/* kreska z rombem */
+/* KRESKA Z ROMBEM */
 .divider {
   display: flex;
   align-items: center;
@@ -70,7 +70,7 @@
   width: 6px;
   height: 6px;
   background: var(--color-brass);
-  transform: rotate(45deg); /* kwadrat obrócony o 45° = romb */
+  transform: rotate(45deg); /* kwadrat obrocony o 45° = romb */
 }
 
 @media (min-width: 1024px) {

@@ -2,7 +2,7 @@ import { cx } from '../../../utils/classNames.js';
 import { formatPrice, formatSeats, splitDate } from '../../../utils/format.js';
 import styles from './SessionCard.module.css';
 
-// Karta zjazdu; bez stanu – `selected` daje rodzic, onSelect(id) go informuje
+// KARTA ZJAZDU; BEZ STANU – `selected` DAJE RODZIC, onSelect(id) GO INFORMUJE
 export default function SessionCard({ session, selected, onSelect }) {
   const { day, month } = splitDate(session.data);
   const isFull = session.wolneMiejsca === 0;
@@ -14,7 +14,7 @@ export default function SessionCard({ session, selected, onSelect }) {
       </div>
 
       <div className={styles.body}>
-        {/* dateTime: data dla maszyn, w środku skrót dla ludzi */}
+        {/* dateTime: data dla maszyn, w srodku skrot dla ludzi */}
         <time className={styles.date} dateTime={session.data}>
           <span className={styles.day}>{day}</span>
           <span className={styles.month}>{month}</span>
@@ -35,7 +35,7 @@ export default function SessionCard({ session, selected, onSelect }) {
           className={cx(styles.pick, selected && styles.pickSelected)}
           onClick={() => onSelect(session.id)}
           disabled={isFull}
-          aria-pressed={selected} // czytnik powie „wciśnięty”
+          aria-pressed={selected} // czytnik powie „wcisniety”
         >
           {selected ? 'Wybrany zjazd' : 'Wybierz zjazd'}
         </button>

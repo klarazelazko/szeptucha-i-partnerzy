@@ -2,7 +2,7 @@ import Card from '../../../../components/ui/Card.jsx';
 import Icon from '../../../../components/ui/Icon.jsx';
 import styles from './StepCard.module.css';
 
-// Karta kroku: numer, linia ze strzałką, tytuł, opis; ostatni krok ma kwadracik
+// KARTA KROKU: NUMER, LINIA ZE STRZALKA, TYTUL, OPIS; OSTATNI KROK MA KWADRACIK
 export default function StepCard({ number, title, text, isLast = false }) {
   return (
     <Card as="li" interactive lift className={styles.card}>

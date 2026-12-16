@@ -1,4 +1,4 @@
-/* sticky + top: 0 → nagłówek zostaje u góry przy przewijaniu */
+/* sticky + top: 0 → NAGLOWEK ZOSTAJE U GORY PRZY PRZEWIJANIU */
 .header {
   position: sticky;
   top: 0;
@@ -23,7 +23,7 @@
   gap: 0.75rem;
 }
 
-/* burger tylko poniżej 1024 px */
+/* BURGER TYLKO PONIZEJ 1024 PX */
 .burger {
   background: none;
   color: var(--color-bone);
@@ -35,7 +35,7 @@
   }
 }
 
-/* na bardzo wąskich ekranach CTA tylko w menu mobilnym */
+/* NA BARDZO WASKICH EKRANACH CTA TYLKO W MENU MOBILNYM */
 @media (max-width: 420px) {
   .cta {
     display: none;

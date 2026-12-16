@@ -1,4 +1,4 @@
-/* 1 kolumna, od tabletu 3 */
+/* 1 KOLUMNA, OD TABLETU 3 */
 .steps {
   display: grid;
   grid-template-columns: 1fr;
@@ -23,7 +23,7 @@
   transform: translateY(-2px);
 }
 
-/* numer – linia – strzałka */
+/* NUMER – LINIA – STRZALKA */
 .marker {
   display: flex;
   align-items: center;
@@ -63,7 +63,7 @@
   color: var(--color-brass);
 }
 
-/* ostatni krok: kwadrat zamiast strzałki */
+/* OSTATNI KROK: KWADRAT ZAMIAST STRZALKI */
 .end {
   flex-shrink: 0;
   width: 0.5rem;

@@ -1,4 +1,4 @@
-/* formularz 8/12 + kosztorys 4/12 (od 1024 px), węziej kosztorys pod spodem */
+/* FORMULARZ 8/12 + KOSZTORYS 4/12 (OD 1024 PX), WEZIEJ KOSZTORYS POD SPODEM */
 .workspace {
   padding-top: 1rem;
   padding-bottom: 5rem;
@@ -9,10 +9,10 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
-  align-items: start; /* bez tego kolumny mają równą wysokość i sticky nie działa */
+  align-items: start; /* bez tego kolumny maja rowna wysokosc i sticky nie dziala */
 }
 
-/* formularz */
+/* FORMULARZ */
 .form {
   display: flex;
   flex-direction: column;
@@ -93,7 +93,7 @@
   transform: translateX(0.25rem);
 }
 
-/* prawa kolumna */
+/* PRAWA KOLUMNA */
 .aside {
   display: flex;
   flex-direction: column;
@@ -121,7 +121,7 @@
   text-transform: uppercase;
 }
 
-/* :hover wprost, bo globalne a:hover zmienia kolor */
+/* :hover WPROST, BO GLOBALNE a:hover ZMIENIA KOLOR */
 .urgentPhone,
 .urgentPhone:hover {
   color: var(--color-bone);
@@ -148,7 +148,7 @@
   text-wrap: pretty;
 }
 
-/* tablet: 2 kolumny */
+/* TABLET: 2 KOLUMNY */
 @media (min-width: 640px) {
   .grid,
   .symptoms {
@@ -162,7 +162,7 @@
   }
 }
 
-/* desktop: formularz + kosztorys obok siebie */
+/* DESKTOP: FORMULARZ + KOSZTORYS OBOK SIEBIE */
 @media (min-width: 1024px) {
   .layout {
     grid-template-columns: repeat(12, 1fr);
@@ -176,6 +176,6 @@
   .aside {
     grid-column: span 4;
     position: sticky; /* sticky: kosztorys jedzie przy przewijaniu */
-    top: 6rem; /* pod nagłówkiem */
+    top: 6rem; /* pod naglowkiem */
   }
 }
