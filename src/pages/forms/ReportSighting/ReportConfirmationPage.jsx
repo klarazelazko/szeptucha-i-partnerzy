@@ -10,7 +10,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 
 import ButtonLink from '../../../components/ui/ButtonLink.jsx';
-import Icon from '../../../components/ui/Icon.jsx';
 import { formatPrice } from '../../../utils/format.js';
 import styles from './ReportConfirmationPage.module.css';
 
@@ -41,17 +40,8 @@ export default function ReportConfirmationPage() {
     <div className={styles.page}>
       <div className={styles.inner}>
         <section className={styles.card} aria-labelledby="potwierdzenie-tytul">
-          {/* Pasek „protokołu”: sygnatura sprawy i plakietka statusu */}
-          <div className={styles.protocol}>
-            <div className={styles.caseInfo}>
-              <span className={styles.caseIcon}>
-                <Icon name="check" />
-              </span>
-              <div>
-                <p className={styles.caseNumber}>Sygn. {report.caseNumber}</p>
-                <p className={styles.caseCaption}>Protokół przyjęcia zgłoszenia</p>
-              </div>
-            </div>
+          {/* Plakietka statusu na środku karty, z czerwoną poświatą (box-shadow) */}
+          <div className={styles.status}>
             <span className={styles.badge}>Wysłano do dyspozytorni</span>
           </div>
 
@@ -92,7 +82,7 @@ export default function ReportConfirmationPage() {
             <ButtonLink to="/" size="md" arrow>
               Wróć na stronę główną
             </ButtonLink>
-            <ButtonLink to="/bestiariusz" variant="outline" size="md">
+            <ButtonLink to="/bestiariusz" variant="outline" size="md" className={styles.secondaryButton}>
               Przejrzyj Bestiariusz
             </ButtonLink>
           </div>

@@ -25,64 +25,24 @@
   background: var(--color-slate-panel);
 }
 
-/* ---------- Pasek protokołu ---------- */
-.protocol {
+/* ---------- Plakietka statusu ---------- */
+.status {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding-bottom: 1.25rem;
+  justify-content: center;
+  padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--color-hairline);
 }
 
-.caseInfo {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.caseIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 1px solid var(--color-brass);
-  background: var(--color-obsidian);
-  font-size: 1.25rem;
-  color: var(--color-brass);
-}
-
-.caseNumber,
-.caseCaption {
-  margin: 0;
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-}
-
-.caseNumber {
-  font-size: 0.75rem;
-  line-height: 1rem;
-  letter-spacing: 0.05em;
-  color: var(--color-brass);
-}
-
-.caseCaption {
-  font-size: 0.6875rem;
-  line-height: 1rem;
-  color: var(--color-bone-muted);
-}
-
 .badge {
-  padding: 0.25rem 0.625rem;
+  padding: 0.625rem 1.25rem;
+  border: 1px solid var(--color-brass);
   background: var(--color-vermilion);
+  box-shadow: 0 0 24px rgba(140, 45, 35, 0.45); /* czerwona poświata wokół plakietki */
   color: var(--color-bone);
   font-family: var(--font-mono);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
@@ -208,6 +168,17 @@
   justify-content: center;
 }
 
+/* Drugi przycisk spokojniejszy niż zwykły „outline”: cienka szara ramka, mosiężna dopiero po najechaniu */
+.secondaryButton {
+  border-color: var(--color-hairline);
+  background: var(--color-obsidian);
+}
+
+.secondaryButton:hover {
+  border-color: var(--color-brass);
+  background: var(--color-obsidian);
+}
+
 /* ---------- Notka pod kartą ---------- */
 .emergency {
   margin: 1.25rem 0 0;
@@ -233,6 +204,10 @@
 }
 
 @media (min-width: 640px) {
+  .badge {
+    font-size: 0.875rem;
+  }
+
   .summary {
     grid-template-columns: repeat(2, 1fr);
   }
