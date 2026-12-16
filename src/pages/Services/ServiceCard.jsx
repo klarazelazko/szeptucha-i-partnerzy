@@ -4,24 +4,15 @@
  * i tylko je wyświetla, nie ma własnego stanu.
  */
 import { Link } from 'react-router-dom';
-import Icon from '../../components/ui/Icon.jsx';
 import LevelMeter from '../../components/LevelMeter.jsx';
-import { SERVICE_CATEGORIES } from '../../data/dictionaries.js';
 import { formatPrice } from '../../utils/format.js';
 import styles from './ServiceCard.module.css';
 
 export default function ServiceCard({ service }) {
-  const category = SERVICE_CATEGORIES[service.kategoria];
-
   return (
     <article className={styles.card}>
-      {/* Górna część: kategoria, nazwa, opis */}
+      {/* Górna część: nazwa i opis */}
       <div className={styles.body}>
-        <span className={styles.category}>
-          <Icon name={category.icon} className={styles.categoryIcon} />
-          {category.label}
-        </span>
-
         <h3 className={styles.title}>
           {/* Link rozciągnięty na całą kartę (przez ::after w CSS) – cała karta jest klikalna */}
           <Link to={`/oferta/${service.slug}`} className={styles.link}>
