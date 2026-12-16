@@ -122,14 +122,14 @@
     "poziomZagrozenia": 2,
     "objawy": ["ciągły drobny pech", "„licho nie śpi”"],
     "poraAktywnosci": "cała doba",
-    "metoda": "Nie wywoływać licha (dosłownie, nawet w żartach). Wymieść wszystkie kąty, wynieść stare graty z piwnicy i zamówić przepędzenie.",
+    "metoda": "Nie wymawiać nazwy istoty po zmroku i uporządkować progi oraz szuflady w przedpokoju. W razie serii zdarzeń zamówić odczynianie pecha i pieczęć ochronną na próg.",
     "opis": "Chude, jednookie, wiecznie czuwające. Przynosi pech, którego nie da się wytłumaczyć.",
     "usluga": "przepedzenie-licha",
-    "opisSzczegolowy": "Chude, jednookie i wiecznie czuwające. Przynosi drobny, uparty pech, którego nie da się wytłumaczyć ani przeczekać.",
+    "opisSzczegolowy": "Niewielka, lecz wyjątkowo uciążliwa istota domowa karmiąca się zamętem i drobnymi potknięciami. Gdy raz rozgości się w mieszkaniu, rzadko śpi.",
     "objawySzczegolowe": [
-      "Ciągły drobny pech, który nie mija od tygodni",
-      "Przedmioty spadające z półek bez żadnego powodu",
-      "Uczucie bycia obserwowanym z ciemnego kąta"
+      "Ciągły drobny pech: stłuczone naczynia, rozlana kawa, zagubione dokumenty",
+      "Poczucie, że „licho nie śpi” — awarie występujące dokładnie przed ważnym wyjściem",
+      "Niespodziewane zacięcia zamków, szuflad i sprzętów codziennego użytku"
     ]
   },
   {
@@ -141,14 +141,14 @@
     "poziomZagrozenia": 5,
     "objawy": ["zagrożenie dla niemowląt (podmienianie)"],
     "poraAktywnosci": "noc",
-    "metoda": "Zawiązać czerwoną wstążkę na łóżeczku i nie zostawiać niemowlęcia samego przed chrztem. To pilne zgłoszenie, dzwoń od razu.",
+    "metoda": "Zawiązać czerwoną wstążkę przy łóżeczku i zabezpieczyć wszystkie okna zielem bylicy. Zgłosić interwencję w trybie pilnym do nocnej dyspozytorni.",
     "opis": "Wodna istota, która podmienia niemowlęta na swoje dzieci.",
     "usluga": "czerwona-wstazka",
-    "opisSzczegolowy": "Wodna istota czająca się przy strumieniach i młynach. Podmienia nieochrzczone niemowlęta na własne, kapryśne dzieci.",
+    "opisSzczegolowy": "Groźna istota wodno-bagienna pojawiająca się w pobliżu domów położonych nad rzekami i mokradłami. Szczególnie niebezpieczna w okresie połogu.",
     "objawySzczegolowe": [
-      "Niemowlę nagle płaczliwe, jakby „nie swoje”",
-      "Mokre ślady przy łóżeczku i zapach rzecznej wody",
-      "Kołysanie nucone za oknem, gdy nikogo nie ma"
+      "Zagrożenie dla niemowląt (podmienianie) oraz nagły niepokój dziecka po zmroku",
+      "Mokre odciski i zapach stojącej wody pod oknem sypialni lub pokoju dziecięcego",
+      "Przeciągi otwierające okna od strony rzeki lub stawu mimo zamkniętych klamek"
     ]
   },
   {
@@ -160,15 +160,19 @@
     "poziomZagrozenia": 2,
     "objawy": ["błądzenie w lesie", "śmiech między drzewami"],
     "poraAktywnosci": "dzień",
-    "metoda": "Przeprosić las na głos i zostawić podarek na pniu. Aby znaleźć drogę, przełożyć ubranie na lewą stronę, a przy dłuższym sporze zamówić porozumienie.",
+    "metoda": "Przełożyć lewy but na prawą stronę lub odwrócić kurtkę na lewą, aby przerwać pętlenie ścieżki. Na skraju lasu zostawić kromkę chleba bez soli i zamówić negocjacje graniczne.",
     "opis": "Gospodarz lasu. Nie jest zły, ale nie lubi, gdy ktoś hałasuje albo śmieci.",
     "usluga": "porozumienie-z-borowym",
-    "opisSzczegolowy": "Gospodarz lasu i opiekun zwierzyny. Nie jest zły, ale nie znosi hałasu, śmieci i grzybiarzy, którzy depczą mu podszyt.",
+    "opisSzczegolowy": "Strażnik starych lasów, zagajników i ścieżek leśnych. Potrafi skutecznie zmylić kierunek grzybiarzom oraz spacerowiczom, którzy schodzą ze szlaku.",
     "objawySzczegolowe": [
-      "Błądzenie po dobrze znanym lesie i powrót w to samo miejsce",
-      "Śmiech i pohukiwanie między drzewami",
-      "Ścieżka, która nagle znika w zaroślach"
-    ]
+      "Błądzenie w lesie nawet na dobrze znanej, oznaczonej trasie",
+      "Wyraźny śmiech między drzewami lub trzask gałęzi bez śladu zwierząt",
+      "Nagła cisza w lesie i powracanie w to samo miejsce mimo marszu przed siebie"
+    ],
+    "powiazane": {
+      "tytul": "Inne istoty terenowe i graniczne",
+      "istoty": ["poludnica", "rusalka"]
+    }
   },
   {
     "slug": "rusalka",
