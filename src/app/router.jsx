@@ -20,7 +20,6 @@ import TeamPage from '../pages/Team/TeamPage.jsx';
 import ReportSightingPage from '../pages/forms/ReportSighting/ReportSightingPage.jsx';
 import ReportConfirmationPage from '../pages/forms/ReportSighting/ReportConfirmationPage.jsx';
 import SchoolSignupPage from '../pages/forms/SchoolSignup/SchoolSignupPage.jsx';
-import ComplaintPage from '../pages/forms/Complaint/ComplaintPage.jsx';
 import NotFoundPage from '../pages/NotFound/NotFoundPage.jsx';
 
 const router = createBrowserRouter([
@@ -65,17 +64,18 @@ const router = createBrowserRouter([
           { path: 'potwierdzenie', element: <ReportConfirmationPage />, handle: { crumb: 'Potwierdzenie' } },
         ],
       },
-      // Widoki jeszcze niegotowe: /wycena, /wizyta, /zgoda i /konto celowo NIE mają
-      // swoich tras. Linki do nich zostają w menu, ale adres trafia do trasy "*"
-      // na dole i użytkownik widzi stronę 404. Gdy widok będzie gotowy, wystarczy
+      // Widoki jeszcze niegotowe: /wycena, /wizyta, /zgoda, /reklamacja i /konto
+      // celowo NIE mają swoich tras. Linki do nich zostają w menu, ale adres trafia
+      // do trasy "*" na dole i użytkownik widzi stronę 404. Gdy widok będzie gotowy, wystarczy
       // dopisać tu jego trasę (np. { path: 'wycena', element: <QuotePage /> }).
 
       // Szkoła Szeptania: opis, kalendarz zjazdów i formularz zapisu na jednej stronie
       { path: 'szkola', element: <SchoolSignupPage />, handle: { crumb: 'Szkoła Szeptania' } },
-      { path: 'reklamacja', element: <ComplaintPage />, handle: { crumb: 'Reklamacja' } },
 
       // "*" dopasowuje każdy adres, którego nie obsłużyła żadna trasa wyżej → 404
-      { path: '*', element: <NotFoundPage /> },
+      // handle.dark: RootLayout pokaże tę stronę na ciemnym tle (adres może być dowolny,
+      // więc nie da się go wpisać na listę DARK_PAGES)
+      { path: '*', element: <NotFoundPage />, handle: { dark: true } },
     ],
   },
 ]);

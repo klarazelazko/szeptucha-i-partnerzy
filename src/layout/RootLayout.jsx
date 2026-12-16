@@ -3,7 +3,7 @@
  * pasek dyżuru (tylko strona główna) → nagłówek z menu → treść (<Outlet />) → stopka.
  * <Outlet /> to „dziura”, w którą React Router wstawia aktualny widok.
  */
-import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
+import { Outlet, ScrollRestoration, useLocation, useMatches } from 'react-router-dom';
 import DispatchBar from './DispatchBar.jsx';
 import Header from './Header.jsx';
 import Footer from './Footer.jsx';
@@ -15,8 +15,13 @@ const DARK_PREFIXES = ['/bestiariusz/'];
 
 export default function RootLayout() {
   const { pathname } = useLocation();
+  // useMatches() zwraca wszystkie trasy pasujące do adresu – sprawdzamy, czy któraś
+  // sama prosi o ciemne tło przez handle.dark (tak robi strona 404)
+  const matches = useMatches();
   const isDark =
-    DARK_PAGES.includes(pathname) || DARK_PREFIXES.some((prefix) => pathname.startsWith(prefix));
+    DARK_PAGES.includes(pathname) ||
+    DARK_PREFIXES.some((prefix) => pathname.startsWith(prefix)) ||
+    matches.some((match) => match.handle?.dark);
 
   // ZMIANA 1: pasek dyżuru pokazujemy tylko na stronie głównej
   const isHome = pathname === '/';
