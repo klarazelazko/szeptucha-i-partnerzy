@@ -1,8 +1,7 @@
-/* Linia pod nagłówkiem strony i trochę więcej miejsca niż w Ofercie */
+/* Trochę więcej miejsca pod nagłówkiem niż w Ofercie (bez linii – sekcje oddziela odstęp) */
 .pageHeader {
   padding-top: 4rem;
   padding-bottom: 4rem;
-  border-bottom: 1px solid var(--color-hairline);
 }
 
 /* ---------- Zdjęcie + opis ---------- */
@@ -15,7 +14,7 @@
   gap: 2.5rem;
 }
 
-.figure {
+.photoFrame {
   margin: 0;
   padding: 0.5rem;
   border: 1px solid var(--color-hairline);
@@ -28,16 +27,6 @@
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-}
-
-.caption {
-  padding: 0.75rem 0.25rem 0.125rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase; /* w JSON-ie zwykły tekst, wielkie litery robi CSS */
-  color: var(--color-brass);
 }
 
 .content {

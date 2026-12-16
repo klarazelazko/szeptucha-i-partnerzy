@@ -1,5 +1,5 @@
 /**
- * Jeden wiersz listy partnerów: imię (mono, mosiądz) + rola po lewej, zakres obowiązków po prawej.
+ * Jeden wiersz listy partnerów: imię (mono) + rola po lewej, zakres obowiązków po prawej.
  * Na telefonie obie części układają się jedna pod drugą.
  *
  * @param {string} name   imię, np. „Babka Hela”

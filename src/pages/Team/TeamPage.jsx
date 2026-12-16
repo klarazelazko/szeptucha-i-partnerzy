@@ -1,7 +1,7 @@
 /**
  * Widok „Zespół” (/zespol), ciemny motyw.
  * Trzy części: nagłówek strony → zdjęcie + opis + lista partnerów → dwa oddziały i przycisk do Szkoły.
- * Wszystkie treści (osoby, oddziały, podpis zdjęcia) są w src/data/team.json,
+ * Wszystkie treści (zdjęcie, osoby, oddziały) są w src/data/team.json,
  * więc zmiana tekstu nie wymaga grzebania w JSX.
  */
 import PageHeader from '../../components/PageHeader.jsx';
@@ -26,10 +26,10 @@ export default function TeamPage() {
 
       {/* 1. Zdjęcie po lewej, opis i partnerzy po prawej */}
       <Section spacing="md" innerClassName={styles.intro} aria-label="O zespole">
-        <figure className={styles.figure}>
+        {/* Zdjęcie w ramce bez podpisu – kto jest na zdjęciu, mówi tekst alternatywny (alt) */}
+        <div className={styles.photoFrame}>
           <img className={styles.photo} src={zdjecie.src} alt={zdjecie.alt} />
-          <figcaption className={styles.caption}>{zdjecie.podpis}</figcaption>
-        </figure>
+        </div>
 
         <div className={styles.content}>
           <SectionHeading
