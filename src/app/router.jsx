@@ -19,12 +19,8 @@ import CreatureDetailsPage from '../pages/Bestiary/CreatureDetailsPage.jsx';
 import TeamPage from '../pages/Team/TeamPage.jsx';
 import ReportSightingPage from '../pages/forms/ReportSighting/ReportSightingPage.jsx';
 import ReportConfirmationPage from '../pages/forms/ReportSighting/ReportConfirmationPage.jsx';
-import QuotePage from '../pages/forms/Quote/QuotePage.jsx';
-import BookingPage from '../pages/forms/Booking/BookingPage.jsx';
-import ConsentPage from '../pages/forms/Consent/ConsentPage.jsx';
 import SchoolSignupPage from '../pages/forms/SchoolSignup/SchoolSignupPage.jsx';
 import ComplaintPage from '../pages/forms/Complaint/ComplaintPage.jsx';
-import AccountPage from '../pages/Account/AccountPage.jsx';
 import NotFoundPage from '../pages/NotFound/NotFoundPage.jsx';
 
 const router = createBrowserRouter([
@@ -69,14 +65,14 @@ const router = createBrowserRouter([
           { path: 'potwierdzenie', element: <ReportConfirmationPage />, handle: { crumb: 'Potwierdzenie' } },
         ],
       },
-      { path: 'wycena', element: <QuotePage />, handle: { crumb: 'Wycena' } },
-      { path: 'wizyta', element: <BookingPage />, handle: { crumb: 'Rezerwacja wizyty' } },
-      { path: 'zgoda', element: <ConsentPage />, handle: { crumb: 'Zgoda i wywiad' } },
+      // Widoki jeszcze niegotowe: /wycena, /wizyta, /zgoda i /konto celowo NIE mają
+      // swoich tras. Linki do nich zostają w menu, ale adres trafia do trasy "*"
+      // na dole i użytkownik widzi stronę 404. Gdy widok będzie gotowy, wystarczy
+      // dopisać tu jego trasę (np. { path: 'wycena', element: <QuotePage /> }).
+
       // Szkoła Szeptania: opis, kalendarz zjazdów i formularz zapisu na jednej stronie
       { path: 'szkola', element: <SchoolSignupPage />, handle: { crumb: 'Szkoła Szeptania' } },
       { path: 'reklamacja', element: <ComplaintPage />, handle: { crumb: 'Reklamacja' } },
-
-      { path: 'konto', element: <AccountPage />, handle: { crumb: 'Moje zgłoszenia' } },
 
       // "*" dopasowuje każdy adres, którego nie obsłużyła żadna trasa wyżej → 404
       { path: '*', element: <NotFoundPage /> },
