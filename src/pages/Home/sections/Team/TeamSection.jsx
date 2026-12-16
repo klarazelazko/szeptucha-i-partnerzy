@@ -1,4 +1,4 @@
-/** „Kto odbiera zgłoszenia” – zdjęcie zespołu z podpisem i lista osób. */
+/** „Kto odbiera zgłoszenia” – zdjęcie zespołu i lista osób. */
 import Section from '../../../../components/ui/Section.jsx';
 import SectionHeading from '../../../../components/ui/SectionHeading.jsx';
 import Card from '../../../../components/ui/Card.jsx';
@@ -9,14 +9,8 @@ import styles from './TeamSection.module.css';
 export default function TeamSection() {
   return (
     <Section innerClassName={styles.grid}>
-      <Card as="figure" className={styles.figure}>
-        <div className={styles.photo}>
-          <img src="/images/zespol.jpg" alt="Mikołaj, Babka Hela i Zosia w krakowskim biurze Szeptucha & Partnerzy" />
-        </div>
-        <figcaption className={styles.caption}>
-          <span>OD LEWEJ: MIKOŁAJ · BABKA HELA · ZOSIA</span>
-          <span>KRAKÓW · UL. KANONICZA 14</span>
-        </figcaption>
+      <Card className={styles.photo}>
+        <img src="/images/zespol.jpg" alt="Mikołaj, Babka Hela i Zosia w krakowskim biurze Szeptucha & Partnerzy" />
       </Card>
 
       <div className={styles.content}>
