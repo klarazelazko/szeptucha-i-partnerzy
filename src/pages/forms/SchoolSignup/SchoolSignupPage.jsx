@@ -66,7 +66,7 @@ export default function SchoolSignupPage() {
 
           {/* Plik leży w public/images – Vite serwuje folder public pod adresem „/” */}
           <figure className={styles.photo}>
-            <img src="/images/szkola.jpg" alt="Babka Hela — mistrzyni szeptania prowadząca zajęcia terenowe" />
+            <img src="/images/hela.png" alt="Babka Hela — mistrzyni szeptania prowadząca zajęcia terenowe" />
           </figure>
         </div>
       </section>
