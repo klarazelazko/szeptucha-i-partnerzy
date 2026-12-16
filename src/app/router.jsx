@@ -75,7 +75,9 @@ const router = createBrowserRouter([
       { path: 'reklamacja', element: <ComplaintPage />, handle: { crumb: 'Reklamacja' } },
 
       // "*" dopasowuje każdy adres, którego nie obsłużyła żadna trasa wyżej → 404
-      { path: '*', element: <NotFoundPage /> },
+      // handle.dark: RootLayout pokaże tę stronę na ciemnym tle (adres może być dowolny,
+      // więc nie da się go wpisać na listę DARK_PAGES)
+      { path: '*', element: <NotFoundPage />, handle: { dark: true } },
     ],
   },
 ]);
