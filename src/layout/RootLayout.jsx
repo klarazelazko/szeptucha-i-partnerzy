@@ -11,7 +11,7 @@ import styles from './RootLayout.module.css';
 
 const DARK_PAGES = ['/', '/oferta', '/bestiariusz', '/zgloszenie', '/zgloszenie/potwierdzenie', '/szkola', '/zespol'];
 
-const DARK_PREFIXES = ['/bestiariusz/'];
+const DARK_PREFIXES = ['/bestiariusz/', '/oferta/'];
 
 export default function RootLayout() {
   const { pathname } = useLocation();

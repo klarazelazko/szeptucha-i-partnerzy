@@ -9,7 +9,40 @@
     "krotkiOpis": "Koniec z ciężarem na piersi i splątanymi włosami. Wizyta po zmroku.",
     "opis": "Szeptucha odwiedza dom po zmierzchu, okadza sypialnię ziołami, zatyka dziurkę od klucza i uczy domowników, jak nie dać się zmorze wrócić. Usługa obejmuje jedną nocną wizytę i konsultację telefoniczną następnego dnia.",
     "zawiera": ["Okadzanie sypialni bylicą i dziurawcem", "Zabezpieczenie dziurki od klucza", "Instrukcja „co powiedzieć, gdy przyjdzie”"],
-    "istoty": ["zmora"]
+    "istoty": ["zmora"],
+    "szczegoly": {
+      "opis": "Koniec z ciężarem na piersi i splątanymi włosami o świcie. Interwencja prowadzona jest po zmroku, bezpośrednio w sypialni klienta, z domknięciem progów i okien przed ponownym wtargnięciem.",
+      "czas": "1 noc (po zmroku)",
+      "kiedy": {
+        "punkty": [
+          "Paraliż senny oraz uczucie silnego ucisku na klatce piersiowej między 2:00 a 4:00 w nocy",
+          "Ranne kołtuny we włosach lub nienaturalne splątanie pościeli mimo spokojnego snu",
+          "Przewlekłe wyczerpanie po przebudzeniu oraz chłód utrzymujący się wyłącznie przy łóżku"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg interwencji",
+        "kroki": [
+          {
+            "tytul": "Oględziny sypialni",
+            "opis": "Sprawdzenie progu, ram okiennych oraz poduszki pod kątem śladów podrzutka lub zastoju."
+          },
+          {
+            "tytul": "Odszeptanie nocne",
+            "opis": "Wyprowadzenie zmory przy użyciu ziół bylicy, wosku pszczelego i formuły odsyłającej."
+          },
+          {
+            "tytul": "Zabezpieczenie snu",
+            "opis": "Pozostawienie saszetki z macierzanką i instrukcja ułożenia obuwia przy łóżku na 7 nocy."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tekst": "Przed przyjazdem zespołu prosimy nie ścierać kurzu z parapetów i nie zmieniać pościeli z ostatniej nocy — ułatwia to ustalenie punktu wejścia. Po zakończonej interwencji obowiązuje 30-dniowa rękojmia objęta",
+        "linkReklamacji": "procedurą reklamacyjną"
+      },
+      "powiazane": ["przepedzenie-licha", "wypedzenie-biesa"]
+    }
   },
   {
     "slug": "wypedzenie-biesa",
@@ -21,7 +54,39 @@
     "krotkiOpis": "Kłótnie, pech i psujące się sprzęty? Bies wyprowadza się bez okresu wypowiedzenia.",
     "opis": "Bies lubi domy, w których się kłócą. Zaczynamy od rozmowy z domownikami, potem wypędzamy biesa i zostawiamy ochronę na progu. Gwarancja do następnych Dziadów.",
     "zawiera": ["Rozpoznanie i rozmowa z domownikami", "Obrzęd wypędzenia", "Ochrona progu solą i ziołami"],
-    "istoty": ["bies"]
+    "istoty": ["bies"],
+    "szczegoly": {
+      "opis": "Kłótnie, pech i psujące się sprzęty? Bies wyprowadza się bez okresu wypowiedzenia. Kompleksowe oczyszczenie lokalu mieszkalnego lub siedziby firmy rozłożone na serię wizyt porządkowych.",
+      "kiedy": {
+        "punkty": [
+          "Nagłe, nieuzasadnione wybuchy gniewu między domownikami lub współpracownikami",
+          "Seryjne usterki instalacji elektrycznej, zamków i urządzeń w jednym pomieszczeniu",
+          "Zapach siarki, starego dymu lub ciężkie powietrze utrzymujące się mimo wietrzenia"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg interwencji",
+        "kroki": [
+          {
+            "tytul": "Lokalizacja gniazda",
+            "opis": "Wyznaczenie głównego ogniska niepokoju — najczęściej przy kominie, rozdzielni lub starych progach."
+          },
+          {
+            "tytul": "Okadzanie i wypis",
+            "opis": "Rytuał wyproszenia z użyciem jałowca, święconego wosku oraz głośnego odczytania nakazu opuszczenia izby."
+          },
+          {
+            "tytul": "Kontrola powrotna",
+            "opis": "Weryfikacja spokoju w lokalu po 48 godzinach i założenie pieczęci progowej z miedzi."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tekst": "Na czas drugiej wizyty w lokalu nie powinny przebywać osoby postronne ani zwierzęta domowe. Prosimy o otwarcie wszystkich szaf i schowków przed przyjazdem zespołu. Usługa objęta jest rękojmią na zasadach opisanych w",
+        "linkReklamacji": "procedurze reklamacyjnej"
+      },
+      "powiazane": ["ochrona-przed-strzyga", "przegnanie-zmory"]
+    }
   },
   {
     "slug": "przepedzenie-licha",
@@ -33,7 +98,40 @@
     "krotkiOpis": "Licho nie śpi, ale można je przekonać, żeby nie spało gdzie indziej.",
     "opis": "Ciągły drobny pech to znak, że licho się zadomowiło. Szeptucha wymiata je z kątów i uczy domowników, jak go nie budzić.",
     "zawiera": ["Wymiatanie kątów miotłą brzozową", "Okadzanie mieszkania", "Lista rzeczy, których nie mówić na głos"],
-    "istoty": ["licho"]
+    "istoty": ["licho"],
+    "szczegoly": {
+      "opis": "Licho nie śpi, ale można je przekonać, żeby nie spało u Państwa. Szybka, pojedyncza wizyta w mieszkaniu lub biurze przerywająca serię drobnych, lecz uporczywych nieszczęść.",
+      "czas": "1 wizyta (ok. 90 min)",
+      "kiedy": {
+        "punkty": [
+          "Niewytłumaczalne ginięcie kluczy, dokumentów i drobnych przedmiotów tuż przed wyjściem",
+          "Ciąg drobnych stłuczek, rozlanych napojów i opóźnień mimo zachowania ostrożności",
+          "Wrażenie, że ktoś wodzi wzrokiem z kąta przedpokoju lub za drzwiami spiżarni"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg interwencji",
+        "kroki": [
+          {
+            "tytul": "Przegląd kątów",
+            "opis": "Sprawdzenie zakamarków, szpar za meblami i progów wejściowych przy świetle gromnicy."
+          },
+          {
+            "tytul": "Wymiecenie z izby",
+            "opis": "Symboliczne wymiecenie bytu poza próg brzozową miotłą i obsypanie progu solą warzoną."
+          },
+          {
+            "tytul": "Zamknięcie ścieżki",
+            "opis": "Przekazanie żelaznego gwoździa nad drzwi oraz zaleceń porządkowych na pierwszą dobę."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tekst": "Przed wizytą warto odłożyć na bok rzeczy, które psuły się najczęściej w ostatnim tygodniu. Podczas pracy prosimy o nieużywanie słów „pech” ani „licho” w obecności szeptuchy. Reklamacje rozpatrujemy zgodnie z",
+        "linkReklamacji": "procedurą reklamacyjną"
+      },
+      "powiazane": ["przegnanie-zmory", "wypedzenie-biesa"]
+    }
   },
   {
     "slug": "ochrona-przed-strzyga",
@@ -45,7 +143,39 @@
     "krotkiOpis": "Najpoważniejsze zlecenie w cenniku. Jedziemy we dwie, zawsze z Babką Helą.",
     "opis": "Strzyga to sprawa dla doświadczonych. Interwencja trwa trzy noce, obejmuje zabezpieczenie zwierząt gospodarskich i domowników. Wymagany wywiad i podpisana zgoda.",
     "zawiera": ["Trzy nocne wizyty", "Zabezpieczenie obory i kurnika", "Obecność Babki Heli"],
-    "istoty": ["strzyga"]
+    "istoty": ["strzyga"],
+    "szczegoly": {
+      "opis": "Najpoważniejsze zlecenie w cenniku kancelarii. Jedziemy we dwie, zawsze z Babką Helą. Pełne trzy noce pracy terenowej obejmujące zabezpieczenie domostwa, odnalezienie miejsca spoczynku oraz trwałe zamknięcie powrotu.",
+      "kiedy": {
+        "punkty": [
+          "Nocne drapanie w okiennice i drzwi po północy oraz gwałtowny niepokój psów w zagrodzie",
+          "Ślady krwi lub głębokich zadrapań na belkach poddasza, strychu albo przy starej kapliczce",
+          "Podejrzenie aktywności przy starych kryptach, opuszczonych dworach lub cmentarzach"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg interwencji (3 noce)",
+        "kroki": [
+          {
+            "tytul": "Kordon i rozpoznanie",
+            "opis": "Wyznaczenie strefy bezpieczeństwa wokół budynku i ustalenie kierunku nocnych wędrówek."
+          },
+          {
+            "tytul": "Konfrontacja przed pianiem",
+            "opis": "Zablokowanie powrotu do leża do czasu pierwszego piania koguta pod nadzorem Babki Heli."
+          },
+          {
+            "tytul": "Domknięcie pieczęcią",
+            "opis": "Trwałe zabezpieczenie obejścia, założenie żelaznych kręgów i spisanie protokołu końcowego."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tytul": "Warunki bezpieczeństwa",
+        "tekst": "Na czas trzech nocy interwencji domownicy muszą opuścić obiekt przed zmrokiem lub pozostać w wyznaczonej izbie bez otwierania okien aż do świtu. Zlecenie ma priorytet wyjazdowy w całej Małopolsce i na Podlasiu."
+      },
+      "powiazane": ["wypedzenie-biesa", "ugoda-z-utopcem"]
+    }
   },
   {
     "slug": "ugoda-z-utopcem",
@@ -57,7 +187,39 @@
     "krotkiOpis": "Mediacja nad rzeką. Utopiec zostaje w wodzie, Państwo na brzegu.",
     "opis": "Nie każdą istotę trzeba przeganiać. Z utopcem można się dogadać: ustalamy granice, ofiarę (zwykle chleb i sól) i termin obowiązywania ugody. Spisujemy protokół.",
     "zawiera": ["Rozpoznanie miejsca nad wodą", "Negocjacje przy zmierzchu", "Protokół ugody w dwóch egzemplarzach"],
-    "istoty": ["utopiec", "rusalka"]
+    "istoty": ["utopiec", "rusalka"],
+    "szczegoly": {
+      "opis": "Mediacja nad rzeką, stawem hodowlanym lub prywatnym pomostem. Utopiec zostaje w wodzie, Państwo bezpiecznie na brzegu — bez niszczenia siedliska i z trwałym wyznaczeniem granicy dostępu.",
+      "kiedy": {
+        "punkty": [
+          "Podtapianie pomostów, zrywanie cum łodzi oraz nagłe wiry przy spokojnej tafli wody",
+          "Mokra ścieżka prowadząca od brzegu wprost na podwórko lub pod drzwi gospodarcze",
+          "Planowana budowa przystani, młyna lub stawu rekreacyjnego na terenie o starej historii wodnej"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg mediacji",
+        "kroki": [
+          {
+            "tytul": "Rozpoznanie brzegu",
+            "opis": "Wyznaczenie linii brzegowej, ocena głębokości oraz złożenie wstępnego zapytania nad wodą o zmierzchu."
+          },
+          {
+            "tytul": "Podpisanie ugody",
+            "opis": "Ustalenie godzin dostępu do wody, wręczenie daru wodnego i wbicie dębowych palików granicznych."
+          },
+          {
+            "tytul": "Zasady współżycia",
+            "opis": "Klient otrzymuje pisemny regulamin korzystania z pomostu oraz termin corocznego odnowienia daru."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tekst": "Na 48 godzin przed mediacją prosimy o wstrzymanie prac pogłębiarskich oraz połowów sieciowych. Warunki gwarancji na zawartą ugodę opisuje nasza",
+        "linkReklamacji": "procedura reklamacyjna"
+      },
+      "powiazane": ["porozumienie-z-borowym", "ochrona-przed-strzyga"]
+    }
   },
   {
     "slug": "porozumienie-z-borowym",
@@ -69,7 +231,40 @@
     "krotkiOpis": "Dla grzybiarzy, leśników i tych, którzy ciągle błądzą w tym samym lesie.",
     "opis": "Borowy jest neutralny, ale pamiętliwy. Pomagamy go przeprosić i ustalić zasady wstępu do lasu. W pakiecie mapa ścieżek, którymi lepiej nie chodzić.",
     "zawiera": ["Wyprawa do lasu z szeptuchą", "Przeprosiny i podarek dla borowego", "Mapa bezpiecznych ścieżek"],
-    "istoty": ["borowy"]
+    "istoty": ["borowy"],
+    "szczegoly": {
+      "opis": "Dla grzybiarzy, leśników, właścicieli siedlisk pod lasem oraz wszystkich, którzy ciągle błądzą w tym samym młodniku. Jednodniowa procedura ustalenia bezpiecznego przejścia i poszanowania leśnych granic.",
+      "czas": "1 dzień (w terenie)",
+      "kiedy": {
+        "punkty": [
+          "Wielokrotne wracanie na to samo skrzyżowanie duktów mimo kompasu i oznaczeń",
+          "Nagła cisza w koronach drzew, po której następuje wyraźny śmiech z gęstwiny",
+          "Prace leśne, wycinka wiatrołomów lub wytyczanie nowej ścieżki w starym borze"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg porozumienia",
+        "kroki": [
+          {
+            "tytul": "Wyjście na skraj boru",
+            "opis": "Spotkanie przy pierwszym drzewie granicznym, złożenie chleba bez soli oraz przedstawienie celu wejścia."
+          },
+          {
+            "tytul": "Przejście duktu",
+            "opis": "Wspólne wyznaczenie stałej ścieżki bez zbędnego hałasu i bez uszkadzania starych pniaków."
+          },
+          {
+            "tytul": "Znak przejścia",
+            "opis": "Przekazanie lipowego znaku rozpoznawczego oraz listy dni, w których las należy zostawić w spokoju."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tekst": "Na spotkanie prosimy zabrać zakryte obuwie oraz powstrzymać się od głośnych rozmów i używania gwizdków na terenie lasu. Wszelkie reklamacje lub potrzebę korekty trasy obejmuje",
+        "linkReklamacji": "procedura reklamacyjna"
+      },
+      "powiazane": ["ugoda-z-utopcem", "przepedzenie-licha"]
+    }
   },
   {
     "slug": "mediacja-z-poludnica",
@@ -81,7 +276,39 @@
     "krotkiOpis": "Dla rolników i działkowiczów. Spotkanie tylko w samo południe.",
     "opis": "Południca zadaje zagadki i nie lubi, gdy ktoś pracuje w polu w największy upał. Przygotowujemy klienta do rozmowy i ustalamy godziny pracy w polu.",
     "zawiera": ["Przygotowanie odpowiedzi na zagadki", "Spotkanie w polu w południe", "Grafik prac polowych"],
-    "istoty": ["poludnica"]
+    "istoty": ["poludnica"],
+    "szczegoly": {
+      "opis": "Dla rolników, sadowników i działkowiczów pracujących na otwartych polach. Spotkanie odbywa się wyłącznie w samo południe i pozwala ustalić bezpieczne okna pracy w łanie bez ryzyka porażenia żarem.",
+      "kiedy": {
+        "punkty": [
+          "Nagłe zawroty głowy i chwilowa utrata orientacji na miedzy dokładnie między 12:00 a 13:00",
+          "Widoczne falowanie suchego powietrza oraz biała sylwetka na skraju zboża mimo bezwietrznej pogody",
+          "Planowane żniwa, sianokosy lub prace melioracyjne na gruntach ugorowanych od wielu lat"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg mediacji",
+        "kroki": [
+          {
+            "tytul": "Wyznaczenie miedzy",
+            "opis": "Oględziny skraju pola przed godziną 11:30 i rozłożenie białego płótna w cieniu najbliższej gruszy."
+          },
+          {
+            "tytul": "Rozmowa w południe",
+            "opis": "Złożenie dzbanka chłodnej maślanki i ustalenie godzin obowiązkowej przerwy w pracach polowych."
+          },
+          {
+            "tytul": "Harmonogram żniwny",
+            "opis": "Przekazanie słomianego wianka granicznego oraz pisemnego grafiku bezpiecznych godzin w sezonie."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tekst": "W dniu mediacji między 11:45 a 13:15 wszystkie maszyny rolnicze muszą pozostać wyłączone, a na polu może przebywać wyłącznie właściciel gruntu wraz z pełnomocnikiem kancelarii. Warunki rękojmi opisuje nasza",
+        "linkReklamacji": "procedura reklamacyjna"
+      },
+      "powiazane": ["porozumienie-z-borowym", "wianek-kupalny"]
+    }
   },
   {
     "slug": "abonament-zadowolony-domowik",
@@ -93,7 +320,41 @@
     "krotkiOpis": "Comiesięczna opieka nad dobrym duchem domu. Mleko, okruszki i dobre słowo.",
     "opis": "Domowik przyjazny, jeśli nakarmiony. W abonamencie przypominamy o dokarmianiu, raz na kwartał odwiedzamy dom i łagodzimy nastroje po kłótniach.",
     "zawiera": ["Przypomnienia SMS o dokarmianiu", "Wizyta raz na kwartał", "Interwencja po kłótni domowników"],
-    "istoty": ["domowik"]
+    "istoty": ["domowik"],
+    "szczegoly": {
+      "opis": "Comiesięczna opieka nad dobrym duchem domu. Mleko, świeże okruszki i dobre słowo utrzymują domowika w przychylnym nastroju, a mieszkanie zyskuje spokój oraz ochronę przed drobnym pechem.",
+      "kiedy": {
+        "tytul": "Kiedy zamówić opiekę",
+        "punkty": [
+          "Chcecie Państwo utrzymać dobrą relację z domowikiem podczas częstych wyjazdów służbowych",
+          "Po remoncie kuchni lub wymianie pieca duch ogniska stał się wyraźnie bardziej skryty",
+          "Przeprowadzka do nowego domu i chęć bezpiecznego przeniesienia przychylności starego opiekuna"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg opieki",
+        "kroki": [
+          {
+            "tytul": "Pierwsze poznanie",
+            "opis": "Ustalenie ulubionego kąta przy kuchni oraz dobranie odpowiedniego naczynia na wieczorne dary."
+          },
+          {
+            "tytul": "Miesięczny obchód",
+            "opis": "Regularna wizyta kontrolna, odświeżenie ziół za piecem oraz rozmowa porządkująca nastrój w domu."
+          },
+          {
+            "tytul": "Raport domowy",
+            "opis": "Krótka notatka z zaleceniami na kolejny miesiąc oraz całodobowe wsparcie w razie psot."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tytul": "Warunki abonamentu",
+        "tekst": "Abonament można zawiesić lub zakończyć w dowolnym miesiącu bez okresu wypowiedzenia. Między wizytami prosimy jedynie o zostawianie czystej łyżeczki miodu na pierwszy dzień każdego miesiąca. Ewentualne reklamacje obejmuje",
+        "linkReklamacji": "procedura reklamacyjna"
+      },
+      "powiazane": ["opieka-nad-ubozem", "dobre-stosunki-z-bannikiem"]
+    }
   },
   {
     "slug": "opieka-nad-ubozem",
@@ -105,7 +366,40 @@
     "krotkiOpis": "Skrzat dokarmiany przynosi dobrobyt. Niedokarmiony zabiera go ze sobą.",
     "opis": "Ustalamy jadłospis ubożęcia i harmonogram dokarmiania. Gdy wyjeżdżają Państwo na urlop, karmimy za Państwa.",
     "zawiera": ["Jadłospis dla ubożęcia", "Dokarmianie podczas urlopu", "Raport kwartalny"],
-    "istoty": ["uboze"]
+    "istoty": ["uboze"],
+    "szczegoly": {
+      "opis": "Skrzat dokarmiany przynosi dobrobyt i porządek w rachunkach. Niedokarmiony zabiera go ze sobą — dlatego dbamy o regularność darów, czystość kątów w spiżarni oraz zgodę przy stole.",
+      "kiedy": {
+        "tytul": "Kiedy zamówić opiekę",
+        "punkty": [
+          "Drobne monety znikają z szuflady, a w zamian pojawiają się nieoczekiwane rachunki",
+          "Niewyjaśnione szelesty w spiżarni oraz rozsypana kasza bez śladów gryzoni",
+          "Prowadzenie małego warsztatu, piekarni lub sklepu, w którym tradycja wymaga opieki nad skrzatem"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg opieki",
+        "kroki": [
+          {
+            "tytul": "Spis spiżarni",
+            "opis": "Wyznaczenie stałego miejsca na czwartkowe dary oraz dobór pieczywa i kaszy bez soli."
+          },
+          {
+            "tytul": "Cykliczne dokarmianie",
+            "opis": "Comiesięczne odświeżenie pakietu darów i sprawdzenie przychylności opiekuna dla domowego budżetu."
+          },
+          {
+            "tytul": "Opieka ciągła",
+            "opis": "Zastępstwo na czas urlopów domowników oraz konsultacje przy zmianie wyposażenia kuchni."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tekst": "Ubożę nie znosi marnowania chleba ani kłótni przy stole. Prosimy o nie wyrzucanie resztek w dniu wizyty kontrolnej. Zasady rozliczeń i gwarancji reguluje",
+        "linkReklamacji": "procedura reklamacyjna"
+      },
+      "powiazane": ["abonament-zadowolony-domowik", "amulet-ochronny"]
+    }
   },
   {
     "slug": "dobre-stosunki-z-bannikiem",
@@ -117,7 +411,39 @@
     "krotkiOpis": "Sprawy łazienkowe. Uczymy, kiedy łaźnia należy do bannika.",
     "opis": "Bannik pilnuje łaźni i łazienki. Jedna wizyta wystarcza, żeby ustalić z nim zasady korzystania i godziny, w których lepiej się nie kąpać.",
     "zawiera": ["Wizyta w łazience lub saunie", "Podarunek dla bannika", "Grafik kąpieli"],
-    "istoty": ["bannik"]
+    "istoty": ["bannik"],
+    "szczegoly": {
+      "opis": "Sprawy łazienkowe i saunowe bez oparzeń oraz zatrzaskujących się drzwi. Uczymy domowników, kiedy łaźnia należy do bannika i jak zostawić mu ostatnią parę na noc.",
+      "kiedy": {
+        "punkty": [
+          "Gwałtowne skoki temperatury wody pod prysznicem lub na piecu w bani mimo sprawnych zaworów",
+          "Zaparowane lustra po północy i odgłosy chlapania z pustej łazienki",
+          "Uruchomienie nowej sauny ogrodowej, ruskiej bani albo remont starej łazienki w kamienicy"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg wizyty",
+        "kroki": [
+          {
+            "tytul": "Przegląd łaźni",
+            "opis": "Sprawdzenie odpływów, progów oraz wentylacji w pomieszczeniu kąpielowym lub saunie."
+          },
+          {
+            "tytul": "Ustalenie godzin",
+            "opis": "Złożenie świeżej witki brzozowej oraz czystego mydła i wyznaczenie ciszy kąpielowej po zmroku."
+          },
+          {
+            "tytul": "Zasady dla gości",
+            "opis": "Przekazanie krótkiej tabliczki z regułami korzystania z łaźni dla domowników i gości."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tekst": "Przed przyjazdem prosimy nie używać silnych środków chlorowych w łazience i zostawić czysty ręcznik na ławie. Warunki gwarancji na usługę określa",
+        "linkReklamacji": "procedura reklamacyjna"
+      },
+      "powiazane": ["abonament-zadowolony-domowik", "ugoda-z-utopcem"]
+    }
   },
   {
     "slug": "amulet-ochronny",
@@ -129,7 +455,41 @@
     "krotkiOpis": "Ręcznie wykonany, zaszeptany przy świecy. Do noszenia lub zawieszenia nad drzwiami.",
     "opis": "Amulet z drewna, ziół i lnu, zaszeptany indywidualnie dla właściciela. Działa najlepiej, gdy nikt obcy go nie dotyka.",
     "zawiera": ["Amulet wykonany ręcznie", "Zaszeptanie przy świecy", "Etui lniane"],
-    "istoty": ["zmora", "licho", "bies"]
+    "istoty": ["zmora", "licho", "bies"],
+    "szczegoly": {
+      "opis": "Ręcznie wykonany w pracowni na Podlasiu, zaszeptany przy woskowej świecy. Przeznaczony do codziennego noszenia przy sobie lub zawieszenia bezpośrednio nad drzwiami wejściowymi.",
+      "kiedy": {
+        "tytul": "Kiedy zamówić amulet",
+        "punkty": [
+          "Profilaktyka po zakończonym wypędzeniu biesa, zmory lub licha",
+          "Częste podróże służbowe, noclegi w nieznanych miejscach albo praca w starych budynkach",
+          "Potrzeba trwałej ochrony progu przed nieproszonym urokiem sąsiedzkim"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg wykonania",
+        "kroki": [
+          {
+            "tytul": "Dobór ziół",
+            "opis": "Zestawienie suszonej bylicy, czarciego żebra i kawałka krzemienia pod konkretnego odbiorcę."
+          },
+          {
+            "tytul": "Zaszeptanie",
+            "opis": "Zaszycie woreczka surowym lnem oraz trzykrotne odmówienie formuły przy woskowej świecy."
+          },
+          {
+            "tytul": "Wydanie z metryką",
+            "opis": "Odbiór osobisty w Krakowie lub wysyłka kurierem z instrukcją pierwszego zawieszenia."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tytul": "Sposób użytkowania",
+        "tekst": "Amuletu nie należy prać ani otwierać. Po upływie 12 miesięcy zalecamy odesłanie go do kancelarii w celu wymiany ziół. W razie uszkodzenia przesyłki obowiązuje",
+        "linkReklamacji": "procedura reklamacyjna"
+      },
+      "powiazane": ["wianek-kupalny", "czerwona-wstazka"]
+    }
   },
   {
     "slug": "czerwona-wstazka",
@@ -141,7 +501,41 @@
     "krotkiOpis": "Klasyka gatunku. Chroni przed urokiem i przed mamuną.",
     "opis": "Czerwona wstążka zawiązana na wózku lub łóżeczku. Zawiązuje ją szeptucha z odpowiednim szeptem. Rekomendowana dla rodzin z niemowlętami w pobliżu wody.",
     "zawiera": ["Wstążka z lnu barwionego", "Zawiązanie z szeptem", "Druga wstążka na zapas"],
-    "istoty": ["mamuna"]
+    "istoty": ["mamuna"],
+    "szczegoly": {
+      "opis": "Klasyka gatunku przygotowywana z naturalnej bawełny barwionej marzanną. Zawiązana przy budce wózka lub szczebelku łóżeczka chroni przed tzw. złym okiem oraz przed wizytami mamuny.",
+      "kiedy": {
+        "tytul": "Kiedy zamówić wstążkę",
+        "punkty": [
+          "Pierwsze spacery z noworodkiem oraz liczne odwiedziny gości w pierwszych tygodniach życia",
+          "Niespokojny sen dziecka po wizytach sąsiadów lub po powrocie z zatłoczonych miejsc",
+          "Dom położony w pobliżu podmokłych łąk, trzcinowisk lub starych wierzb"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg przygotowania",
+        "kroki": [
+          {
+            "tytul": "Przycięcie tasiemki",
+            "opis": "Odmierzenie bezpiecznej długości z naturalnej tkaniny bez sztucznych barwników."
+          },
+          {
+            "tytul": "Węzeł ochronny",
+            "opis": "Zawiązanie potrójnego węzła i krótkie odszeptanie imienia dziecka przed wydaniem."
+          },
+          {
+            "tytul": "Wydanie od ręki",
+            "opis": "Gotowa wstążka w kopercie z instrukcją mocowania poza zasięgiem rączek niemowlęcia."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tytul": "Bezpieczeństwo i zasady",
+        "tekst": "Wstążkę mocujemy wyłącznie do zewnętrznej ramy wózka lub budki — nigdy bezpośrednio na rączce dziecka. Gdy tasiemka się rozwiąże lub zgubi, oznacza to spełnienie zadania i należy zawiązać nową. Zasady wymiany opisuje",
+        "linkReklamacji": "procedura reklamacyjna"
+      },
+      "powiazane": ["amulet-ochronny", "wianek-kupalny"]
+    }
   },
   {
     "slug": "wianek-kupalny",
@@ -153,6 +547,40 @@
     "krotkiOpis": "Z bylicy, dziurawca i ruty. Zawieszony nad progiem chroni cały rok.",
     "opis": "Wianek wity ręcznie z ziół zbieranych w Noc Kupały. Po roku należy go spalić, a popiół rozsypać na granicy działki.",
     "zawiera": ["Wianek z siedmiu ziół", "Instrukcja zawieszenia", "Przypomnienie o wymianie za rok"],
-    "istoty": ["rusalka", "poludnica"]
+    "istoty": ["rusalka", "poludnica"],
+    "szczegoly": {
+      "opis": "Spleciony ręcznie z bylicy, dziurawca i ruty z podlaskich łąk. Zawieszony nad progiem wejściowym domu lub mieszkania chroni domowników przez pełny rok od chwili powieszenia.",
+      "kiedy": {
+        "tytul": "Kiedy zamówić wianek",
+        "punkty": [
+          "Wprowadzenie się do nowego domu lub mieszkania i chęć zamknięcia progu przed nieproszoną energią",
+          "Okres przesilenia letniego lub Dziadów, kiedy granica między światami staje się cieńsza",
+          "Domknięcie progu jako kontynuacja gwarancji po przegnaniu licha lub zmory"
+        ]
+      },
+      "przebieg": {
+        "tytul": "Przebieg wykonania",
+        "kroki": [
+          {
+            "tytul": "Zbiór i suszenie",
+            "opis": "Przygotowanie ziół ciętych w odpowiedniej kwadrze księżyca oraz związanie lnianym sznurkiem."
+          },
+          {
+            "tytul": "Okadzanie wianka",
+            "opis": "Zabezpieczenie splotu dymem z jałowca i woskową kroplą zamykającą krąg ochronny."
+          },
+          {
+            "tytul": "Zawieszenie nad progiem",
+            "opis": "Dostawa w pudełku ochronnym wraz z dokładną instrukcją montażu po wewnętrznej stronie drzwi."
+          }
+        ]
+      },
+      "przygotowanie": {
+        "tytul": "Sposób montażu",
+        "tekst": "Wianek wieszamy po wewnętrznej stronie drzwi wejściowych na wysokości powyżej oczu. Po upływie roku stary wianek należy spalić w bezpiecznym miejscu i zastąpić świeżym. Zasady reklamacji reguluje",
+        "linkReklamacji": "procedura reklamacyjna"
+      },
+      "powiazane": ["amulet-ochronny", "przepedzenie-licha"]
+    }
   }
 ]

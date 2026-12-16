@@ -1,0 +1,102 @@
+/* Kroki przebiegu usługi: 1 kolumna na telefonie, 3 od tabletu */
+.steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  background: var(--color-slate-panel);
+  border: 1px solid var(--color-hairline);
+  transition: border-color 0.3s, transform 0.3s;
+}
+
+/* Po najechaniu ramka robi się mosiężna, a karta lekko unosi */
+.step:hover {
+  border-color: var(--color-brass);
+  transform: translateY(-2px);
+}
+
+/* Górny pasek: numer – linia – strzałka */
+.marker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.25rem;
+}
+
+.number {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--color-obsidian);
+  border: 1px solid var(--color-brass);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-bone);
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: var(--color-hairline);
+  transition: background-color 0.3s;
+}
+
+.step:hover .line {
+  background: rgba(158, 133, 91, 0.6); /* mosiądz z przezroczystością */
+}
+
+.arrow {
+  flex-shrink: 0;
+  font-size: 1rem;
+  color: var(--color-brass);
+}
+
+/* Ostatni krok: zamiast strzałki mały kwadrat */
+.end {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--color-brass);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-bone);
+}
+
+.text {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-bone-muted);
+  text-wrap: pretty;
+}
+
+@media (min-width: 768px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,77 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* cena i przycisk zawsze na dole karty */
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--color-slate-panel);
+  border: 1px solid var(--color-hairline);
+  transition: border-color 0.2s;
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--color-brass);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-bone);
+}
+
+.description {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-bone-muted);
+  text-wrap: pretty;
+}
+
+/* Cena po lewej, przycisk po prawej, cienka linia nad nimi */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-hairline);
+}
+
+.price {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-bone);
+}
+
+/* :hover też – inaczej globalne a:hover zmieniłoby kolor tekstu */
+.button,
+.button:hover {
+  padding: 0.375rem 0.75rem;
+  background: var(--color-obsidian);
+  color: var(--color-bone);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+
+.button {
+  border: 1px solid var(--color-hairline);
+}
+
+.button:hover {
+  border: 1px solid var(--color-brass);
+}
