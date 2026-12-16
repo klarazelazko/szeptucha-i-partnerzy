@@ -121,16 +121,12 @@ export default function ReportSightingPage() {
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return; // są błędy – zostajemy na formularzu
 
-    // Tu w prawdziwej aplikacji wysłalibyśmy dane na serwer (np. fetch POST)
-    // i dostali od niego numer sprawy. Na potrzeby projektu losujemy go sami.
-    const year = new Date().getFullYear();
-    const number = Math.floor(100 + Math.random() * 900); // losowa liczba 100–999
+    // Tu w prawdziwej aplikacji wysłalibyśmy dane na serwer (np. fetch POST).
 
     // Przejście na stronę potwierdzenia. `state` to dane „doczepione” do przejścia –
     // nie widać ich w adresie, strona potwierdzenia odczyta je przez useLocation().
     navigate('/zgloszenie/potwierdzenie', {
       state: {
-        caseNumber: `SP-${year}/${number}`,
         serviceName: estimate.serviceName,
         urgencyLabel: findOption(URGENCY_OPTIONS, form.urgency).shortLabel,
         regionLabel: findOption(REGION_OPTIONS, form.region).shortLabel,
