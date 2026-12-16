@@ -4,7 +4,6 @@
  * i tylko je wyświetla, nie ma własnego stanu.
  */
 import { Link } from 'react-router-dom';
-import Icon from '../../components/ui/Icon.jsx';
 import LevelMeter from '../../components/LevelMeter.jsx';
 import { formatPrice } from '../../utils/format.js';
 import styles from './ServiceCard.module.css';
@@ -14,12 +13,17 @@ export default function ServiceCard({ service }) {
     <article className={styles.card}>
       {/* Górna część: nazwa i opis */}
       <div className={styles.body}>
-        <h3 className={styles.title}>{service.nazwa}</h3>
+        <h3 className={styles.title}>
+          {/* Link rozciągnięty na całą kartę (przez ::after w CSS) – cała karta jest klikalna */}
+          <Link to={`/oferta/${service.slug}`} className={styles.link}>
+            {service.nazwa}
+          </Link>
+        </h3>
 
         <p className={styles.description}>{service.krotkiOpis}</p>
       </div>
 
-      {/* Dolna część „przyklejona” do dołu karty: czas, trudność, cena i przycisk */}
+      {/* Dolna część „przyklejona” do dołu karty: czas, trudność i cena */}
       <div className={styles.footer}>
         <dl className={styles.meta}>
           <div>
@@ -34,18 +38,7 @@ export default function ServiceCard({ service }) {
           </div>
         </dl>
 
-        <div className={styles.priceRow}>
-          <p className={styles.price}>od {formatPrice(service.cenaBazowa)}</p>
-          {/* aria-label – czytnik ekranu usłyszy, której usługi dotyczy przycisk */}
-          <Link
-            to={`/oferta/${service.slug}`}
-            className={styles.detailsButton}
-            aria-label={`Szczegóły usługi: ${service.nazwa}`}
-          >
-            Szczegóły
-            <Icon name="arrowForward" className={styles.arrow} />
-          </Link>
-        </div>
+        <p className={styles.price}>od {formatPrice(service.cenaBazowa)}</p>
       </div>
     </article>
   );
