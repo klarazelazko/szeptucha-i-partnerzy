@@ -7,7 +7,7 @@ import ProcedureSteps from './ProcedureSteps.jsx';
 import RelatedServiceCard from './RelatedServiceCard.jsx';
 import services from '../../data/services.json';
 import { SERVICE_CATEGORIES } from '../../data/dictionaries.js';
-import { formatPrice } from '../../utils/format.js';
+import { formatPrice } from '../../utils/utils.js';
 import styles from './ServiceDetailsPage.module.css';
 
 // SZCZEGOLY USLUGI /oferta/:slug – JEDEN KOMPONENT DLA WSZYSTKICH USLUG

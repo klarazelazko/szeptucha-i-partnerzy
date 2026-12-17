@@ -18,7 +18,7 @@ import {
   REGION_OPTIONS,
   findOption,
 } from '../../../data/reportForm.js';
-import { formatPrice } from '../../../utils/format.js';
+import { formatPrice } from '../../../utils/utils.js';
 
 import controls from '../../../components/form/controls.module.css';
 import styles from './ReportSightingPage.module.css';

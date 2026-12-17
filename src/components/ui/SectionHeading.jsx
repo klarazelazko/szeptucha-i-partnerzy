@@ -1,4 +1,4 @@
-import { cx } from '../../utils/classNames.js';
+import { cx } from '../../utils/utils.js';
 import styles from './SectionHeading.module.css';
 
 // NAGLOWEK SEKCJI: TYTUL + OPCJONALNY OPIS; size: 'sm' | 'md' | 'lg', align: 'left' | 'center'

@@ -1,4 +1,4 @@
-import { cx } from '../../utils/classNames.js';
+import { cx } from '../../utils/utils.js';
 import styles from './Section.module.css';
 
 // RAMA SEKCJI: ODSTEPY, TLO, KONTENER

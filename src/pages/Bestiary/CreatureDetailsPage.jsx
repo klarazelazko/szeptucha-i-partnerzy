@@ -8,7 +8,7 @@ import CharacterBadge from './CharacterBadge.jsx';
 import creatures from '../../data/creatures.json';
 import services from '../../data/services.json';
 import { CREATURE_TYPES } from '../../data/dictionaries.js';
-import { capitalize } from '../../utils/format.js';
+import { capitalize } from '../../utils/utils.js';
 import styles from './CreatureDetailsPage.module.css';
 
 // KARTA ISTOTY /bestiariusz/:slug – JEDEN KOMPONENT DLA WSZYSTKICH ISTOT (slug Z useParams)
