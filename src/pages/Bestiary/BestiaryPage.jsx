@@ -47,6 +47,20 @@ export default function BestiaryPage() {
     setSearchParams(next, { replace: true });
   }
 
+  // szukanie dopiero po Enterze, nie przy kazdej literze
+  function handleSearch(event) {
+    event.preventDefault(); // formularz nie przeladowuje strony
+    const text = new FormData(event.currentTarget).get('q').trim();
+    const next = new URLSearchParams(searchParams);
+    if (text) {
+      next.set('q', text);
+    } else {
+      next.delete('q');
+    }
+    // bez replace: nowy wpis w historii, „wstecz” wraca do poprzedniej listy (tez z 404)
+    setSearchParams(next);
+  }
+
   function resetFilters() {
     setSearchParams({}, { replace: true });
   }
@@ -96,20 +110,22 @@ export default function BestiaryPage() {
               </button>
             </div>
 
-            <div className={`${styles.field} ${styles.filterGroup}`}>
+            {/* FORMULARZ: ENTER WYSYLA FRAZE DO ADRESU (?q=); PISANIE NIC NIE ZMIENIA */}
+            <form className={`${styles.field} ${styles.filterGroup}`} onSubmit={handleSearch} role="search">
               <label htmlFor="q" className={styles.fieldLabel}>
                 Nazwa lub objaw
               </label>
-              {/* type="search": przycisk „×” do czyszczenia */}
+              {/* defaultValue: pole niekontrolowane; key={query} odswieza je po „Resetuj” i „wstecz” */}
               <input
+                key={query}
                 id="q"
+                name="q"
                 type="search"
                 className={styles.input}
-                placeholder="np. mokre ślady, pech…"
-                value={query}
-                onChange={(e) => updateParam('q', e.target.value)}
+                placeholder="np. mokre ślady, pech… i Enter"
+                defaultValue={query}
               />
-            </div>
+            </form>
 
             <div className={styles.filterGroup}>
               <FilterChips
