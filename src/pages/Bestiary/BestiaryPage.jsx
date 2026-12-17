@@ -4,8 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader.jsx';
 import FilterChips from '../../components/FilterChips.jsx';
 import SortSelect from '../../components/SortSelect.jsx';
-import EmptyState from '../../components/EmptyState.jsx';
-import ButtonLink from '../../components/ui/ButtonLink.jsx';
+import NotFoundPage from '../NotFound/NotFoundPage.jsx';
 import CreatureCard from './CreatureCard.jsx';
 import creatures from '../../data/creatures.json';
 import { CREATURE_TYPES, CREATURE_CHARACTERS } from '../../data/dictionaries.js';
@@ -78,6 +77,11 @@ export default function BestiaryPage() {
     ).length,
   }));
 
+  // brak wynikow → strona 404
+  if (visibleCreatures.length === 0) {
+    return <NotFoundPage />;
+  }
+
   return (
     <>
       <PageHeader title="Bestiariusz" />
@@ -139,22 +143,13 @@ export default function BestiaryPage() {
               />
             </div>
 
-            {visibleCreatures.length > 0 ? (
-              <ul className={styles.grid} aria-label="Lista istot">
-                {visibleCreatures.map((creature) => (
-                  <li key={creature.slug}>
-                    <CreatureCard creature={creature} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <EmptyState title="Nie znamy takiej istoty">
-                <p>
-                  Może to coś nowego? Opisz objawy w zgłoszeniu, a Babka Hela sprawdzi to osobiście.
-                </p>
-                <ButtonLink to="/zgloszenie">Zgłoś zjawisko</ButtonLink>
-              </EmptyState>
-            )}
+            <ul className={styles.grid} aria-label="Lista istot">
+              {visibleCreatures.map((creature) => (
+                <li key={creature.slug}>
+                  <CreatureCard creature={creature} />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
