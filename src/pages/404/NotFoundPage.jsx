@@ -1,7 +1,7 @@
 import { useRouteError } from 'react-router-dom';
 
 import ButtonLink from '../../components/ui/ButtonLink.jsx';
-import { CONTACT } from '../../config/navigation.js';
+import { CONTACT } from '../../nav/navigation.js';
 import styles from './NotFoundPage.module.css';
 
 // STRONA 404, DWA UZYCIA W ROUTERZE:
@@ -40,7 +40,7 @@ export default function NotFoundPage() {
           </ButtonLink>
         </section>
 
-        {/* numer z config/navigation.js */}
+        {/* numer z nav/navigation.js */}
         <p className={styles.hotline}>
           Pilna sprawa w terenie? Linia dyżurna:{' '}
           <a href={CONTACT.hotlineHref} className={styles.phone}>

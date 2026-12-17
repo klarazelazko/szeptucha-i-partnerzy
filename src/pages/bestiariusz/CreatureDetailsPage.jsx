@@ -2,13 +2,13 @@ import { Link, useParams } from 'react-router-dom';
 
 import ButtonLink from '../../components/ui/ButtonLink.jsx';
 import LevelMeter from '../../components/LevelMeter.jsx';
-import NotFoundPage from '../NotFound/NotFoundPage.jsx';
+import NotFoundPage from '../404/NotFoundPage.jsx';
 import CreatureCard from './CreatureCard.jsx';
 import CharacterBadge from './CharacterBadge.jsx';
 import creatures from '../../data/creatures.json';
 import services from '../../data/services.json';
 import { CREATURE_TYPES } from '../../data/dictionaries.js';
-import { capitalize } from '../../utils/utils.js';
+import { capitalize } from '../../helpers/utils.js';
 import styles from './CreatureDetailsPage.module.css';
 
 // KARTA ISTOTY /bestiariusz/:slug – JEDEN KOMPONENT DLA WSZYSTKICH ISTOT (slug Z useParams)

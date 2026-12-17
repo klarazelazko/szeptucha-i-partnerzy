@@ -5,7 +5,7 @@ import MobileNav from './header/MobileNav.jsx';
 import LanguageSwitch from './header/LanguageSwitch.jsx';
 import ButtonLink from '../components/ui/ButtonLink.jsx';
 import IconButton from '../components/ui/IconButton.jsx';
-import { PRIMARY_CTA } from '../config/navigation.js';
+import { PRIMARY_CTA } from '../nav/navigation.js';
 import styles from './Header.module.css';
 
 // NAGLOWEK PRZYKLEJONY U GORY: LOGO, MENU, JEZYK, CTA, BURGER (MENU MOBILNE)

@@ -1,4 +1,4 @@
-import { cx, formatPrice, formatSeats, splitDate } from '../../../utils/utils.js';
+import { cx, formatPrice, formatSeats, splitDate } from '../../../helpers/utils.js';
 import styles from './SessionCard.module.css';
 
 // KARTA ZJAZDU; BEZ STANU – `selected` DAJE RODZIC, onSelect(id) GO INFORMUJE

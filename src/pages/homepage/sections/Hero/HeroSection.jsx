@@ -4,7 +4,7 @@ import heroStats from '../../../../data/home/heroStats.json';
 import styles from './HeroSection.module.css';
 
 // HERO: ZDJECIE W TLE, HASLO, DWA PRZYCISKI, LICZNIKI
-// PLIKI Z public/ SA DOSTEPNE OD "/", NP. /images/hero.png
+// PLIKI Z assets/ SA DOSTEPNE OD "/", NP. /images/hero.png
 export default function HeroSection() {
   // brak pliku → chowamy <img> zamiast ikonki zepsutego obrazka
   const hideBrokenImage = (event) => {

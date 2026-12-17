@@ -1,7 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import NavDropdown from './NavDropdown.jsx';
-import { CLIENT_NAV, MAIN_NAV } from '../../config/navigation.js';
-import { cx } from '../../utils/utils.js';
+import { CLIENT_NAV, MAIN_NAV } from '../../nav/navigation.js';
+import { cx } from '../../helpers/utils.js';
 import styles from './MainNav.module.css';
 
 // MENU GLOWNE NA DESKTOPIE (OD 1024 PX)

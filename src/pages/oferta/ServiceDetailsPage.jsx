@@ -2,12 +2,12 @@ import { Link, useParams } from 'react-router-dom';
 
 import ButtonLink from '../../components/ui/ButtonLink.jsx';
 import LevelMeter from '../../components/LevelMeter.jsx';
-import NotFoundPage from '../NotFound/NotFoundPage.jsx';
+import NotFoundPage from '../404/NotFoundPage.jsx';
 import ProcedureSteps from './ProcedureSteps.jsx';
 import RelatedServiceCard from './RelatedServiceCard.jsx';
 import services from '../../data/services.json';
 import { SERVICE_CATEGORIES } from '../../data/dictionaries.js';
-import { formatPrice } from '../../utils/utils.js';
+import { formatPrice } from '../../helpers/utils.js';
 import styles from './ServiceDetailsPage.module.css';
 
 // SZCZEGOLY USLUGI /oferta/:slug – JEDEN KOMPONENT DLA WSZYSTKICH USLUG

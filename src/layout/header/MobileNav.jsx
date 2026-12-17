@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { CLIENT_NAV, MAIN_NAV } from '../../config/navigation.js';
+import { CLIENT_NAV, MAIN_NAV } from '../../nav/navigation.js';
 import styles from './MobileNav.module.css';
 
 // MENU MOBILNE (PONIZEJ 1024 PX); onNavigate ZAMYKA JE PO KLIKNIECIU

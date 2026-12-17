@@ -3,10 +3,10 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import PageHeader from '../../../components/PageHeader.jsx';
 import Icon from '../../../components/ui/Icon.jsx';
-import FormSection from '../../../components/form/FormSection.jsx';
-import Field from '../../../components/form/Field.jsx';
-import ChoiceCard from '../../../components/form/ChoiceCard.jsx';
-import CheckboxTile from '../../../components/form/CheckboxTile.jsx';
+import FormSection from '../../../components/formularze/FormSection.jsx';
+import Field from '../../../components/formularze/Field.jsx';
+import ChoiceCard from '../../../components/formularze/ChoiceCard.jsx';
+import CheckboxTile from '../../../components/formularze/CheckboxTile.jsx';
 import EstimateCard from './EstimateCard.jsx';
 
 import creatures from '../../../data/creatures.json';
@@ -18,9 +18,9 @@ import {
   REGION_OPTIONS,
   findOption,
 } from '../../../data/reportForm.js';
-import { formatPrice } from '../../../utils/utils.js';
+import { formatPrice } from '../../../helpers/utils.js';
 
-import controls from '../../../components/form/controls.module.css';
+import controls from '../../../components/formularze/controls.module.css';
 import styles from './ReportSightingPage.module.css';
 
 // FORMULARZ /zgloszenie: USLUGA → OBJAWY → WYJAZD I KONTAKT; PO PRAWEJ KOSZTORYS

@@ -1,5 +1,5 @@
 import Icon from './Icon.jsx';
-import { cx } from '../../utils/utils.js';
+import { cx } from '../../helpers/utils.js';
 import styles from './IconButton.module.css';
 
 // PRZYCISK Z SAMA IKONA (STRZALKI, BURGER); LABEL WYMAGANY → aria-label

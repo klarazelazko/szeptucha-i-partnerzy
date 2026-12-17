@@ -1,12 +1,12 @@
 import { useState } from 'react';
 
-import Field from '../../../components/form/Field.jsx';
+import Field from '../../../components/formularze/Field.jsx';
 import Icon from '../../../components/ui/Icon.jsx';
 import sessions from '../../../data/schoolSessions.json';
 import { EXPERIENCE_OPTIONS } from '../../../data/schoolForm.js';
-import { formatPrice, splitDate } from '../../../utils/utils.js';
+import { formatPrice, splitDate } from '../../../helpers/utils.js';
 
-import controls from '../../../components/form/controls.module.css';
+import controls from '../../../components/formularze/controls.module.css';
 import styles from './SignupForm.module.css';
 
 // FORMULARZ ZAPISU NA ZJAZD

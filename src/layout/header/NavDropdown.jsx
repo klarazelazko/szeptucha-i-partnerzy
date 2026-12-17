@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { cx } from '../../utils/utils.js';
+import { cx } from '../../helpers/utils.js';
 import navStyles from './MainNav.module.css';
 import styles from './NavDropdown.module.css';
 
