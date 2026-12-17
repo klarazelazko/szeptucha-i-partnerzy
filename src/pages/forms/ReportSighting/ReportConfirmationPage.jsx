@@ -1,12 +1,13 @@
-import { Navigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 
 import ButtonLink from '../../../components/ui/ButtonLink.jsx';
+import NotFoundPage from '../../NotFound/NotFoundPage.jsx';
 import { formatPrice } from '../../../utils/format.js';
 import styles from './ReportConfirmationPage.module.css';
 
 // POTWIERDZENIE /zgloszenie/potwierdzenie
 // DANE PRZYCHODZA Z navigate(..., { state }) W FORMULARZU, CZYTAMY JE PRZEZ useLocation().state
-// WEJSCIE Z PALCA (BRAK state) → <Navigate> WRACA DO FORMULARZA
+// WEJSCIE Z PALCA (BRAK state) → STRONA 404
 
 // STALE TEKSTY KROKOW
 const NEXT_STEPS = [
@@ -18,9 +19,9 @@ const NEXT_STEPS = [
 export default function ReportConfirmationPage() {
   const { state: report } = useLocation(); // state zmienione na nazwe report
 
-  // replace: „wstecz” nie wraca na pusty ekran
+  // brak danych z formularza → nie ma czego pokazac
   if (!report) {
-    return <Navigate to="/zgloszenie" replace />;
+    return <NotFoundPage />;
   }
 
   // tablica → jeden .map() zamiast 4 razy ten sam JSX

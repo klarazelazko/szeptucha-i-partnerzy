@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import ButtonLink from '../../components/ui/ButtonLink.jsx';
 import LevelMeter from '../../components/LevelMeter.jsx';
-import EmptyState from '../../components/EmptyState.jsx';
+import NotFoundPage from '../NotFound/NotFoundPage.jsx';
 import CreatureCard from './CreatureCard.jsx';
 import CharacterBadge from './CharacterBadge.jsx';
 import creatures from '../../data/creatures.json';
@@ -21,18 +21,9 @@ export default function CreatureDetailsPage() {
   const { slug } = useParams(); // :slug z router.jsx
   const creature = creatures.find((c) => c.slug === slug);
 
-  // zly slug → komunikat
+  // zly slug (np. /bestiariusz/smok) → strona 404
   if (!creature) {
-    return (
-      <div className={styles.page}>
-        <EmptyState headingLevel={1} title="Tej istoty nie ma w bestiariuszu">
-          <p>Albo jeszcze jej nie opisaliśmy, albo bardzo dobrze się ukrywa.</p>
-          <ButtonLink to="/bestiariusz" variant="outline">
-            Wróć do bestiariusza
-          </ButtonLink>
-        </EmptyState>
-      </div>
-    );
+    return <NotFoundPage />;
   }
 
   const service = services.find((s) => s.slug === creature.usluga);
