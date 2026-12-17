@@ -56,7 +56,7 @@ const router = createBrowserRouter([
       
       { path: 'szkola', element: <SchoolSignupPage />, handle: { crumb: 'Szkoła Szeptania' } },
 
-      { path: '*', element: <NotFoundPage />, handle: { dark: true } },//jak error to niech wyswietli 404
+      { path: '*', element: <NotFoundPage /> },//jak error to niech wyswietli 404
     ],
   },
 ]);

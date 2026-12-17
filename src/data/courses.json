@@ -1,6 +1,0 @@
-[
-  { "slug": "zielarstwo-ochronne", "nazwa": "Zielarstwo ochronne", "poziom": "podstawowy", "terminy": ["2027-01-16", "2027-03-06"], "cena": 390, "limitMiejsc": 12, "prowadzacy": "pani-marianna" },
-  { "slug": "rozpoznawanie-istot", "nazwa": "Rozpoznawanie istot dla początkujących", "poziom": "podstawowy", "terminy": ["2027-01-23", "2027-02-20"], "cena": 450, "limitMiejsc": 16, "prowadzacy": "zosia" },
-  { "slug": "wicie-wiankow", "nazwa": "Wicie wianków na Kupałę", "poziom": "podstawowy", "terminy": ["2027-06-12", "2027-06-19"], "cena": 180, "limitMiejsc": 20, "prowadzacy": "pani-marianna" },
-  { "slug": "szeptanie-zaawansowane", "nazwa": "Szeptanie zaawansowane", "poziom": "zaawansowany", "terminy": ["2027-02-06"], "cena": 1200, "limitMiejsc": 6, "prowadzacy": "babka-hela" }
-]

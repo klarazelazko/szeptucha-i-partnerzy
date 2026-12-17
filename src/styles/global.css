@@ -1,29 +1,10 @@
 /* STYLE GLOBALNE. KOLORY W ZMIENNYCH CSS (var(--nazwa)) – ZMIANA W JEDNYM MIEJSCU.
    LADUJE SIE PO MODULACH: W KLASACH GLOBALNYCH NIE UZYWAC SKROTOW padding/margin */
 :root {
-  /* jasna paleta (stare widoki) */
-  --color-linen: #f4eee2;
-  --color-ivory: #fbf8f1;
-  --color-forest: #1f3b2d;
-  --color-forest-light: #2f5a44;
-  --color-thread: #b3261e;
-  --color-thread-dark: #8c1c16;
-  --color-wax: #e8c77a;
-  --color-wax-dark: #c79f45;
-
-  --color-text: #2a2520;
-  --color-muted: #6b6258;
-  --color-border: #ddd2bf;
-
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --radius: 10px;
-  --shadow: 0 2px 10px rgba(42, 37, 32, 0.08);
-  --shadow-hover: 0 8px 24px rgba(42, 37, 32, 0.14);
-  --max-width: 1180px;
-
-  /* ciemna paleta (glowny wyglad) */
+  /* PALETA */
   --color-obsidian: #141513;      /* tlo strony */
   --color-slate-panel: #20221e;   /* tlo kart i paneli */
   --color-bone: #f2ece1;          /* glowny jasny tekst */
@@ -48,8 +29,8 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.6;
-  color: var(--color-text);
-  background-color: var(--color-linen);
+  color: var(--color-bone);
+  background-color: var(--color-obsidian);
 }
 
 h1,
@@ -57,7 +38,7 @@ h2,
 h3,
 h4 {
   font-family: var(--font-serif);
-  color: var(--color-forest);
+  color: var(--color-bone);
   line-height: 1.15;
   margin: 0 0 0.5em;
 }
@@ -69,23 +50,16 @@ h3 { font-size: 1.45rem; }
 p { margin: 0 0 1em; }
 
 a {
-  color: var(--color-forest-light);
+  color: var(--color-bone);
 }
 
 a:hover {
-  color: var(--color-thread);
+  color: var(--color-brass);
 }
 
 img {
   max-width: 100%;
   display: block;
-}
-
-.container {
-  width: 100%;
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding: 0 1.25rem;
 }
 
 /* TYLKO padding-left/right: SKROT „padding” NADPISALBY ODSTEPY Z MODULOW */
@@ -107,7 +81,7 @@ img {
 
 /* OBWODKA PRZY NAWIGACJI KLAWIATURA */
 :focus-visible {
-  outline: 3px solid var(--color-wax-dark);
+  outline: 3px solid var(--color-brass);
   outline-offset: 2px;
 }
 

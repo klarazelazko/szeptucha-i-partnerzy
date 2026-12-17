@@ -143,7 +143,7 @@ export default function ServicesPage() {
                 ))}
               </ul>
             ) : (
-              <EmptyState tone="dark" title="Nic tu nie straszy">
+              <EmptyState title="Nic tu nie straszy">
                 <p>Żadna usługa nie pasuje do filtrów. Spróbuj podnieść limit ceny.</p>
                 <button type="button" className={styles.outlineButton} onClick={resetFilters}>
                   Pokaż całą ofertę

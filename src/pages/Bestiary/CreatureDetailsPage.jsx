@@ -25,7 +25,7 @@ export default function CreatureDetailsPage() {
   if (!creature) {
     return (
       <div className={styles.page}>
-        <EmptyState tone="dark" headingLevel={1} title="Tej istoty nie ma w bestiariuszu">
+        <EmptyState headingLevel={1} title="Tej istoty nie ma w bestiariuszu">
           <p>Albo jeszcze jej nie opisaliśmy, albo bardzo dobrze się ukrywa.</p>
           <ButtonLink to="/bestiariusz" variant="outline">
             Wróć do bestiariusza

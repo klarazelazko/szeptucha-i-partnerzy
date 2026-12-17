@@ -148,7 +148,7 @@ export default function BestiaryPage() {
                 ))}
               </ul>
             ) : (
-              <EmptyState tone="dark" title="Nie znamy takiej istoty">
+              <EmptyState title="Nie znamy takiej istoty">
                 <p>
                   Może to coś nowego? Opisz objawy w zgłoszeniu, a Babka Hela sprawdzi to osobiście.
                 </p>
