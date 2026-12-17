@@ -26,7 +26,7 @@ export default function ServiceDetailsPage() {
   if (!service) {
     return (
       <div className={styles.page}>
-        <EmptyState tone="dark" headingLevel={1} title="Takiej usługi nie mamy w ofercie">
+        <EmptyState headingLevel={1} title="Takiej usługi nie mamy w ofercie">
           <p>Smokami też się nie zajmujemy. W Krakowie to od wieków działka szewców.</p>
           <ButtonLink to="/oferta" variant="outline">
             Wróć do oferty

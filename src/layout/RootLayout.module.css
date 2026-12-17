@@ -6,15 +6,7 @@
   background: var(--color-obsidian);
 }
 
-/* JASNE WIDOKI */
 .main {
-  flex: 1;
-  padding: 2.5rem 0 4rem;
-  background: var(--color-linen);
-}
-
-/* CIEMNE WIDOKI (LISTA W RootLayout.jsx) */
-.mainDark {
   flex: 1;
   background: var(--color-obsidian);
 }

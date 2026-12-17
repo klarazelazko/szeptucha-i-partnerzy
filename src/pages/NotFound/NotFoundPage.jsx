@@ -5,7 +5,7 @@ import { CONTACT } from '../../config/navigation.js';
 import styles from './NotFoundPage.module.css';
 
 // STRONA 404, DWA UZYCIA W ROUTERZE:
-// - TRASA "*": W LAYOUCIE, CIEMNE TLO PRZEZ handle.dark
+// - TRASA "*": W LAYOUCIE
 // - errorElement: BEZ LAYOUTU, WIEC TLO MALUJE SAMA STRONA; TYLKO TU useRouteError ZWRACA BLAD
 export default function NotFoundPage() {
   const error = useRouteError();

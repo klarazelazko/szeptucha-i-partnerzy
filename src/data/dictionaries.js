@@ -22,5 +22,3 @@ export const CREATURE_CHARACTERS = {
   przyjazna: 'Przyjazna',
 };
 
-// INDEKS = POZIOM 1–5 (0 PUSTY)
-export const DIFFICULTY_LABELS = ['', 'bardzo łatwa', 'łatwa', 'średnia', 'trudna', 'ekstremalna'];
