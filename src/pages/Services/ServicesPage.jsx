@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader.jsx';
 import FilterChips from '../../components/FilterChips.jsx';
 import SortSelect from '../../components/SortSelect.jsx';
-import EmptyState from '../../components/EmptyState.jsx';
+import NotFoundPage from '../NotFound/NotFoundPage.jsx';
 import ServiceCard from './ServiceCard.jsx';
 import services from '../../data/services.json';
 import { SERVICE_CATEGORIES } from '../../data/dictionaries.js';
@@ -66,6 +66,11 @@ export default function ServicesPage() {
     label: info.label,
     count: services.filter((s) => s.kategoria === value && s.cenaBazowa <= maxPrice).length,
   }));
+
+  // brak wynikow → strona 404
+  if (visibleServices.length === 0) {
+    return <NotFoundPage />;
+  }
 
   return (
     <>
@@ -134,22 +139,13 @@ export default function ServicesPage() {
               />
             </div>
 
-            {visibleServices.length > 0 ? (
-              <ul className={styles.grid} aria-label="Lista usług">
-                {visibleServices.map((service) => (
-                  <li key={service.slug}>
-                    <ServiceCard service={service} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <EmptyState title="Nic tu nie straszy">
-                <p>Żadna usługa nie pasuje do filtrów. Spróbuj podnieść limit ceny.</p>
-                <button type="button" className={styles.outlineButton} onClick={resetFilters}>
-                  Pokaż całą ofertę
-                </button>
-              </EmptyState>
-            )}
+            <ul className={styles.grid} aria-label="Lista usług">
+              {visibleServices.map((service) => (
+                <li key={service.slug}>
+                  <ServiceCard service={service} />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

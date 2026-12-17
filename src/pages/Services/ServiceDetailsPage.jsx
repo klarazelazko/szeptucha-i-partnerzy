@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 
 import ButtonLink from '../../components/ui/ButtonLink.jsx';
 import LevelMeter from '../../components/LevelMeter.jsx';
-import EmptyState from '../../components/EmptyState.jsx';
+import NotFoundPage from '../NotFound/NotFoundPage.jsx';
 import ProcedureSteps from './ProcedureSteps.jsx';
 import RelatedServiceCard from './RelatedServiceCard.jsx';
 import services from '../../data/services.json';
@@ -22,18 +22,9 @@ export default function ServiceDetailsPage() {
   const { slug } = useParams(); // :slug z router.jsx
   const service = services.find((s) => s.slug === slug);
 
-  // zly slug (np. /oferta/smok) → komunikat
+  // zly slug (np. /oferta/smok) → strona 404
   if (!service) {
-    return (
-      <div className={styles.page}>
-        <EmptyState headingLevel={1} title="Takiej usługi nie mamy w ofercie">
-          <p>Smokami też się nie zajmujemy. W Krakowie to od wieków działka szewców.</p>
-          <ButtonLink to="/oferta" variant="outline">
-            Wróć do oferty
-          </ButtonLink>
-        </EmptyState>
-      </div>
-    );
+    return <NotFoundPage />;
   }
 
   // ?? {}: dziala tez bez `szczegoly`

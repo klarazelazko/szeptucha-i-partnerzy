@@ -4,8 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader.jsx';
 import FilterChips from '../../components/FilterChips.jsx';
 import SortSelect from '../../components/SortSelect.jsx';
-import EmptyState from '../../components/EmptyState.jsx';
-import ButtonLink from '../../components/ui/ButtonLink.jsx';
+import NotFoundPage from '../NotFound/NotFoundPage.jsx';
 import CreatureCard from './CreatureCard.jsx';
 import creatures from '../../data/creatures.json';
 import { CREATURE_TYPES, CREATURE_CHARACTERS } from '../../data/dictionaries.js';
@@ -48,6 +47,20 @@ export default function BestiaryPage() {
     setSearchParams(next, { replace: true });
   }
 
+  // szukanie dopiero po Enterze, nie przy kazdej literze
+  function handleSearch(event) {
+    event.preventDefault(); // formularz nie przeladowuje strony
+    const text = new FormData(event.currentTarget).get('q').trim();
+    const next = new URLSearchParams(searchParams);
+    if (text) {
+      next.set('q', text);
+    } else {
+      next.delete('q');
+    }
+    // bez replace: nowy wpis w historii, „wstecz” wraca do poprzedniej listy (tez z 404)
+    setSearchParams(next);
+  }
+
   function resetFilters() {
     setSearchParams({}, { replace: true });
   }
@@ -78,6 +91,11 @@ export default function BestiaryPage() {
     ).length,
   }));
 
+  // brak wynikow → strona 404
+  if (visibleCreatures.length === 0) {
+    return <NotFoundPage />;
+  }
+
   return (
     <>
       <PageHeader title="Bestiariusz" />
@@ -92,20 +110,22 @@ export default function BestiaryPage() {
               </button>
             </div>
 
-            <div className={`${styles.field} ${styles.filterGroup}`}>
+            {/* FORMULARZ: ENTER WYSYLA FRAZE DO ADRESU (?q=); PISANIE NIC NIE ZMIENIA */}
+            <form className={`${styles.field} ${styles.filterGroup}`} onSubmit={handleSearch} role="search">
               <label htmlFor="q" className={styles.fieldLabel}>
                 Nazwa lub objaw
               </label>
-              {/* type="search": przycisk „×” do czyszczenia */}
+              {/* defaultValue: pole niekontrolowane; key={query} odswieza je po „Resetuj” i „wstecz” */}
               <input
+                key={query}
                 id="q"
+                name="q"
                 type="search"
                 className={styles.input}
-                placeholder="np. mokre ślady, pech…"
-                value={query}
-                onChange={(e) => updateParam('q', e.target.value)}
+                placeholder="np. mokre ślady, pech… i Enter"
+                defaultValue={query}
               />
-            </div>
+            </form>
 
             <div className={styles.filterGroup}>
               <FilterChips
@@ -139,22 +159,13 @@ export default function BestiaryPage() {
               />
             </div>
 
-            {visibleCreatures.length > 0 ? (
-              <ul className={styles.grid} aria-label="Lista istot">
-                {visibleCreatures.map((creature) => (
-                  <li key={creature.slug}>
-                    <CreatureCard creature={creature} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <EmptyState title="Nie znamy takiej istoty">
-                <p>
-                  Może to coś nowego? Opisz objawy w zgłoszeniu, a Babka Hela sprawdzi to osobiście.
-                </p>
-                <ButtonLink to="/zgloszenie">Zgłoś zjawisko</ButtonLink>
-              </EmptyState>
-            )}
+            <ul className={styles.grid} aria-label="Lista istot">
+              {visibleCreatures.map((creature) => (
+                <li key={creature.slug}>
+                  <CreatureCard creature={creature} />
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
