@@ -1,5 +1,5 @@
 import Icon from '../../../components/ui/Icon.jsx';
-import { formatPrice } from '../../../utils/format.js';
+import { formatPrice } from '../../../utils/utils.js';
 import styles from './EstimateCard.module.css';
 
 // WSTEPNY KOSZTORYS: BEZ STANU, LICZBY PRZYCHODZA OD ReportSightingPage

@@ -8,7 +8,7 @@ import NotFoundPage from '../NotFound/NotFoundPage.jsx';
 import ServiceCard from './ServiceCard.jsx';
 import services from '../../data/services.json';
 import { SERVICE_CATEGORIES } from '../../data/dictionaries.js';
-import { formatPrice } from '../../utils/format.js';
+import { formatPrice } from '../../utils/utils.js';
 import styles from '../../styles/catalog.module.css';
 
 // OFERTA /oferta: LISTA USLUG, FILTRY (KATEGORIA, CENA), SORTOWANIE

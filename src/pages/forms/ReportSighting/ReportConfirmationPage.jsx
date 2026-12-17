@@ -2,7 +2,7 @@ import { useLocation } from 'react-router-dom';
 
 import ButtonLink from '../../../components/ui/ButtonLink.jsx';
 import NotFoundPage from '../../NotFound/NotFoundPage.jsx';
-import { formatPrice } from '../../../utils/format.js';
+import { formatPrice } from '../../../utils/utils.js';
 import styles from './ReportConfirmationPage.module.css';
 
 // POTWIERDZENIE /zgloszenie/potwierdzenie

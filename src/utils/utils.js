@@ -1,4 +1,24 @@
-// FUNKCJE FORMATUJACE TEKSTY
+// FUNKCJE POMOCNICZE: ZWYKLY JAVASCRIPT BEZ REACTA, UZYWANE W WIELU KOMPONENTACH
+
+// KLASY CSS
+
+// SKLEJA KLASY, POMIJA PUSTE: cx('btn', isActive && 'active') → 'btn active' / 'btn'
+export function cx(...classes) {
+  return classes.filter(Boolean).join(' ');
+}
+
+// TABLICE
+
+// DZIELI TABLICE NA KAWALKI: chunk([1,2,3,4,5], 2) → [[1,2],[3,4],[5]]
+export function chunk(array, size) {
+  const result = [];
+  for (let i = 0; i < array.length; i += size) {
+    result.push(array.slice(i, i + size));
+  }
+  return result;
+}
+
+// TEKSTY
 
 // Intl.NumberFormat: CENA PO POLSKU, NP. „1 500 zl”
 const priceFormatter = new Intl.NumberFormat('pl-PL', {

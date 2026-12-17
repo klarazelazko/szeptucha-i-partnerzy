@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { formatPrice } from '../../utils/format.js';
+import { formatPrice } from '../../utils/utils.js';
 import styles from './RelatedServiceCard.module.css';
 
 // MALA KARTA W „POWIAZANE USLUGI KANCELARII”: NAZWA, OPIS, CENA, PRZYCISK

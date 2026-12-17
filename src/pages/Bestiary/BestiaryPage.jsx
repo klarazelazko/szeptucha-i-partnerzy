@@ -8,7 +8,7 @@ import NotFoundPage from '../NotFound/NotFoundPage.jsx';
 import CreatureCard from './CreatureCard.jsx';
 import creatures from '../../data/creatures.json';
 import { CREATURE_TYPES, CREATURE_CHARACTERS } from '../../data/dictionaries.js';
-import { normalizeText } from '../../utils/format.js';
+import { normalizeText } from '../../utils/utils.js';
 import styles from '../../styles/catalog.module.css';
 
 // BESTIARIUSZ /bestiariusz: WYSZUKIWARKA + FILTRY (TYP, CHARAKTER) + SORTOWANIE

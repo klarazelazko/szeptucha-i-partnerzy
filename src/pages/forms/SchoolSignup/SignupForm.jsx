@@ -4,7 +4,7 @@ import Field from '../../../components/form/Field.jsx';
 import Icon from '../../../components/ui/Icon.jsx';
 import sessions from '../../../data/schoolSessions.json';
 import { EXPERIENCE_OPTIONS } from '../../../data/schoolForm.js';
-import { formatPrice, splitDate } from '../../../utils/format.js';
+import { formatPrice, splitDate } from '../../../utils/utils.js';
 
 import controls from '../../../components/form/controls.module.css';
 import styles from './SignupForm.module.css';

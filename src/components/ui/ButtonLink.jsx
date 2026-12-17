@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Icon from './Icon.jsx';
-import { cx } from '../../utils/classNames.js';
+import { cx } from '../../utils/utils.js';
 import styles from './ButtonLink.module.css';
 
 // PRZYCISK-LINK (<Link>) CIEMNEGO MOTYWU
