@@ -1,8 +1,8 @@
 import { useLocation } from 'react-router-dom';
 
 import ButtonLink from '../../../components/ui/ButtonLink.jsx';
-import NotFoundPage from '../../NotFound/NotFoundPage.jsx';
-import { formatPrice } from '../../../utils/utils.js';
+import NotFoundPage from '../../404/NotFoundPage.jsx';
+import { formatPrice } from '../../../helpers/utils.js';
 import styles from './ReportConfirmationPage.module.css';
 
 // POTWIERDZENIE /zgloszenie/potwierdzenie

@@ -4,11 +4,11 @@ import { useSearchParams } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader.jsx';
 import FilterChips from '../../components/FilterChips.jsx';
 import SortSelect from '../../components/SortSelect.jsx';
-import NotFoundPage from '../NotFound/NotFoundPage.jsx';
+import NotFoundPage from '../404/NotFoundPage.jsx';
 import CreatureCard from './CreatureCard.jsx';
 import creatures from '../../data/creatures.json';
 import { CREATURE_TYPES, CREATURE_CHARACTERS } from '../../data/dictionaries.js';
-import { normalizeText } from '../../utils/utils.js';
+import { normalizeText } from '../../helpers/utils.js';
 import styles from '../../styles/catalog.module.css';
 
 // BESTIARIUSZ /bestiariusz: WYSZUKIWARKA + FILTRY (TYP, CHARAKTER) + SORTOWANIE

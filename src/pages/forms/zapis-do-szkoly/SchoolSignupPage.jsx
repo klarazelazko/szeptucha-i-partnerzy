@@ -55,7 +55,7 @@ export default function SchoolSignupPage() {
             </div>
           </div>
 
-          {/* plik z public/images */}
+          {/* plik z assets/images */}
           <figure className={styles.photo}>
             <img src="/images/hela.png" alt="Babka Hela — mistrzyni szeptania prowadząca zajęcia terenowe" />
           </figure>

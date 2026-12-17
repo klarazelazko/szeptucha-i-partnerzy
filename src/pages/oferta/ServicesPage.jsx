@@ -4,11 +4,11 @@ import { useSearchParams } from 'react-router-dom';
 import PageHeader from '../../components/PageHeader.jsx';
 import FilterChips from '../../components/FilterChips.jsx';
 import SortSelect from '../../components/SortSelect.jsx';
-import NotFoundPage from '../NotFound/NotFoundPage.jsx';
+import NotFoundPage from '../404/NotFoundPage.jsx';
 import ServiceCard from './ServiceCard.jsx';
 import services from '../../data/services.json';
 import { SERVICE_CATEGORIES } from '../../data/dictionaries.js';
-import { formatPrice } from '../../utils/utils.js';
+import { formatPrice } from '../../helpers/utils.js';
 import styles from '../../styles/catalog.module.css';
 
 // OFERTA /oferta: LISTA USLUG, FILTRY (KATEGORIA, CENA), SORTOWANIE

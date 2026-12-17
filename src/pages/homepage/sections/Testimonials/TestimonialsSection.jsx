@@ -3,7 +3,7 @@ import SectionHeading from '../../../../components/ui/SectionHeading.jsx';
 import IconButton from '../../../../components/ui/IconButton.jsx';
 import TestimonialCard from './TestimonialCard.jsx';
 import { useCarousel } from '../../../../hooks/useCarousel.js';
-import { chunk } from '../../../../utils/utils.js';
+import { chunk } from '../../../../helpers/utils.js';
 import testimonials from '../../../../data/home/testimonials.json';
 import styles from './TestimonialsSection.module.css';
 

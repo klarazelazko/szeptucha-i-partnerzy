@@ -1,4 +1,4 @@
-import { cx } from '../utils/utils.js';
+import { cx } from '../helpers/utils.js';
 import styles from './PageHeader.module.css';
 
 // NAGLOWEK WIDOKU: TYTUL (JEDYNY <h1>), kicker, OPIS (children), OZDOBNA KRESKA

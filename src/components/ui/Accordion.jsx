@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import Icon from './Icon.jsx';
-import { cx } from '../../utils/utils.js';
+import { cx } from '../../helpers/utils.js';
 import styles from './Accordion.module.css';
 
 // AKORDEON: OTWARTA NAJWYZEJ JEDNA POZYCJA (openIndex, null = WSZYSTKIE ZAMKNIETE)

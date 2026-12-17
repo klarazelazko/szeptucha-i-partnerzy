@@ -1,4 +1,4 @@
-import { cx } from '../../utils/utils.js';
+import { cx } from '../../helpers/utils.js';
 import styles from './CharacterBadge.module.css';
 
 // PLAKIETKA CHARAKTERU: KOLOR Z `charakter`, TEKST Z `opisCharakteru`

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import LevelMeter from '../../components/LevelMeter.jsx';
-import { formatPrice } from '../../utils/utils.js';
+import { formatPrice } from '../../helpers/utils.js';
 import styles from './ServiceCard.module.css';
 
 // KARTA USLUGI W /oferta; TYLKO WYSWIETLA `service`, BEZ STANU

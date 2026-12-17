@@ -1,4 +1,4 @@
-import { CONTACT } from '../config/navigation.js';
+import { CONTACT } from '../nav/navigation.js';
 import styles from './DispatchBar.module.css';
 
 // CZERWONY PASEK DYZURU Z NUMEREM LINII PILNEJ (TYLKO STRONA GLOWNA)

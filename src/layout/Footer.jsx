@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
-import { FOOTER_NAV } from '../config/navigation.js';
+import { FOOTER_NAV } from '../nav/navigation.js';
 import styles from './Footer.module.css';
 
-// STOPKA: MARKA, KOLUMNY LINKOW (config/navigation.js), PRAWA AUTORSKIE
+// STOPKA: MARKA, KOLUMNY LINKOW (nav/navigation.js), PRAWA AUTORSKIE
 
 // BIEZACY ROK, BEZ RECZNEJ ZMIANY CO ROKU
 const YEAR = new Date().getFullYear();
